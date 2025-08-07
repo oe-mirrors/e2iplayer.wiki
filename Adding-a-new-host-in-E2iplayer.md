@@ -42,7 +42,7 @@ For every change in source files, you need to reboot GUI...
 ![1_0_19_2197_5_13E_EEEE0000_0_0_0_20191112174649](https://github.com/user-attachments/assets/1acf1e98-66f0-445c-b100-afc815c14e1c)
 
 **Now you can go on**
-[Let's go to code a real host](https://github.com/maxbambi/e2iplayer/-/wikis/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
+[Let's go to code a real host](https://github.com/oe-mirrors/e2iplayer/wiki/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
 
 
 
