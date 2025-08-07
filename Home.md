@@ -1,1 +1,23 @@
-Welcome to the e2iplayer wiki!
+Welcome to the **e2iplayer** wiki!
+
+
+E2iplayer contains a lot of hosts that are changing every day: some of them die, some only change and new interesting sites appear.
+
+One single person can't manage a project so big, without spending all his life about fixing it.
+So it is important collaboration of all users and not only sending what it is not working or broken.
+A basic knowledge of structure of hosts in e2iplayer could help users to try to update hosts, correct mistakes and add new interesting hosts.
+
+The aim of this document is to show users who want to become testers, updaters or developers the basic structure of a host in this plugin. The programming language is Python and the project is in a gitlab repo, so I assume a basic knowledge of Python and of basic operations of git to send pull requests to master repo.
+
+* [Adding a new host in E2iplayer](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer)
+
+* [A more complex example of host : building item lists from HTML](https://github.com/maxbambi/e2iplayer/-/wikis/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
+
+* [Other example of host: config options, cookies, cloudflare protection and captchas](https://github.com/maxbambi/e2iplayer/-/wikis/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
+
+* [Understanding Urlparser](https://github.com/maxbambi/e2iplayer/-/wikis/Understanding-Urlparser)
+
+* [Bulding a search function](https://github.com/maxbambi/e2iplayer/-/wikis/Building-a-search-function)
+
+
+thx for this original Text to [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/home)
