@@ -11,7 +11,7 @@ The aim of this document is to show users who want to become testers, updaters o
 
 * [Adding a new host in E2iplayer](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer)
 
-* [A more complex example of host : building item lists from HTML](https://github.com/maxbambi/e2iplayer/-/wikis/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
+* [A more complex example of host : building item lists from HTML](https://github.com/oe-mirrors/e2iplayer/wiki/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
 
 * [Other example of host: config options, cookies, cloudflare protection and captchas](https://github.com/maxbambi/e2iplayer/-/wikis/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
 
