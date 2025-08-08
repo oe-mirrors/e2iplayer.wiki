@@ -4,7 +4,7 @@ I take this occasion to show how to manage some elements we find in sites: login
 1. * **Previous version of dixmax**
 
 I start from previous version of dixmax host
-🔗[hostdixmax.py](https://github.com/maxbambi/e2iplayer/-/wikis/uploads/b88fef0d6c59c4b8d747943959d3f907/hostdixmax.py). Section are similar to other hosts, but I would like to show you how config options are written
+🔗[hostdixmax.py](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/hostdixmax.py). Section are similar to other hosts, but I would like to show you how config options are written
 
 ```
 ###################################################
