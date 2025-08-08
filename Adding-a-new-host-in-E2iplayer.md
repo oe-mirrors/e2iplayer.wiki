@@ -1,6 +1,6 @@
 **Template of a generic host**
 
-The attached file contains a template of a new python source file for adding a new host, with libraries in e2iplayer project. 🔗[hostTemplate.py](https://github.com/oe-mirrors/e2iplayer/raw/Wiki-Files/hostTemplate.py)
+The attached file contains a template of a new python source file for adding a new host, with libraries in e2iplayer project. 🔗[hostTemplate.py](https://github.com/oe-mirrors/e2iplayer/blob/3e823ece1f6bd02fde053803957221de9c21596c/Wiki-Files/hostTemplate.py)
 
 **Adding a host (HelloWorld)**
 
@@ -21,7 +21,7 @@ You need also to add lines to three files:
 * if you want to add host to groups in e2iplayer, you can edit file `IPTVPlayer/hosts/hostgroups.txt`. If host doesn't belong to any group, it can be found in group 'All' and it can be added in groups by menu settings in GUI.
 
 In attached zip there are files to simulate a dummy host (called HelloWorld as every first program in every language)
-🔗[hosthelloworld.zip](https://github.com/oe-mirrors/e2iplayer/raw/Wiki-Files/hosthelloworld.zip)
+🔗[hosthelloworld.zip](https://github.com/oe-mirrors/e2iplayer/blob/3e823ece1f6bd02fde053803957221de9c21596c/Wiki-Files/hosthelloworld.zip)
 
 2. **Reboot of GUI**
 
