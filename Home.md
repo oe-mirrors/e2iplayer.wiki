@@ -13,7 +13,7 @@ The aim of this document is to show users who want to become testers, updaters o
 
 * [A more complex example of host : building item lists from HTML](https://github.com/oe-mirrors/e2iplayer/wiki/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
 
-* [Other example of host: config options, cookies, cloudflare protection and captchas](https://github.com/maxbambi/e2iplayer/-/wikis/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
+* [Other example of host: config options, cookies, cloudflare protection and captchas](https://github.com/oe-mirrors/e2iplayer/wiki/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
 
 * [Understanding Urlparser](https://github.com/maxbambi/e2iplayer/-/wikis/Understanding-Urlparser)
 
