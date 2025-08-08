@@ -6,7 +6,7 @@ I take this occasion to show how to build some parts of this new host.
 
 1. **Renaming template**
 
-I start from template shown in [previous page](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer), renaming of occurrences of nameofhost and writing real urls. 🔗[hostfilmowood_v1.py](https://gitlab.com/maxbambi/e2iplayer/-/wikis/uploads/70fad6ad12d5aa4454f310f676c04068/hostfilmowood_v1.py)
+I start from template shown in [previous page](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer), renaming of occurrences of nameofhost and writing real urls. 🔗[hostfilmowood_v1.py](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/hostfilmowood_v1.py)
 
 2. **Building main menu**
 
@@ -74,7 +74,7 @@ In this example we have only two types of categories of items ("list_items", and
 
 ```
 
-After these changes source file has become 🔗[hostfilmowood_v2.py](https://github.com/maxbambi/e2iplayer/-/wikis/uploads/a0304f2c48258849cd1c04447d531f49/hostfilmowood_v2.py)
+After these changes source file has become 🔗[hostfilmowood_v2.py](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/hostfilmowood_v2.py)
 
 It is time to start to open and read web pages.
 
@@ -98,7 +98,7 @@ This is the first function where we read the content of a web page. So let's get
 ```
 `sts` return True or False according to the status code of http connection (200, 403 and so on): in most cases we should stop the function when sts is False.
 
-If sts is True execution goes on and html page is written in log. The source of page is visible in 🔗[this HTML file](https://gitlab.com/maxbambi/e2iplayer/-/wikis/uploads/2bb1c466397db8f7cda20044113939b0/main_page_filmowood.html)
+If sts is True execution goes on and html page is written in log. The source of page is visible in 🔗[this HTML file](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/main_page_filmowood.html)
 
 Pages are often rich of text, but we are interesting only in movies: titles, descriptions, urls of them and urls of images.
 By viewing html in an editor, we can realize that movies infos are placed between these two tags:
@@ -174,7 +174,7 @@ def exploreItems (self, cItem):
             return
 ```
 
-The content of a movie page it is similar to 🔗[this one](https://gitlab.com/maxbambi/e2iplayer/-/wikis/uploads/647cd946239aa83cce2eae565a9f31c1/movie_page_filmowood.html) .
+The content of a movie page it is similar to 🔗[this one](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/movie_page_filmowood.html) .
 Let's search for links.
 In this case it is simple, because page presents an embedded frame with not obfuscated informations
 
@@ -230,7 +230,7 @@ In previous section, we worked on movie pages, with a single video to show (comi
 
 Now I would like to manage all seasons and episodes of a tv series.
 In our example website, let's open series section https://filmowood.com/online-serije-sa-prevodom/ and select a series.
-The content in similat to 🔗[this attached page](https://gitlab.com/maxbambi/e2iplayer/-/wikis/uploads/284c425237b702df233b8c06a75e275e/series_page_filmowood.html)
+The content in similat to 🔗[this attached page](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/series_page_filmowood.html)
 
 Looking for text (e.g words of titles of episodes), we can realize that all infos of seasons and episodes are between `<div class="seasons">` and a tag `<script>`. So with this function we can get useful part of text.
 
