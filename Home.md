@@ -15,7 +15,7 @@ The aim of this document is to show users who want to become testers, updaters o
 
 * [Other example of host: config options, cookies, cloudflare protection and captchas](https://github.com/oe-mirrors/e2iplayer/wiki/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
 
-* [Understanding Urlparser](https://github.com/maxbambi/e2iplayer/-/wikis/Understanding-Urlparser)
+* [Understanding Urlparser](https://github.com/oe-mirrors/e2iplayer/wiki/Understanding-Urlparser)
 
 * [Bulding a search function](https://github.com/maxbambi/e2iplayer/-/wikis/Building-a-search-function)
 
