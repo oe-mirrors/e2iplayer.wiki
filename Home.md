@@ -23,3 +23,14 @@ The aim of this document is to show users who want to become testers, updaters o
 
 
 thx for this original Text to [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/home)
+
+
+
+> [!TIP]
+> Here you will find instructions on how to use Github Docs. This is very helpful if you want to create a wiki entry.
+
+> [!TIP]
+> [basic-writing-and-formatting-syntax](https://docs.github.com/de/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+
+> [!TIP]
+> [emoji-cheat-sheet](https://github.com/ikatyang/emoji-cheat-sheet/blob/github-actions-auto-update/README.md)
