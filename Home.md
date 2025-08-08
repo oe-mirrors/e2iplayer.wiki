@@ -19,7 +19,7 @@ The aim of this document is to show users who want to become testers, updaters o
 
 * [Another new server in urlparser: typical strategies](https://github.com/oe-mirrors/e2iplayer/wiki/Another-new-server-in-urlparser:-typical-strategies)
 
-* [Bulding a search function](https://github.com/maxbambi/e2iplayer/-/wikis/Building-a-search-function)
+* [Bulding a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function)
 
 
 thx for this original Text to [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/home)
