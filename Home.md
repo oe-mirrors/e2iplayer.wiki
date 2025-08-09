@@ -9,7 +9,7 @@ One single person can't manage a project so big, without spending all his life a
 So it is important collaboration of all users and not only sending what it is not working or broken.
 A basic knowledge of structure of hosts in e2iplayer could help users to try to update hosts, correct mistakes and add new interesting hosts.
 
-The aim of this document is to show users who want to become testers, updaters or developers the basic structure of a host in this plugin. The programming language is Python and the project is in a gitlab repo, so I assume a basic knowledge of Python and of basic operations of git to send pull requests to master repo.
+The aim of this document is to show users who want to become testers, updaters or developers the basic structure of a host in this plugin. The programming language is Python and the project is in a github repo, so I assume a basic knowledge of Python and of basic operations of git to send pull requests to master repo.
 
 * [Adding a new host in E2iplayer](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer)
 
