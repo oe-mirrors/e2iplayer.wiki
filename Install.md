@@ -1,4 +1,4 @@
-How to install E2iPlayer using console
+**How to install E2iPlayer using console**
 
 To install the plugin manually connect to your enigma2 device via SSH/Telnet and use the following command
 
