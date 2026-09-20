@@ -4,6 +4,8 @@
 
 * [Install E2iplayer](https://github.com/oe-mirrors/e2iplayer/wiki/Install)
 
+* [Solve Cloudflare hCaptcha reCAPTCHA with MyE2i](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Cloudflare-hCaptcha-reCAPTCHA-with-MyE2i)
+
 * [Solve Google reCAPTCHA v2](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Google-reCAPTCHA-v2)
 
 * [Get debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/Get-debug-logs)
