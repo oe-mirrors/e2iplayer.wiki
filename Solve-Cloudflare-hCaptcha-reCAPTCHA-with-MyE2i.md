@@ -1,12 +1,10 @@
-**How to solve Cloudflare / hCaptcha / reCAPTCHA with the MyE2i browser extension**
+**How to solve hCaptcha / reCAPTCHA / Cloudflare with the MyE2i browser extension**
 
 <p align="center">
 <img width="200" height="133" alt="hcaptcha_logo" src="https://github.com/user-attachments/assets/856169ba-c641-411c-92e2-92235876dc51" />  
 <img width="200" height="100" alt="google-recaptcha_logo" src="https://github.com/user-attachments/assets/836709d2-416d-4ce6-8a45-fa20841ec9fd" />  
 <img width="200" height="68" alt="cloudflare_logo" src="https://github.com/user-attachments/assets/e308d3b7-799b-4ba1-83af-ce4f90d75a2f" />  
 </p>
-
-*Prefer My JDownloader instead? See [Solve Google reCAPTCHA v2](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Google-reCAPTCHA-v2).*
 
 **MyE2i** is a small browser extension that lets you solve a **Cloudflare check, hCaptcha (checkbox and invisible), Cloudflare Turnstile or Google reCAPTCHA (v2, v3, invisible and Enterprise)** on another device - your PC, tablet or smartphone - while E2iPlayer waits on the receiver for the result.
 
@@ -39,7 +37,9 @@ To update later: download the new `.zip`, overwrite the folder and press **Reloa
 
 Besides Cloudflare, the extension also handles other browser checks that end in cookies (DDoS-Guard, Sucuri, Imperva, Anubis and similar): E2iPlayer recognises the protection, opens the same page and takes the cookies from your browser. The receiver's debug log names the protection it found (`PROTECTION: ...`).
 
-A `mye2iv3-latest.crx` is attached to the same release. Chrome and Edge do not install a `.crx` from outside their store by simply clicking it (only via developer mode or a policy) - the `.zip` above is the way to go.
+A `mye2iv3-latest.crx` is attached to the same release, signed with a throw-away key (a new extension ID with every build). Chrome and Edge do not install a `.crx` from outside their store by simply clicking it (only via developer mode or a policy) - the `.zip` above is the way to go.
+
+Every version is also kept as its own release (`mye2i-extension-v<version>`, see [Releases](https://github.com/oe-mirrors/e2iplayer/releases)), if you need an older one.
 
 ### Firefox
 
@@ -55,8 +55,6 @@ A Firefox build (`mye2iv3-firefox-unsigned.xpi`, Firefox **128 or newer**) is at
 The most comfortable way to solve a captcha is on your smartphone. Regular Chrome for Android does not support extensions, but **Microsoft Edge Canary** does:
 
 <p align="center"><img width="100" height="200" alt="android_edge" src="https://github.com/user-attachments/assets/4542f6a4-dc71-4bad-a43b-80d7f1865c3b" /></p>
-
-
 
 1. Install **Microsoft Edge Canary** from the Play Store.
 2. Tap the version string in *Settings -> About* 7 or more times to enable the developer options.
@@ -74,8 +72,8 @@ The most comfortable way to solve a captcha is on your smartphone. Regular Chrom
 ## 3. Solve the captcha
 
 1. Try to play / download the video or open the page that is protected.
-2. A new window appears on the receiver with a **QR code and an address**, e.g. `http://192.168.0.20:9001/?t=3f9a1c07d2b64e58` (the `?t=...` part is a one-time code for this session - use the QR code or type the complete address). **Do not close this window.**
-3. On your PC or smartphone open the browser with the MyE2i extension and **scan the QR code or type the address** into the address bar.
+2. A new window appears on the receiver with a **QR code and an address**, e.g. `http://192.168.0.20:9001`, and, if *Settings -> Captcha configuration -> MyE2i extension: increase security* is on, a **six-digit code in the window title**. **Do not close this window.** The yellow key (or INFO/HELP) shows a short guide and a QR code that leads to this page.
+3. On your PC or smartphone open the browser with the MyE2i extension and **scan the QR code** (nothing to type) **or type the address** into the address bar (with *increase security* on, enter the six-digit code from the window title when asked).
 4. Press the green **Get ... job** button. The protected site opens in a new tab - solve the Cloudflare check / hCaptcha / reCAPTCHA there. The tab closes itself and E2iPlayer continues on the receiver.
 
 > Keep the page from step 3 open until the captcha is solved - the result is passed back through it.
@@ -88,7 +86,7 @@ If the extension is too old, a red banner with a download link appears at the to
 
 ## Debug snapshot (for host developers)
 
-Below the green button there is a second one, **Debug snapshot**, with an address field (pre-filled with the page E2iPlayer asked for - you can change it, e.g. to a video page). It opens the address in your real browser, waits until the page is fully rendered (solve a Cloudflare check in that tab if it shows up) and sends the following to the **E2iPlayer debug log** on the receiver:
+Below the green button there is a small **debug** button; it folds out a second one, **Debug snapshot**, with an address field (pre-filled with the page E2iPlayer asked for - you can change it, e.g. to a video page). It opens the address in your real browser, waits until the page is fully rendered (solve a Cloudflare check in that tab if it shows up) and sends the following to the **E2iPlayer debug log** on the receiver:
 
 | Log section | Content |
 |---|---|
@@ -98,7 +96,7 @@ Below the green button there is a second one, **Debug snapshot**, with an addres
 | `netlog` | every `fetch()` / `XMLHttpRequest`: method, address, request body, status and the beginning of the response |
 | `cookies` | cookie names, domain and flags (values shortened) |
 
-Every line starts with `[MyE2i-DUMP <section>]`. The complete files are also saved on the receiver in `<tmp>/mye2i_debug/`. This needs extension version **1.18** or newer and the E2iPlayer debug log to be switched on.
+Every line starts with `[MyE2i-DUMP <section>]`. The complete files are also saved on the receiver in `<TmpDir>/mye2i_debug/` (TmpDir = the plugin's temporary folder setting). This needs extension version **1.18** or newer and the E2iPlayer debug log to be switched on.
 
 > The cookies belong to the page you opened in your browser - look through a log before you share it.
 
@@ -111,7 +109,7 @@ Every line starts with `[MyE2i-DUMP <section>]`. The complete files are also sav
 | The page from the QR code / address does not open | Phone/PC and receiver must be in the same network. Some routers block traffic between Wi-Fi and LAN devices ("client isolation"). |
 | "Your MyE2i extension is outdated" banner | Install the current `.zip` (see step 1). |
 | Nothing happens after solving | Make sure the page from step 3 is still open, then try again. |
-| The page shows "403 open the address shown on the box screen" | The address was typed without the `?t=...` code. Use the QR code or type the complete address. |
+| The page asks for a code / says "Wrong code" | Enter the six-digit code shown in the title of the receiver's window (or scan the QR code instead). After 10 wrong tries the code is locked for this session - the QR code still works. |
 | A red "Captcha error: <code>" appears under the captcha | The captcha widget itself reported an error (the same line is in the E2iPlayer debug log). Turnstile codes starting with 300/600 mean the check was refused for this browser/connection - try another browser or network without VPN. |
 | The video still gets a 403 after the check was solved | The clearance only works for the same network address and browser that solved it. Turn off VPN/proxy in the browser and keep the receiver and the browser in the same network. |
 | A Cloudflare check never finishes | Some sites use a Cloudflare variant that leaves no reusable clearance cookie - that is a limit of the site, not of the extension. |
