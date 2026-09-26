@@ -143,6 +143,9 @@ A download tool (`ffmpeg`, `wget`, `curl`, `hlsdl`, …) is missing. Install it 
 ### "Error occurs during download."
 The detail line tells you why, e.g. *"Could not resolve host."*, *"Operation timed out."*, *"SSL verification failure."*, *"Server issued an error response (HTTP 4xx/5xx)."*. Retry later or use another mirror. See [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager).
 
+### No "Continue downloading" for an aborted HLS download
+Continuing HLS downloads needs hlsdl v0.31 or newer and the helper file `<file name>.hlsdl.resume` next to the video. Update hlsdl from the feed (the installed version is shown on the *System* page of the Info screen). Downloads started with an older hlsdl, and live recordings, can only be downloaded again. See [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager#resuming-an-interrupted-download).
+
 ### "Max number of parallel downloads has been reached."
 Wait until a download finishes or raise *Number of downloaded files simultaneously* in *Settings → Downloading*.
 

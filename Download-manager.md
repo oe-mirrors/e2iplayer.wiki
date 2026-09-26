@@ -61,14 +61,15 @@ What you can do depends on the status:
 | Pending | **Promote item** (moves it to the top of the queue), **Remove item** |
 | Downloading | **Play with [...] player**, **Stop downloading** |
 | Downloaded | **Play with [...] player**, **Remove file**, **Rename file**, **Download again** |
-| Aborted | **Play with [...] player**, **Continue downloading** (wget/curl only), **Download again**, **Remove file** |
+| Aborted | **Play with [...] player**, **Continue downloading** (wget, curl and hlsdl, see below), **Download again**, **Remove file** |
 | Download error | **Download again**, **Remove file** |
 | Archive | **Play with [...] player**, **Remove file**, **Rename file** |
 
 - **Play with [...] player**: two entries, your first and second player (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). With *Automatically turn on external subtitles* (external movie player config), a subtitle file with the same name next to the video (`.srt`, `.vtt`, …) is loaded automatically.
 - **Remove file**: deletes the video **and** its sidecar files (`.txt`, `.jpg`) and `.iptv.cmd` file.
 - **Rename file**: renames the video; its `.txt`/`.jpg` files are renamed as well.
-- **Download again**: starts again from the beginning.
+- **Download again**: starts again from the beginning (an old hlsdl resume file is removed first).
+- **Stop downloading**: ends the download right away (for wget, curl and hlsdl the tool itself is ended, so nothing is written to the file afterwards). The item becomes *ABORTED* and the partial file stays.
 
 ### Changing the order of the queue
 
@@ -97,9 +98,13 @@ When a download ends, a small window in the top right corner shows the file name
 
 ## Resuming an interrupted download
 
-- For normal files downloaded with **wget or curl**: select the *ABORTED* item → OK → **Continue downloading**, and make sure the manager is **started**. The download continues where it stopped.
-- If the link has expired or the server doesn't support resuming, the item stays *ABORTED* (curl: *"Range request not supported (resume failed)."*). Use **Download again**.
-- Streams (HLS/m3u8, DASH, merged audio+video, RTMP, f4m) cannot be resumed. They only offer **Download again**, which starts from the beginning.
+Select the *ABORTED* item → OK → **Continue downloading**, and make sure the manager is **started**. The download continues where it stopped.
+
+- **Normal files (wget or curl):** always offered. If the link has expired or the server doesn't support resuming, the item stays *ABORTED* (curl: *"Range request not supported (resume failed)."*). Use **Download again**.
+- **HLS/m3u8 videos (hlsdl):** the download continues from the last finished segment; the incomplete end of the file is cut off first. This needs **hlsdl v0.31 or newer**. While the download runs, hlsdl keeps a small helper file `<file name>.hlsdl.resume` next to the video. *Continue downloading* is only offered when that file exists and the installed hlsdl supports it; otherwise only **Download again** is shown. *Download again* and removing the item or its file also remove the helper file. Recordings of **live** streams can't be continued.
+- **Other streams** (DASH, merged audio+video, RTMP, f4m) cannot be resumed. They only offer **Download again**, which starts from the beginning.
+
+> Which hlsdl version is installed is shown on the *System* page of the Info screen (BLUE → *Info*). Update it from your image's feed if it is older than v0.31.
 
 ---
 

@@ -12,7 +12,7 @@ This page explains every option in the E2iPlayer settings: what it does, where i
 
 If *Pin protection for configuration* is on, you are asked for the PIN first.
 
-The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → **Settings** (needs *Initialize web interface*, see below).
+The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → **Settings** (needs *Initialize web interface*, see below). PIN settings can only be changed on the box, and with *Pin protection for configuration* switched on, the web page shows the settings read-only. See [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface#settings).
 
 ## Keys in the settings screen
 
@@ -46,7 +46,7 @@ The options and their order are the same in both layouts. This page follows the 
 | Option | Default | What it does |
 |---|---|---|
 | **Settings screen layout** | Long list | *Long list* or *Categories*, see above. Takes effect immediately. |
-| **Initialize web interface** | No | Starts the E2iPlayer web interface at `http://<box-ip>/iptvplayer` (needs the WebInterface/OpenWebif plugin). From there you can browse hosts, search, manage the download manager, change settings and view/download the debug log. *GUI restart needed.* |
+| **Initialize web interface** | No | Starts the E2iPlayer web interface at `http://<box-ip>/iptvplayer` (needs the WebInterface/OpenWebif plugin). From there you can browse hosts, search, play links on the TV, add favourites, manage the download manager, change settings, view/download the debug log and create a support package. See [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface). *GUI restart needed.* |
 | **Show IPTVPlayer in plugin browser** | Yes | Entry in Enigma2's plugin browser. *GUI restart needed.* |
 | **Show IPTVPlayer in extension list (blue button)** | Yes | Entry in the extension list you get with the BLUE button while watching TV. *GUI restart needed.* |
 | **Show IPTVPlayer in main menu** | No | Entry directly in Enigma2's main menu. *GUI restart needed.* |
@@ -174,6 +174,7 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 |---|---|---|
 | **[HTTP] buffering** | No | Use buffering for normal HTTP(S) video links (mp4, …). |
 | **[HLS/M3U8] buffering** | Yes | Use buffering for HLS (m3u8) streams. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**[HLS/M3U8] live stream starts behind live** | Default (2 minutes) | Only shown with HLS buffering on. How far behind the live edge a buffered **live** stream starts: *Default (2 minutes)*, *1 minute*, *30 seconds*, *15 seconds*, *5 seconds* or *At the live edge*. Closer to live means less delay, but less reserve: on a slow connection or a slow server the picture may stop more often. Only for buffered playback; downloads in the download manager always use the default. |
 | **[RTMP] buffering (rtmpdump required)** | No | Use buffering for RTMP streams. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Video buffer size [MB]** | 2 | How much must be downloaded before video playback starts. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Audio buffer size [KB]** | 256 | The same for audio-only items. |

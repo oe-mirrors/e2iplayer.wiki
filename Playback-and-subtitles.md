@@ -52,6 +52,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 - When you stop playback, you are asked *"Stop playing?"*. *No* continues buffering.
 - *"Whole file must be downloaded to start playback!"*: this MP4 has its index at the end. Wait, or use external eplayer3 without buffering, which starts much faster.
 - The buffer file is written to the *Buffering location* (default: the downloads folder). Use a HDD/USB stick, not the flash.
+- **HLS live streams** start about 2 minutes behind live by default. If that delay bothers you (e.g. live sports), set *[HLS/M3U8] live stream starts behind live* in *Settings → Buffering* to a shorter value.
 
 ---
 
