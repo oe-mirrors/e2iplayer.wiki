@@ -1,0 +1,160 @@
+# Download manager
+
+E2iPlayer can download videos to your HDD/USB stick with its built-in download manager (DM), to watch them later or use them with a media server (Plex, Jellyfin, Kodi, …).
+
+---
+
+## Adding a download
+
+1. In a host, select a video (or audio) item.
+2. Press **GREEN** (*Download*). GREEN is only shown for items that can be downloaded.
+3. If the item has several links, the **Select link** list opens. Pick a mirror, just like for playback.
+4. The item is added to the queue. By default the download manager opens right away (*Show download manager after adding new item*); otherwise you get *"File [...] was added to downloading queue."*
+
+Before adding, E2iPlayer checks the downloads folder:
+- If it doesn't exist or is not on a real drive, you are asked to choose a folder.
+- At least **1.5 GB free space** is required. Otherwise you get *"There is no enough free space in the folder …"*.
+
+**From a running video:** if a video plays in **buffering mode**, press **RECORD** (or MENU → *Stop playback with buffer save* in the external player). The part that is already buffered is moved to the download manager and the download continues there.
+
+## Opening the download manager
+
+- On the E2iPlayer home screen: **YELLOW** (*Download manager*), or **BLUE** (*More*) → *Download manager*.
+- Inside a host: **BLUE** → *Download manager*.
+- From your PC: the [web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface) has the same download manager.
+
+---
+
+## The download manager screen
+
+The header shows **Manager status: STARTED** or **STOPPED**.
+
+| Key | Function |
+|---|---|
+| **OK** | Opens the *Select action* menu for the selected item (see below). |
+| **GREEN** | **Start** / **Stop** the queue. *Stop* also stops all running downloads. |
+| **YELLOW** | Switch between **Downloads** (the queue) and **Archive** (video files already in the downloads folder). |
+| **RED** | **Enable reordering** / **Disable reordering**. Only available while the manager is stopped and the queue is shown. |
+| **BLUE** | **Find item**: type part of a file name. One match jumps to it, several matches open a list. Shown when the list has more than one entry. |
+| **1–9** | Jump to the first file starting with that letter (T9, like on a phone). Can be switched off with *T9 letter jump in lists*. |
+| **UP / DOWN** | Move the selection. |
+| **EXIT** | Close the screen. **Downloads continue in the background.** |
+
+### Status of an item
+
+| Status | Meaning |
+|---|---|
+| **PENDING** | Waiting in the queue. |
+| **DOWNLOADING** | Running. The row shows size (or duration for streams), percent and speed. |
+| **DOWNLOADED** | Finished. |
+| **ABORTED** | Stopped before the end (by you, or the connection broke). The partial file stays on disk. |
+| **DOWNLOAD ERROR** | Failed. |
+
+Each row also shows which downloader is used, e.g. `[wget]` or `[hlsdl m3u8]`.
+
+### Select action (OK)
+
+What you can do depends on the status:
+
+| Status | Options |
+|---|---|
+| Pending | **Promote item** (moves it to the top of the queue), **Remove item** |
+| Downloading | **Play with [...] player**, **Stop downloading** |
+| Downloaded | **Play with [...] player**, **Remove file**, **Rename file**, **Download again** |
+| Aborted | **Play with [...] player**, **Continue downloading** (wget/curl only), **Download again**, **Remove file** |
+| Download error | **Download again**, **Remove file** |
+| Archive | **Play with [...] player**, **Remove file**, **Rename file** |
+
+- **Play with [...] player**: two entries, your first and second player (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). With *Automatically turn on external subtitles* (external movie player config), a subtitle file with the same name next to the video (`.srt`, `.vtt`, …) is loaded automatically.
+- **Remove file**: deletes the video **and** its sidecar files (`.txt`, `.jpg`) and `.iptv.cmd` file.
+- **Rename file**: renames the video; its `.txt`/`.jpg` files are renamed as well.
+- **Download again**: starts again from the beginning.
+
+### Changing the order of the queue
+
+1. Stop the manager (**GREEN** → *Stop*).
+2. Press **RED** (*Enable reordering*).
+3. Select a pending item and press **OK**. It is picked up and shown as `>> name <<` (*MOVING*).
+4. Move it with **UP / DOWN** and press **OK** again to drop it.
+5. **RED** again (or GREEN *Start*) ends reordering.
+
+Only pending items can be moved. For a single item, *Promote item* is quicker.
+
+---
+
+## Starting, stopping and running in the background
+
+- New downloads wait as **PENDING** until the manager is **started** (GREEN). With *Start download manager per default* switched on, it starts automatically when you open E2iPlayer.
+- *Number of downloaded files simultaneously* sets how many downloads run at the same time (default 1).
+- Downloads **keep running when you leave E2iPlayer** and watch TV. When you open E2iPlayer again, you see the same queue.
+- The queue is only kept in memory. **After a GUI restart or reboot, the queue is gone.** Finished and partial files stay in the downloads folder and show up in the **Archive**.
+
+### Notifications
+
+When a download ends, a small window in the top right corner shows the file name and the result: **DOWNLOADED** (green), **INTERRUPTED** (orange) or **FAILED** (red). This can be switched off or shortened in *Settings → Downloading*.
+
+---
+
+## Resuming an interrupted download
+
+- For normal files downloaded with **wget or curl**: select the *ABORTED* item → OK → **Continue downloading**, and make sure the manager is **started**. The download continues where it stopped.
+- If the link has expired or the server doesn't support resuming, the item stays *ABORTED* (curl: *"Range request not supported (resume failed)."*). Use **Download again**.
+- Streams (HLS/m3u8, DASH, merged audio+video, RTMP, f4m) cannot be resumed. They only offer **Download again**, which starts from the beginning.
+
+---
+
+## Which program downloads what?
+
+E2iPlayer picks the tool automatically:
+
+| Kind of link | Downloader |
+|---|---|
+| Normal file (http/https/ftp) | **wget** (default) or **curl**, set in *Settings → Downloading → Program for file downloads*. If curl is missing, wget is used. |
+| HLS / m3u8 streams | **hlsdl** |
+| DASH (mpd) and some special streams | **ffmpeg** |
+| Separate audio + video (e.g. YouTube) | **MergeDownloader**: downloads both parts and joins them with ffmpeg |
+| f4m | **f4mdump** |
+| RTMP | **rtmpdump** |
+
+If a tool is missing, you get *"Downloader … does not work properly"* or *'Utility "…" can not be found.'* Install it from your image's feed. The Info screen (BLUE → *Info* → *System*) shows which tools are installed.
+
+---
+
+## File names and extra files
+
+- Files are saved in the **Downloads location** (default `/hdd/movie/`) as `<title>.<extension>`. Characters that are not allowed in file names (`/ : * ? " < > |`) are replaced by `-`.
+- If a file with the same name already exists, the new one is called `2. <title>`, `3. <title>`, …
+- A finished file may get a different extension than expected, e.g. `.mkv` instead of `.mp4`, when audio and video are merged.
+- For separate audio + video downloads (e.g. YouTube), E2iPlayer notices when the file already exists and shows *"Download already exists"* instead of downloading it again.
+
+**Normalised names** (*Normalize item / file names*, default on): some hosts give titles and file names in a media-server friendly form:
+- `Show - S01E02 - Title`
+- `Title (2024)`
+- `Show - Title (2024-05-01)`
+
+Used by the mediathek hosts (ARD, ZDF, ARTE, ORF, SRG), serienstream, hdfilme, cineb, kinoking and 7reels.
+
+**Sidecar files** (*Create sidecar files (.txt/.jpg)*, default on): after a complete download, some hosts save the description as `<name>.txt` and the cover as `<name>.jpg` next to the video. Media servers and file browsers can show them. Supported by ARD, ZDF, ARTE, ORF, RTS, YouTube, cineb, kinoking, 7reels, hdfilme, filmpalast and serienstream.
+
+**`.iptv.cmd` files**: only kept when the debug log is on (see [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs)). Otherwise they are deleted automatically.
+
+**Downloaded marker:** items you have downloaded are shown in the host lists with a colour and a small marker (*Mark downloaded items* in *Settings → Service configuration*).
+
+---
+
+## Copying downloads to your PC
+
+- **Web interface:** Download manager → **Watch** on a finished item downloads the file to your PC. See [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface).
+- **FTP / network share:** the files are in the downloads folder (default `/hdd/movie/`).
+
+## Common problems
+
+| Problem | Solution |
+|---|---|
+| Nothing happens after adding | The manager is **stopped**. Press GREEN *Start*, or switch on *Start download manager per default*. |
+| *"File can not be downloaded. Protocol [...] is unsupported"* | This stream type (e.g. some live streams) can't be downloaded. |
+| *"File [...] is already in the downloading queue."* | It is already waiting in the queue. |
+| *"Error occurs during download."* | The detail line says why (host not found, timeout, SSL, HTTP error). Try again later or use another mirror. |
+| Download stops at the same point every time | The link has probably expired. Use *Download again*, or add the item again from the host. |
+
+More messages are explained in [Troubleshooting / FAQ](https://github.com/oe-mirrors/e2iplayer/wiki/Troubleshooting-FAQ#downloads).
