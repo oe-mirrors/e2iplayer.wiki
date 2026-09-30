@@ -115,3 +115,9 @@ Every line starts with `[MyE2i-DUMP <section>]`. The complete files are also sav
 | A Cloudflare check never finishes | Some sites use a Cloudflare variant that leaves no reusable clearance cookie - that is a limit of the site, not of the extension. |
 
 Source code of the extension and the server script: `mye2i-extension/` and `IPTVPlayer/scripts/mye2iserver.py` in the repository.
+
+---
+
+## 🙏 Credits
+
+The MyE2i extension and E2iPlayer itself were originally created by <a href="https://gitlab.com/e2i/e2iplayer">**SamSamSam**</a>. Many thanks to SamSamSam for the original MyE2i extension (up to 1.17) - the current version builds on that work. The original public version from SamSamSam is Closedsource now and only available for acquaintances and family.
