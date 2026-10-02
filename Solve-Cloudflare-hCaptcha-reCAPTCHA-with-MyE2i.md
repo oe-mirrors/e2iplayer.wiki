@@ -60,6 +60,8 @@ The most comfortable way to solve a captcha is on your smartphone. Regular Chrom
 2. Tap the version string in *Settings -> About* 7 or more times to enable the developer options.
 3. Load the extension in the developer options of Edge Canary.
 
+> **Tip:** the phone's camera opens the QR code in the default browser (usually Chrome), not in Edge Canary. Set *Settings -> Captcha configuration -> MyE2i: offer to open the page in (Android)* to **Microsoft Edge Canary** (or the browser you use): the start page then shows a button **Open this page in ...** that switches to that browser with one tap.
+
 ---
 
 ## 2. Configure E2iPlayer
@@ -74,7 +76,7 @@ The most comfortable way to solve a captcha is on your smartphone. Regular Chrom
 1. Try to play / download the video or open the page that is protected.
 2. A new window appears on the receiver with a **QR code and an address**, e.g. `http://192.168.0.20:9001`, and, if *Settings -> Captcha configuration -> MyE2i extension: increase security* is on, a **six-digit code in the window title**. **Do not close this window.** The yellow key (or INFO/HELP) shows a short guide and a QR code that leads to this page.
 3. On your PC or smartphone open the browser with the MyE2i extension and **scan the QR code** (nothing to type) **or type the address** into the address bar (with *increase security* on, enter the six-digit code from the window title when asked).
-4. Press the green **Get ... job** button. The protected site opens in a new tab - solve the Cloudflare check / hCaptcha / reCAPTCHA there. The tab closes itself and E2iPlayer continues on the receiver.
+4. Press the green **Get ... job** button. The protected site opens in a new tab - solve the Cloudflare check / hCaptcha / reCAPTCHA there. The tab closes itself and E2iPlayer continues on the receiver. With *MyE2i: close the start page when done* on, the start page from step 3 closes as well.
 
 > Keep the page from step 3 open until the captcha is solved - the result is passed back through it.
 

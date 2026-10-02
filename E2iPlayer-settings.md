@@ -214,6 +214,7 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 | **Show download manager after adding new item** | Yes | Opens the download manager when you add a download. |
 | **Number of downloaded files simultaneously** | 1 | How many downloads run at the same time (1–50). More parallel downloads = each is slower. |
 | **Program for file downloads (HTTP/FTP)** | wget | Tool for normal file downloads: *wget* or *curl*. Falls back to wget if curl is not installed. HLS/m3u8 and other stream types always use their own tools (hlsdl, ffmpeg, …). |
+| **File format of DASH (MPD) downloads** | MKV | Container of DASH downloads (ffmpeg joins the video and audio parts): *MKV*, *MP4* or *TS*. The finished file gets the matching extension. MKV takes every codec; MP4 and TS can fail with some codecs (e.g. VP9/Opus in TS). If a host sets its own format, that one is used. Buffered playback is not affected. |
 | **Show download notification** | Yes | Short on-screen message when a download finishes or fails. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Download notification duration** | 5 s | How long the message is shown (1–10 s). |
 
@@ -230,10 +231,14 @@ Some sites protect their links with a captcha (reCAPTCHA, hCaptcha, Cloudflare T
 
 | Option | Default | What it does |
 |---|---|---|
-| **Default captcha bypass** | Auto | *MyE2i*: solve the captcha in your PC/phone browser with the MyE2i extension (free, recommended, see [Solve Cloudflare hCaptcha reCAPTCHA with MyE2i](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Cloudflare-hCaptcha-reCAPTCHA-with-MyE2i)). *2captcha.com* / *9kw.eu*: paid solving services, need an API key below. *Auto*: uses MyJDownloader if its login is filled in, otherwise shows a hint. |
+| **Default captcha bypass** | Auto | *MyE2i*: solve the captcha in your PC/phone browser with the MyE2i extension (free, recommended, see [Solve Cloudflare hCaptcha reCAPTCHA with MyE2i](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Cloudflare-hCaptcha-reCAPTCHA-with-MyE2i)). *2captcha.com* / *9kw.eu* / *DeathByCaptcha*: paid solving services, need an API key or account below. *Auto*: uses MyJDownloader if its login is filled in, otherwise shows a hint. |
 | **MyE2i extension: increase security** | No | When on, the address typed by hand needs a six-digit code (shown in the window title) and the QR code carries a one-time key, so nobody else in your network can send results to the box. |
+| **MyE2i: offer to open the page in (Android)** | Default browser | A phone's camera opens the QR code in the default browser, on Android mostly Chrome, which has no extensions. With a browser chosen here (Kiwi, Yandex, Microsoft Edge, Edge Canary / Beta / Dev), the box's start page shows a button *Open this page in …* that opens it in that browser, where the MyE2i extension is installed. The QR code itself stays the plain address. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Launcher URI** | empty | Only with *Own launcher URI*: any address with `{url}` (the whole box address) or `{address}` (the same without `http://`) in it, e.g. `intent://{address}#Intent;scheme=http;package=<app package>;end`. |
+| **MyE2i: close the start page when done** | No | The tab with the captcha always closes itself after solving. When on, the box's start page closes as well once the result has reached the box. |
 | **https://9kw.eu/ API KEY** | empty | Your 9kw.eu key. |
 | **https://2captcha.com/ API KEY** | empty | Your 2captcha.com key. |
+| **https://deathbycaptcha.com/ login / password** | empty | Your DeathByCaptcha account (paid service). Solves reCAPTCHA v2, v3, v2 Enterprise and Cloudflare Turnstile, no hCaptcha. Error messages from the service (wrong login, balance too low, …) are shown on the screen. |
 | **My JDownloader e-mail / password / device name** | empty | Your MyJDownloader account and the name of the JDownloader instance that should solve captchas. |
 
 ## 12. Subtitles configuration
