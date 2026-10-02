@@ -132,7 +132,7 @@ Buttons per item, depending on the status:
 
 - All E2iPlayer settings in the same sections as on the box (see [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings)), plus a **Hosts** section: every host with an on/off switch and, for hosts with their own options, an **Options ▾** button (logins, quality, proxy, …).
 - **Filter settings**: type a word to find an option.
-- A change is **saved immediately** (switches and lists at once, text fields when you leave the field or press Enter). Passwords are never shown; leave the field empty to keep the old one.
+- A change is **saved immediately** (switches and lists at once, text fields when you leave the field or press Enter). Passwords and API keys are never sent to the browser; their field stays empty ("unchanged"), leave it empty to keep the old value or type a new one.
 - Options that only work after a GUI restart are marked **needs a GUI restart**. After changing one, a hint with **Restart GUI now** appears.
 - **PIN settings cannot be changed from the web** (PIN codes and PIN protection on/off, including the XXX host PIN). They are shown with *only on the receiver*.
 - **Settings protected by a PIN:** when *Pin protection for configuration* (or for the whole plugin) is on, the web page shows the settings **read-only**.

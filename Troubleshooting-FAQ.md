@@ -50,8 +50,8 @@ The external player (`exteplayer3` or `gstplayer`) is missing or broken.
 ### "Link is not supported by the gstplayer. Please use the extelayer3 if available."
 The video has separate audio and video streams, which only exteplayer3 can play. Switch to external eplayer3.
 
-### "Try to change extplayer or disable IFD in GSTplayer configuration"
-gstplayer has problems with this stream. Use exteplayer3, or switch on *GSTplayer no IFD workarround* in the external movie player config.
+### "Try to change extplayer or reinstall gst-ifdsrc"
+In buffering mode gstplayer could not open the buffer file via `ifd://`. E2iPlayer only uses `ifd://` when the GStreamer plugin `gst-ifdsrc` is installed and loadable; the Info screen (*System* page) shows its state. Reinstall `gst-ifdsrc` from the feed, or use exteplayer3. (Older versions said *"…or disable IFD in GSTplayer configuration"*; that option no longer exists, the check is automatic now.)
 
 ### "Whole file must be downloaded to start playback!"
 In buffering mode, this MP4 file can only be played after it is fully downloaded (the index is at the end of the file). Wait, or use external eplayer3 without buffering, which starts much faster.

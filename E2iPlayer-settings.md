@@ -20,7 +20,8 @@ The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → 
 |---|---|
 | **UP / DOWN** | Move between options |
 | **LEFT / RIGHT** | Change the value of the selected option |
-| **OK** | Open a folder browser, a sub-screen (*Services configuration*, *External movie player config*), a PIN dialog or run a *Delete … now* action. In the category view: open the category. |
+| **OK** | Open a folder browser, a sub-screen (*Services configuration*, *External movie player config*), a PIN dialog or run a *Delete … now* action. On a text field (login, password, API key): open the virtual keyboard. On a number option: open the numeric keypad (see *Numeric keypad for numbers*). In the category view: open the category. |
+| **0–9** | On a number option: type the value directly |
 | **MENU** | Show all possible values of the selected option in a list |
 | **&lt; / &gt;** | Category view only: jump to the previous / next category |
 | **GREEN** | Save and close |
@@ -31,11 +32,13 @@ The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → 
 
 Many options have sub-options that only appear when the main option is switched on (they are shown indented). Some settings need an Enigma2 GUI restart; E2iPlayer tells you so after saving.
 
+**Logins, passwords and API keys:** passwords and API keys are never shown in clear text in the list, not even in the selected row: one `*` per character, `*****` while the field is empty (like the PIN, so nothing readable ends up on a screenshot). Empty login / e-mail fields show `xxxxx`. Press **OK** to see and edit the real value in the keyboard. The web interface does not send passwords and keys to the browser either; there the field stays empty ("unchanged") until you type a new value.
+
 ## Two layouts: long list or categories
 
 *Settings screen layout* (first option) switches between:
 - **Long list** (default): all options in one list, separated by headers like `----- BASIC CONFIGURATION -----`.
-- **Categories**: first a list of the 13 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back.
+- **Categories**: first a list of the 14 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back.
 
 The options and their order are the same in both layouts. This page follows the same order.
 
@@ -63,6 +66,7 @@ The options and their order are the same in both layouts. This page follows the 
 | Option | Default | What it does |
 |---|---|---|
 | **Virtual Keyboard type** | Auto | Which on-screen keyboard is used for search and text input. *Auto*: E2iPlayer's own keyboard on HD/FHD screens, otherwise the system one. *System*: always Enigma2's keyboard. *Own model*: always E2iPlayer's keyboard. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Numeric keypad for numbers** | Yes | *Auto and Own model only.* Where only a number is wanted (number options in the settings, page jump in hosts like XXX or serienstream.to), a small digits-only keypad opens instead of the full keyboard. The remote's number keys type directly, the allowed range is shown below the field, **GREEN** accepts, **BLUE** toggles the sign where negative values are allowed. Off (or with the *System* keyboard): the full keyboard is used as before. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Background color** | Default | *Own model only.* Background of the keyboard window. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Show suggestions** | Yes | Shows search suggestions while typing. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Default suggestions provider** | Auto | Where suggestions come from (google, bing, duckduckgo, filmweb, imdb or none). |
@@ -94,7 +98,24 @@ The options and their order are the same in both layouts. This page follows the 
 | **https://vk.com/ login / password** | empty | Your vk.com account. Used when a video is hosted on vk.com and needs a login. |
 | **https://1fichier.com/ e-mail / password** | empty | Your 1fichier.com account. Used for links hosted on 1fichier (a premium account avoids waiting times/limits). |
 
-## 4. Security configuration
+## 4. Metadata providers configuration
+
+Some hosts (currently **Bflix** and **serienstream.to**) show movie/series details on the info screen: plot, poster, year, duration, genres, ratings, age rating, seasons/episodes, cast, directors, … E2iPlayer asks the services switched on here, in the order **TMDb → IMDb → TVmaze → Cinemeta → OMDb**, until one knows the title. If none does, the site's own description and picture are shown. Results are cached for 7 days (titles not found for 1 day) in the cache folder (*movie metadata cache*, see *Storage configuration*).
+
+| Option | Default | What it does |
+|---|---|---|
+| **Language of the details (TMDb, IMDb)** | Auto | Language of plot, genres etc. *Auto* = the Enigma2 language. Only TMDb and IMDb deliver translated texts (TMDb falls back to English when there is no translation); TVmaze, Cinemeta and OMDb are always English. |
+| **Use TMDb** | Yes | themoviedb.org. Best results, also for Arabic titles, but only used once an API key is entered below. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**TMDb API key (free at themoviedb.org)** | empty | Your own free TMDb key (*API Key*, not the read access token). No key is built in. |
+| **Use IMDb (no key)** | Yes | imdb.com, no key needed. |
+| **Use TVmaze for series (no key, English)** | Yes | tvmaze.com, series only. |
+| **Use Cinemeta (no key, English)** | Yes | Stremio's Cinemeta catalogue (IMDb based). |
+| **Use OMDb** | No | omdbapi.com, also shows the Rotten Tomatoes and Metacritic ratings. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**OMDb API key (free at omdbapi.com)** | empty | Your own free OMDb key. |
+
+> Without any key, IMDb, TVmaze and Cinemeta already give details for most titles. A TMDb key adds better matches and translated texts.
+
+## 5. Security configuration
 
 | Option | Default | What it does |
 |---|---|---|
@@ -108,7 +129,7 @@ The options and their order are the same in both layouts. This page follows the 
 
 > The XXX host has its own separate PIN in its own settings.
 
-## 5. Skin configuration
+## 6. Skin configuration
 
 | Option | Default | What it does |
 |---|---|---|
@@ -125,7 +146,7 @@ The options and their order are the same in both layouts. This page follows the 
 | &nbsp;&nbsp;&nbsp;&nbsp;**Number of rows / columns** | auto | Only on older images without grid support: layout of the icon grid. |
 | **Create LCD/VFD summary screen** | Yes | Shows playback info on the front display (LCD/VFD) during external playback. *Auto*: only on boxes with a graphical display. |
 
-## 6. Proxies configuration
+## 7. Proxies configuration
 
 Proxy addresses in the form `http://user:pass@ip:port` (user/pass can be omitted). They are **not** used globally. A host only uses them when it offers a proxy option in its own settings (Services configuration → host → OK).
 
@@ -133,7 +154,7 @@ Proxy addresses in the form `http://user:pass@ip:port` (user/pass can be omitted
 |---|---|
 | **Alternative proxy server (1)** … **(5)** | Hosts that have a "Use proxy server:" option in their own settings (e.g. TVP VOD, ARADrama): there you choose *None* or one of the five slots. |
 
-## 7. Storage configuration
+## 8. Storage configuration
 
 | Option | Default | What it does |
 |---|---|---|
@@ -142,7 +163,7 @@ Proxy addresses in the form `http://user:pass@ip:port` (user/pass can be omitted
 | **Folder for config data** | /etc/enigma2/IPTVPlayer/ | Your real data: favourites, watched status, search history, host order and groups, per-host player choice. Include it in your backups. |
 | **Detail/expert mode** | No | Shows the cache/config maintenance options below. |
 
-Press **OK** on a folder to choose another one. E2iPlayer protects itself against missing storage: if the chosen drive is not mounted, it falls back to a safe location instead of filling up the flash.
+Press **OK** on a folder to choose another one. E2iPlayer protects itself against missing storage: if the chosen drive is not mounted, it falls back to a safe location instead of filling up the flash. The folder you chose is remembered and used again automatically at a later start once the drive is there again (a folder you picked yourself in the meantime is kept). Disks that also hold the running image (NeoBoot, boot from USB) count as real storage.
 
 **Expert mode, CACHE:**
 
@@ -166,7 +187,7 @@ Press **OK** on a folder to choose another one. E2iPlayer protects itself agains
 
 > E2iPlayer refuses to empty a folder that also contains your downloads, buffering folder or the other cache/config folder.
 
-## 8. Buffering configuration
+## 9. Buffering configuration
 
 In **buffering mode**, E2iPlayer first downloads the stream to a file and the player plays that file while the download continues. This helps with streams that stutter or that the player cannot open directly. Without buffering, the player gets the stream URL directly, which is usually the better choice.
 
@@ -182,7 +203,7 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 
 > Some links always use buffering (e.g. f4m) or never, regardless of these options. Which player is used in buffering mode is set in *Players & playback*.
 
-## 9. Downloading configuration
+## 10. Downloading configuration
 
 **DOWNLOAD MANAGER**
 
@@ -203,7 +224,7 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 | **Create sidecar files (.txt/.jpg)** | Yes | Saves the description (.txt) and cover (.jpg) next to a downloaded video, for media servers like Plex/Jellyfin/Kodi. Only hosts that support it. |
 | **Normalize item / file names (Show - SxxExx - Title)** | Yes | Titles and download file names in a media-server friendly form, e.g. `Show - S01E02 - Title`, `Title (2024)` or `Show - Title (2024-05-01)`. Currently used by the mediathek hosts (ARD, ZDF, ARTE, ORF, SRG), serienstream.to and hdfilme. |
 
-## 10. Captcha configuration
+## 11. Captcha configuration
 
 Some sites protect their links with a captcha (reCAPTCHA, hCaptcha, Cloudflare Turnstile). A box cannot solve these itself.
 
@@ -215,19 +236,23 @@ Some sites protect their links with a captcha (reCAPTCHA, hCaptcha, Cloudflare T
 | **https://2captcha.com/ API KEY** | empty | Your 2captcha.com key. |
 | **My JDownloader e-mail / password / device name** | empty | Your MyJDownloader account and the name of the JDownloader instance that should solve captchas. |
 
-## 11. Subtitles configuration
+## 12. Subtitles configuration
 
 | Option | Default | What it does |
 |---|---|---|
-| **Use subtitles parser extension if available** | Yes | Uses the fast native subtitle parser (`_subparser`) instead of the slower Python one. Only has an effect if the extension is installed; the *System* page of the Info screen shows whether it is. |
-| **https://subsource.net/ API_KEY** | empty | Key for the SubSource subtitle provider. |
-| **https://subdl.com/ API Key** | empty | Key for the SubDL subtitle provider. |
-| **https://opensubtitles.org/ login / password** | empty | Account for OpenSubtitles.org. |
+| **Use subtitles parser extension if available** | Yes | Uses the fast native subtitle parser (`_subparser`) instead of the slower Python one. Only has an effect if the extension is installed; the *System* page of the Info screen shows whether it is. Without it (or when it fails on a file) the Python parsers read SRT, VTT, ASS/SSA, MicroDVD, SubViewer, TMPlayer and MPL2; the content decides the format, not the file extension. |
+| **https://subsource.net/ API Key** | empty | Optional. SubSource works without a key; with a key the official SubSource API is searched as well. |
+| **https://subdl.com/ API Key** | empty | Optional. SubDL works without a key; with a key the official SubDL API is searched as well. |
+| **https://sub.wyzie.io/ API Key** | empty | Needed for the *Wyzie Subs* provider. Free key from https://store.wyzie.io/redeem. |
+| **https://opensubtitles.org/ login / password** | empty | Optional account for the OpenSubtitles.org providers (higher download limit). Anonymous downloads work too. |
 | **https://napisy24.pl/ login / password** | empty | Account for Napisy24.pl (Polish subtitles). |
+| **https://www.titulky.com/ login / password** | empty | Optional account for Titulky.com (Czech/Slovak). Without it the site's captcha and countdown are shown before a download. |
+| **https://titlovi.com/ login / password** | empty | Needed for Titlovi.com (Balkan languages). Free titlovi.com account; the search uses the API of the official Kodi addon. |
+| **https://www.prijevodi-online.org/ login / password** | empty | Prijevodi-Online.org: series subtitles download without an account, movie subtitles need one. The site currently asks for a captcha at login, which E2iPlayer cannot solve; you then get a message. |
 
-The subtitle providers are used when you search for subtitles during playback. Providers without a key/login may work with limits or not at all.
+The subtitle providers are used when you search for subtitles during playback (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). Most of them need no account: OpenSubtitles (API, REST and v3), SubDL, SubSource, Subf2m, Subtitlecat (incl. machine translations), YTS Subs, MovieSubtitles.org, IndexSubtitle.cc, JustSubtitles.com, Subs.ro, YouTube captions, Napiprojekt.pl (Polish, needs the subtitle parser extension), and Subtitles Mora (Arabic) and Titulky.com (Czech/Slovak), which are only listed when the Enigma2 language is Arabic or Czech/Slovak. Subtitles of the same release (resolution, source, group) as the playing stream are listed first.
 
-## 12. Players & playback configuration
+## 13. Players & playback configuration
 
 | Option | Default | What it does |
 |---|---|---|
@@ -244,13 +269,13 @@ The subtitle providers are used when you search for subtitles during playback. P
 **The players:**
 - **auto**: picks the best available player: external eplayer3 → external gstplayer → internal → standard.
 - **external eplayer3** (`exteplayer3`): E2iPlayer's own FFmpeg-based player. Plays most formats, supports its own subtitles, audio track switching, RAM buffer, software audio decoding. Recommended.
-- **external gstplayer** (`gstplayer`): E2iPlayer's own GStreamer-based player.
+- **external gstplayer**: E2iPlayer's own GStreamer-based player. If `/usr/bin/gstplayer2` is installed (oe-mirrors/iptvplayer-bin-components, also used by ServiceApp) it is used automatically, otherwise the old `/usr/bin/gstplayer`.
 - **internal**: a small player inside E2iPlayer using Enigma2's service playback.
 - **standard**: the normal Enigma2 movie player of your image.
 
-The external players only appear when they are installed (`/usr/bin/exteplayer3`, `/usr/bin/gstplayer`).
+The external players only appear when they are installed (`/usr/bin/exteplayer3`, `/usr/bin/gstplayer2` or `/usr/bin/gstplayer`). The *System* page of the Info screen shows which ones are present.
 
-## 13. Debug configuration
+## 14. Debug configuration
 
 | Option | Default | What it does |
 |---|---|---|
@@ -313,7 +338,8 @@ Opened with **OK** on *External movie player config*. These options apply to **e
 | **Show iframe during audio playback** | Yes | Shows a still picture (like the radio background) while audio-only items play. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Radio iframe file** | /usr/share/enigma2/radio.mvi | The picture shown during audio playback. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Black iframe file** | /usr/share/enigma2/black.mvi | The black picture used above. |
-| **GSTplayer no IFD workarround** | No | Workaround for gstplayer on some boxes: does not pass the audio track number at start. Only turn on if gstplayer fails to start playback. |
+
+> The former option *GSTplayer no IFD workarround* is gone. In buffering mode gstplayer reads the growing buffer file via `ifd://` exactly when the GStreamer plugin `gst-ifdsrc` is installed and loadable; otherwise the file is played without it. The *System* page of the Info screen shows the gst-ifdsrc state (version, "not loadable" for old builds newer GStreamer versions block, or "not installed"). If gstplayer reports an IFD error, reinstall `gst-ifdsrc`.
 
 ---
 

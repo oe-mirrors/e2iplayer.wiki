@@ -9,12 +9,12 @@ Which player E2iPlayer uses, the keys during playback, audio tracks, picture for
 | Player | Description |
 |---|---|
 | **external eplayer3** (`exteplayer3`) | E2iPlayer's own FFmpeg-based player. Plays almost everything, has its own subtitles, audio track choice, RAM buffer and software audio decoding. **Recommended.** |
-| **external gstplayer** (`gstplayer`) | E2iPlayer's own GStreamer-based player. An alternative if eplayer3 has problems with a stream. |
+| **external gstplayer** (`gstplayer2` or `gstplayer`) | E2iPlayer's own GStreamer-based player. An alternative if eplayer3 has problems with a stream. If `/usr/bin/gstplayer2` is installed (oe-mirrors/iptvplayer-bin-components, also used by ServiceApp) it is used automatically, otherwise the old `gstplayer`. |
 | **internal** | A small player inside E2iPlayer, using Enigma2's own playback and the keys of your image's movie player. |
 | **standard** | The normal movie player of your image. |
 | **auto** | Takes the best available: external eplayer3 → external gstplayer → internal → standard. |
 
-The external players are only offered when they are installed (`/usr/bin/exteplayer3`, `/usr/bin/gstplayer`). The Info screen (BLUE → *Info* → *System*) shows whether they are installed.
+The external players are only offered when they are installed (`/usr/bin/exteplayer3`, `/usr/bin/gstplayer2` or `/usr/bin/gstplayer`). The Info screen (BLUE → *Info* → *System*) shows whether they are installed.
 
 ### Which player is used?
 
@@ -148,13 +148,19 @@ If nothing is found: *"Simplify the title and try again."* (e.g. without year or
 
 | Provider | Needs |
 |---|---|
-| SubSource | API key (*Settings → Subtitles*) |
-| SubDL | API key (*Settings → Subtitles*) |
-| OpenSubtitles.org (WWW, REST and API variant) | Login for the API variant (*Settings → Subtitles*) |
-| Podnapisi.net, Titlovi.com, Subscene.com | — |
+| OpenSubtitles.org REST, OpenSubtitles.org API, OpenSubtitles v3 (Stremio) | — (OpenSubtitles.org login optional, *Settings → Subtitles*) |
+| SubSource.net, SubDL.com | — (optional API key: the official API is searched as well) |
+| Subf2m, Subtitlecat (incl. machine translations), YTS Subs, MovieSubtitles.org, IndexSubtitle.cc, JustSubtitles.com | — |
+| Wyzie Subs | Free API key from store.wyzie.io (*Settings → Subtitles*) |
+| Titlovi.com | Free titlovi.com account (*Settings → Subtitles*) |
 | Napisy24.pl, Napiprojekt.pl | Polish; Napisy24 login optional; Napiprojekt needs the subtitle parser extension |
-| Subtitles.gr, Subs.ro, Prijevodi-Online.org | Greek, Romanian, Croatian |
-| YouTube, PopcornSubtitles | Only when the video comes from there |
+| Subs.ro | Romanian |
+| Prijevodi-Online.org | Croatian/Serbian; series without account, movies need a login (the site currently asks for a captcha at login, which E2iPlayer cannot solve) |
+| Titulky.com | Czech/Slovak, only listed with Enigma2 language Czech or Slovak; login optional, otherwise the site's captcha and countdown are shown |
+| Subtitles Mora (archive.org) | Arabic, only listed with Enigma2 language Arabic |
+| YouTube | Only when the video comes from YouTube |
+
+Providers for your Enigma2 language come first. Subtitles of the same release as the playing stream (resolution, source, group) are listed first. Removed because the sites are gone or blocked: OpenSubtitles.org WWW, Podnapisi.net, Subscene.com, PopcornSubtitles, Subtitles.gr.
 
 Downloaded subtitles are stored in the cache folder (`<cache folder>/Subtitles/`) and can be cleaned up in *Settings → Storage → Detail/expert mode*. Packed subtitles need `unzip` / `unrar` on the box.
 
@@ -162,10 +168,10 @@ Downloaded subtitles are stored in the cache folder (`<cache folder>/Subtitles/`
 With *Automatically turn on external subtitles* (on by default), a file with the same name as a local video (e.g. `movie.srt` for `movie.mp4`) is loaded automatically, as long as you haven't chosen another subtitle for this video before.
 
 ### Formats
-- **Always supported:** SRT, WebVTT (`.vtt`), MPL.
-- **With the subtitle parser extension** (`_subparser`), also: SSA/ASS, SMI, RT, TXT, SUB (MicroDVD), DKS, JSS, PSB, TTML.
+- **Always supported:** SRT, WebVTT (`.vtt`), MPL/MPL2, SSA/ASS, MicroDVD, SubViewer and TMPlayer (also in `.sub` / `.txt` files; the content decides the format, not the extension).
+- **With the subtitle parser extension** (`_subparser`), also: SMI, RT, DKS, JSS, PSB, TTML.
 
-The extension is also faster. The Info screen (*System* page) shows whether it is installed. It can be switched off with *Use subtitles parser extension if available*.
+The extension is also faster. When it fails on a file, the Python parsers are tried. The Info screen (*System* page) shows whether it is installed. It can be switched off with *Use subtitles parser extension if available*.
 
 ### Look
 Font size, colour, background, border, shadow, position and line wrapping are set in the **external movie player config** (MENU → *Configuration* during playback). Most changes are visible immediately. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#external-movie-player-config).
@@ -205,7 +211,7 @@ The positions are stored together with audio/subtitle choices in the movie metad
 | No sound | Software decoder for that audio format (external player config) |
 | Wrong picture format | RED → *Video policy* / *Aspect* |
 | Player doesn't start | Other player (BLUE → *Set active movie player*); check the Info screen whether it is installed |
-| gstplayer problems | Use eplayer3, or *GSTplayer no IFD workarround* |
+| gstplayer problems | Use eplayer3. In buffering mode: check *gst-ifdsrc* on the Info screen (*System*) and reinstall it if it is "not loadable" |
 | Subtitles out of sync | BLUE → *Synchronize* |
 
 More in [Troubleshooting / FAQ](https://github.com/oe-mirrors/e2iplayer/wiki/Troubleshooting-FAQ#links-and-playback).
