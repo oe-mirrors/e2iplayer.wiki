@@ -62,6 +62,8 @@ The most comfortable way to solve a captcha is on your smartphone. Regular Chrom
 
 > **Tip:** the phone's camera opens the QR code in the default browser (usually Chrome), not in Edge Canary. Set *Settings -> Captcha configuration -> MyE2i: offer to open the page in (Android)* to **Microsoft Edge Canary** (or the browser you use): the start page then shows a button **Open this page in ...** that switches to that browser with one tap.
 
+> **Tip:** some sites send phones to their own mobile domain (e.g. `topvids.net` -> `m.topvids.cc`). The Cloudflare cookie is then made for that other domain, and the box still gets *403 Forbidden* after the captcha was solved. Switch on **Desktop site** in the Edge menu before solving: the browser stays on the address the box asks for.
+
 ---
 
 ## 2. Configure E2iPlayer
