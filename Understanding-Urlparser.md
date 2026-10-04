@@ -1,162 +1,130 @@
-1. **urlparser.py**
+## What the urlparser does
 
-**Role**
-There are two type of url we can found in sites:
+There are two kinds of links on a site:
 
-* Direct urls: they directly address to stream or m3u8 playlist and then they are passed to player without any other operation.
-* Urls of video server (e.g. Youtube, Openload, Verystream, Videoweed, Nowvideo, ....)
-They open a page in server and show video only after some operations (viewing ads, answering questions, pressing play on player).
-The role of urlparser is to search direct urls in server pages, without any operation of user. This is a difficult role, because programmers of video servers want users to watch their pages in browser and to reach videos only after ads.
-So direct urls are obfuscated, sometimes crypted.
-Good news are that once written the method to get urls from a server, this can be used by all hosts that contains urls toward this server.
+* **direct links** to a stream (`.mp4`, `.m3u8`, `.mpd`) - they go to the player as they are
+* **hoster links** (VOE, Filemoon, Dood, YouTube, ok.ru, ...) - a page with a player; the stream appears only after JavaScript ran, ads were shown, a button was clicked
 
-**Structure**
-`urlparser.py` is a very big file in folder `IPTVPlayer/libs` that is a huge switch statement: a big dict shows all domains that are managed by it.
+The urlparser (`IPTVPlayer/libs/urlparser.py`) finds the stream behind a hoster link without a browser. Hosters try hard to prevent exactly that, so their pages are obfuscated and change often. The good news: a resolver written once works for every host that links to this hoster.
 
+## How a host uses it
+
+```python
+# in getLinksForVideo(): only offer links the urlparser knows
+if self.up.checkHostSupport(url) == 1:
+    linksTab.append({'name': self.up.getHostName(url, True), 'url': strwithmeta(url, {'Referer': pageUrl}), 'need_resolve': 1})
+
+# in getVideoLinks(): when the user picks such a link
+return self.up.getVideoLinkExt(url)
 ```
+
+| method | returns |
+|---|---|
+| `checkHostSupport(url)` | `1` known, `0` unknown, `-1` known as not supported |
+| `getHostName(url, nameOnly=False)` | `voe.sx`, with `nameOnly=True` just `voe` |
+| `getVideoLinkExt(url)` | list of `{'name': ..., 'url': ...}` - the streams, best quality first. Empty when the resolver failed; the reason is then set as "last error" (e.g. `Hosting "xyz.com" unknown.`) |
+
+## How it is built
+
+`urlparser.py` holds two classes. `urlparser` has the big dict `hostMap`: domain → resolver function. `pageParser` holds the resolver functions themselves (`parserVOESX`, `parserOKRU`, ...).
+
+```python
 self.hostMap = {
-                       'lookmovie.ag' :         self.pp.parserLOOKMOVIE,
-                       '1fichier.com':          self.pp.parser1FICHIERCOM    ,
-                       '1tv.ru':                self.pp.parser1TVRU          ,
-                       '37.220.36.15':          self.pp.parserMOONWALKCC    ,
-                       '7cast.net':             self.pp.parser7CASTNET      ,
-                       'abcast.biz':            self.pp.parserABCASTBIZ     ,
-                       'abcast.net':            self.pp.parserABCASTBIZ     ,
-                       'aflamyz.com':           self.pp.parserAFLAMYZCOM     ,
-                       'akvideo.stream':        self.pp.parserAKVIDEOSTREAM ,
-...............
-                       'yourvideohost.com':     self.pp.parserYOURVIDEOHOST ,
-                       'youtu.be':              self.pp.parserYOUTUBE       ,
-                       'youtube.com':           self.pp.parserYOUTUBE       ,
-                       'youtube-nocookie.com':  self.pp.parserYOUTUBE       ,
-                       'youwatch.org':          self.pp.parserYOUWATCH      ,
-                       'yukons.net':            self.pp.parserYUKONS        ,
-                       'zalaa.com':             self.pp.parserZALAACOM      ,
-                       'zerocast.tv':           self.pp.parserZEROCASTTV    ,
-                       'zstream.to':            self.pp.parserZSTREAMTO      
-        }
+    "1fichier.com": self.pp.parser1FICHIERCOM,
+    ...
+    "filemoon.sx": self.pp.parserBYSE,
+    ...
+    "voe.sx": self.pp.parserVOESX,
+    ...
+}
 ```
 
-The second part of couples are names of functions called to find direct urls.
-
-**Adding a new server**
-
-In previous example we have found this url https://onlystream.tv/e/6pvw6ticrzlg/, but urlparser couldn't recognize it, as shown in log
+To find the resolver, `getParser()` takes the domain of the url without `www.` (`https://www.voe.sx/e/abc` → `voe.sx`) and looks it up; if it is not there, it tries once more without the first part (`player.example.com` → `example.com`). The debug log shows this:
 
 ```
-_________________getHostName: [https://onlystream.tv/e/6pvw6ticrzlg/] -> [onlystream.tv]
-urlparser.getParser II try host[onlystream.tv]->host2[tv]
-https://onlystream.tv/e/6pvw6ticrzlg/
+_________________getHostName: [https://newhoster.com/e/6pvw6ticrzlg] -> [newhoster.com]
+urlparser.getParser II try host[newhoster.com]->host2[com]
 ```
 
-so if we want to see videos from onlystream, we shall add this server to urlparser. So let's add a line in dict
+Helpers in `libs/urlparserhelper.py` and `tools/iptvtypes.py` that every resolver uses:
 
-```
-                       'onet.pl':               self.pp.parserONETTV        ,
-                       'onet.tv':               self.pp.parserONETTV        ,
-                       'onlystream.tv':         self.pp.parserONLYSTREAM    ,
-                       'openlive.org':          self.pp.parserOPENLIVEORG   ,
+* `urlparser.decorateUrl(url, {'User-Agent': ..., 'Referer': ..., 'Origin': ...})` - attaches the headers the player must send (many CDNs answer 403 without the right Referer/UA) and detects the protocol (`m3u8`, `mpd`, ...)
+* `getDirectM3U8Playlist(url, sortWithMaxBitrate=99999999)` - reads an HLS master playlist and returns one entry per quality, best first
+* `getMPDLinksWithMeta(url)` - the same for DASH
+* `strwithmeta(url, {...})` - a string that carries a `meta` dict; `url.meta.get('Referer')` reads it back
+* subtitles: `'external_sub_tracks': [{'title': '', 'url': ..., 'lang': 'en'}]` in the meta of the stream url
 
-```
+## A new domain of a known hoster
 
-and let's start to code its function
+Most "unknown hoster" errors today are not new hosters, but new domains of known ones - hosters change domains every few weeks. Open the link in the browser: if the player page looks like one the urlparser knows (same player, same url scheme `/e/<id>`), adding the domain is enough:
 
-```
-        def parserONLYSTREAM(self, baseUrl):
-        printDBG("parserONLYSTREAM baseUrl[%s]" % baseUrl)
-        
-        # do something
-        return []
+```python
+            "newdomain-of-voe.com": self.pp.parserVOESX,
 ```
 
-Let's try to code a function for server "onlystream.tv"
-Opening a page, we obtain a code similar to 🔗[this](https://gitlab.com/maxbambi/e2iplayer/-/wikis/uploads/5c59e12e64aa42caa1f63f82ed3ad720/example_onlystream.html).
-Page contains a lot of javascript code and it is typical with this kind of pages, because javascript routines modify dinamically own pages and open new windows for showing us annoying ads.
-Looking for url, luckily we can found these lines
+Many hosters are built on the same software (JWPlayer pages, often with packed JavaScript). For those there is the generic `parserJWPLAYER` - try it before you write a new resolver.
 
-```
-  jwplayer("vplayer").setup({
-    sources: [{file:"https://t29old.ostreamcdn.com/u5kj6x6qcdhlsdgge7dggmqcjyxf7jc2d3vrlxtncj2jbw524ykihw7ie43q/v.mp4",label:"720p"}],
-     "logo": {
-    "file": "//cdn.onlystream.tv/images/player-logo.png",
-    "link": "https://onlystream.tv",
-    "hide": "false",
-    "position": "control-bar"
-  },
-```
+## A new resolver
 
-and these ones
+When no existing resolver fits, add a function to `pageParser` and an entry to `hostMap`. Before you start, look at [ResolveURL](https://github.com/Gujal00/ResolveURL/tree/master/script.module.resolveurl/lib/resolveurl/plugins) - the Kodi resolvers are maintained very actively and usually show the current trick of a hoster.
 
-```
-tracks: [{file: "https://onlystream.tv/dl?op=get_slides&length=5906.76&url=https://t29old.ostreamcdn.com/i/01/00195/dtf032mrwm3y0000.jpg", kind: "thumbnails"},
-{file: "https://onlystream.tv/srt/00324/6pvw6ticrzlg_Serbian.vtt", label: "Serbian", kind: "captions","default": true},
-{file: "https://onlystream.tv/srt/empty.srt", label: "Upload SRT", kind: "captions"}]
+A typical player page:
+
+```html
+<script>
+jwplayer("vplayer").setup({
+    sources: [{file: "https://cdn.newhoster.com/hls/abc/master.m3u8", label: "720p"}],
+    tracks: [{file: "https://newhoster.com/srt/abc_eng.vtt", label: "English", kind: "captions"}],
+    image: "https://newhoster.com/thumb/abc.jpg"
+});
+</script>
 ```
 
-that contain direct url of stream and an url for subtitles.
+The resolver:
 
-Through regular expressions, we can grab useful urls. Final function is:
-
-```
-    def parserONLYSTREAM(self, baseUrl):
-        printDBG("parserONLYSTREAM baseUrl[%s]" % baseUrl)
-
-        def checkTxt(txt):
-            txt = txt.replace('\n', ' ')
-            if txt.find('file:'):
-                txt = txt.replace('file:', '"file":')
-            if txt.find('label:'):
-                txt = txt.replace('label:', '"label":')
-            if txt.find('kind:'):
-                txt = txt.replace('kind:', '"kind":')
-            return txt
-                
-        sts, data = self.cm.getPage(baseUrl)
+```python
+    def parserNEWHOSTER(self, baseUrl):
+        printDBG("parserNEWHOSTER baseUrl[%s]" % baseUrl)
+        HTTP_HEADER = self.cm.getDefaultHeader(browser='chrome')
+        # the page of the host that embedded the player, set by the host with strwithmeta
+        HTTP_HEADER['Referer'] = strwithmeta(baseUrl).meta.get('Referer', baseUrl)
+        # /f/<id> is the download page, /e/<id> the player
+        url = baseUrl.replace('/f/', '/e/')
+        sts, data = self.cm.getPage(url, {'header': HTTP_HEADER})
         if not sts:
             return []
 
-        urlsTab=[]
         subTracks = []
-        
-        # subtitles search
-        t = re.findall("tracks: \[(.*?)\]", data, re.S)
-        if t:
-            txt = checkTxt("[" + t[0] + "]")
-            printDBG(txt)
-            tracks = json_loads(txt)
-            printDBG(str(tracks))
-            
-            for tr in tracks:
-                if tr.get('kind','') == 'captions':
-                    printDBG(str(tr))
-                    srtUrl = tr.get('file','')
-                    if srtUrl != '' and not ('empty.srt' in srtUrl):
-                        label = tr.get('label', 'srt')
-                        srtFormat = srtUrl[-3:]
-                        params = {'title': label, 'url': srtUrl, 'lang': label.lower()[:3], 'format': srtFormat}
-                        printDBG(str(params))
-                        subTracks.append(params)
-                    
-        # stream search
-        s = re.findall("sources: \[(.*?)\]", data, re.S)
-        if not s:
+        for subUrl, label in re.findall(r'''file:\s*["']([^"']+\.(?:vtt|srt))["'],\s*label:\s*["']([^"']+)["']''', data):
+            subTracks.append({'title': label, 'url': subUrl, 'lang': label[:2].lower()})
+
+        streamUrl = self.cm.ph.getSearchGroups(data, r'''sources:\s*\[\{\s*file:\s*["']([^"']+)["']''')[0]
+        if not streamUrl:
             return []
-        
-        txt = checkTxt("[" + s[0] + "]")
-        printDBG(txt)
-        
-        links = json_loads(txt)
-        #printDBG(str(links))
-        for l in links:
-            if 'file' in l:
-                url = urlparser.decorateUrl(l['file'], {'Referer' : baseUrl, 'external_sub_tracks':subTracks})
-                params = {'name': l.get('label', 'link') , 'url': url}
-                printDBG(params)
-                urlsTab.append(params)
-        
-        return urlsTab
+        host = urlparser.getDomain(url, False)  # https://newhoster.com/
+        streamUrl = urlparser.decorateUrl(streamUrl, {'User-Agent': HTTP_HEADER['User-Agent'], 'Referer': host,
+                                                      'Origin': host[:-1], 'external_sub_tracks': subTracks})
+        if '.m3u8' in streamUrl:
+            return getDirectM3U8Playlist(streamUrl, sortWithMaxBitrate=99999999)
+        return [{'name': 'MP4', 'url': streamUrl}]
 ```
 
-Now a new server is added to urlparser and we can watch videos in e2iplayer from it!
+and in `hostMap`, in alphabetical order:
 
-thx for this original Text to [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/Understanding-Urlparser)
+```python
+            "newhoster.com": self.pp.parserNEWHOSTER,
+```
+
+Rules for resolvers:
+
+* HTTP only through `self.cm`, Python 2 and 3 compatible (see [Host standard](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features#1-python-2-and-3))
+* return `[]` when nothing was found - never a half url
+* always `decorateUrl()` the stream with the User-Agent of the request and the Referer/Origin the hoster expects; the player uses exactly these headers
+* best quality first; one entry per quality, with a readable `name`
+* no new domain entries without testing a real link of that domain
+
+Obfuscated pages (escaped strings, packed JavaScript, code that has to run) are covered in [Another new server in urlparser: typical strategies](https://github.com/oe-mirrors/e2iplayer/wiki/Another-new-server-in-urlparser:-typical-strategies).
+
+---
+
+Based on the original text by [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/Understanding-Urlparser), thank you!

@@ -22,6 +22,7 @@
 * [Index: hosts and urlparser](https://github.com/oe-mirrors/e2iplayer/wiki/Index-on-how-to-create-hosts-and-handle-urlparser)
 * [Adding a new host](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer)
 * [Host example: building lists from HTML](https://github.com/oe-mirrors/e2iplayer/wiki/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
+* [Host standard: watched, favourites, paging, INFO ...](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features)
 * [Host example: config, cookies, Cloudflare, captchas](https://github.com/oe-mirrors/e2iplayer/wiki/Other-example-of-host:-config-options,-cookies,-cloudflare-protection-and-captchas)
 * [Building a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function)
 * [Understanding urlparser](https://github.com/oe-mirrors/e2iplayer/wiki/Understanding-Urlparser)

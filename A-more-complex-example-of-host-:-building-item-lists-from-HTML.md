@@ -1,336 +1,244 @@
-E2iplayer is basically a browser, that searches in html useful informations and links.
-So it is very important to know how to read and search tags, text and urls in html pages.
+E2iPlayer is basically a browser without a screen: a host loads the pages of a site, searches the HTML (or JSON) for titles, images and links, and turns them into lists. So the main skill is reading a page's source and finding stable markers in it.
 
-Some users asked me to add a new host in balkan section that grabs movie streaming from site https://filmowood.com/.
-I take this occasion to show how to build some parts of this new host.
+This page walks through 🔗[hostTemplate.py](https://github.com/oe-mirrors/e2iplayer/blob/python3/Wiki-Files/hostTemplate.py), a complete movie/series host. The site it is written for is made up, the HTML it expects is shown here and in the comments of the file - with a real site you replace the markers, the structure stays the same.
 
-1. **Renaming template**
+## 1. Start from the template
 
-I start from template shown in [previous page](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer), renaming of occurrences of nameofhost and writing real urls. 🔗[hostfilmowood_v1.py](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/hostfilmowood_v1.py)
+Copy `hostTemplate.py` to `IPTVPlayer/hosts/hostmysite.py`, replace `template`/`Template` by your host name and set the main url:
 
-2. **Building main menu**
-
-Tipical main menu of a movies website includes these options:
-
-* Movies
-* Tv series
-* Popular
-* Search
-* Search History
-
-so code for function listMainMenu could be this one. Labels are always written in _() to allow the use of localized strings.
-
-```
- def listMainMenu(self, cItem):   
-        printDBG('Filmowood.listMainMenu')
-        MAIN_CAT_TAB = [{'category':'list_items',      'title': _('Movies') , 'url' : self.getFullUrl('/') },
-                        {'category':'list_items',      'title': _('Popular'), 'url' : self.getFullUrl('/popularni-online-filmovi-sa-prevodom') },
-                        {'category':'list_items',      'title': _('Series') , 'url': self.getFullUrl('/online-serije-sa-prevodom') }    ,
-                        {'category':'search',          'title': _('Search'),    'search_item':True, },
-                        {'category':'search_history',  'title': _('Search history'),     }] 
-        self.listsTab(MAIN_CAT_TAB, cItem)  
+```python
+def gettytul():
+    return 'https://www.mysite.com/'
 ```
 
-![1_0_19_2197_5_13E_EEEE0000_0_0_0_20191112200552](https://github.com/user-attachments/assets/9fb3d7a8-fdfd-4bc2-91f5-147095bdf6ea)
+`self.getFullUrl('/movies/')` turns relative links of the site into full urls based on this main url.
 
-3. **handleService function**
+## 2. Look at the site first
 
-The function handleService routes execution of code during navigation in host.
-In this example we have only two types of categories of items ("list_items", and "explore_item"), so it is quite simple to manage types.
+Open the site in a desktop browser with the developer tools (F12):
 
+* **Elements / view-source**: the HTML of the lists - what surrounds one title, its link, its image, the pagination.
+* **Network**: many sites load their lists or the player with a separate request (XHR/fetch, often JSON). That request is usually easier and more stable to use than the HTML around it.
+* Compare the source of the page (`Ctrl+U`) with the elements view: what only appears in the elements view is created by JavaScript - the host does not run JavaScript, so it has to find where the data comes from.
+
+On the box, `printDBG(data)` writes what the host really received into the debug log - sites often answer a box (other IP, no JavaScript, other User-Agent) with something else than your browser.
+
+## 3. The main menu
+
+```python
+self.MENU = [
+    {'category': 'list_items', 'title': _('Movies'), 'url_tpl': self.getFullUrl('/movies/page/{page}/')},
+    {'category': 'list_items', 'title': _('Series'), 'url_tpl': self.getFullUrl('/series/page/{page}/')},
+] + self.searchItems()
 ```
 
- def handleService(self, index, refresh = 0, searchPattern = '', searchType = ''):
-        printDBG('Filmowood.handleService start')
-        
-        CBaseHostClass.handleService(self, index, refresh, searchPattern, searchType)
+Labels are written in English inside `_()`, so they can be translated. `self.searchItems()` adds *Search*, *Search history*, *Edit search history* and *Delete search history* (see [Building a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function)).
 
-        name     = self.currItem.get("name", '')
-        category = self.currItem.get("category", '')
-        
-        printDBG( "handleService: >> name[%s], category[%s] " % (name, category) )
-        self.currList = []
-        
-        #MAIN MENU
-        if name == None:
-            self.listMainMenu({'name':'category'})
-        elif category == 'list_items':
-            self.listItems(self.currItem)
-        elif category == 'explore_item':
-            self.exploreItems(self.currItem)       
-        #SEARCH
-        elif category in ["search", "search_next_page"]:
-            cItem = dict(self.currItem)
-            cItem.update({'search_item':False, 'name':'category'}) 
-            self.listSearchResult(cItem, searchPattern, searchType)
-        #HISTORIA SEARCH
-        elif category == "search_history":
-            self.listsHistory({'name':'history', 'category': 'search'}, 'desc', _("Type: "))
-        else:
-            printExc()
-        
-        CBaseHostClass.endHandleService(self, index, refresh)
+`url_tpl` is the url of the list with `{page}` for the page number - the list function and the paging rows use it (see [Host standard → paging](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features#9-first-page-jump-next-page)).
 
+## 4. handleService: the router
 
+Every time the user opens a row, `handleService()` runs with that row in `self.currItem`. Its `category` decides which function fills the new list:
+
+```python
+def handleService(self, index, refresh=0, searchPattern='', searchType=''):
+    CBaseHostClass.handleService(self, index, refresh, searchPattern, searchType)
+    if isJumpItem is not None and isJumpItem(self.currItem):
+        self.currItem = jumpTarget(self, self.currItem)
+    name = self.currItem.get('name', '')
+    category = self.currItem.get('category', '')
+    self.currList = []
+
+    if name is None:                       # the host was just opened
+        self.listsTab(self.MENU, {'name': 'category'})
+    elif category == 'list_items':
+        self.listItems(self.currItem)
+    elif category == 'list_seasons':
+        self.listSeasons(self.currItem)
+    elif category == 'list_episodes':
+        self.listEpisodes(self.currItem)
+    elif category in ('search', 'search_next_page'):
+        cItem = dict(self.currItem)
+        cItem.update({'search_item': False, 'name': 'category'})
+        self.listSearchResult(cItem, searchPattern, searchType)
+    elif category == 'search_history':
+        self.listsHistory({'name': 'history', 'category': 'search'}, 'desc')
+    else:
+        printExc()
+
+    CBaseHostClass.endHandleService(self, index, refresh)
 ```
 
-After these changes source file has become 🔗[hostfilmowood_v2.py](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/hostfilmowood_v2.py)
+The category names are yours. Video rows are not routed here - opening a video calls `getLinksForVideo()`.
 
-It is time to start to open and read web pages.
+## 5. A list from HTML
 
-4. **listItems function**
+The movie list of the site looks like this:
 
-This is the first function where we read the content of a web page. So let's get url from current item
-
-```
- def listItems (self, cItem):
-        printDBG('Filmowood.listItems')
-        url = cItem['url']
-                        
-        sts, data = self.getPage(url)
-                        
-        if not sts:
-            return
-        
-        #go on
-        printDBG(data)
-
-```
-`sts` return True or False according to the status code of http connection (200, 403 and so on): in most cases we should stop the function when sts is False.
-
-If sts is True execution goes on and html page is written in log. The source of page is visible in 🔗[this HTML file](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/main_page_filmowood.html)
-
-Pages are often rich of text, but we are interesting only in movies: titles, descriptions, urls of them and urls of images.
-By viewing html in an editor, we can realize that movies infos are placed between these two tags:
-`<div id="container" class="with_teaser">` and `<div class="nav-previous alignleft">`
-
-This function cuts the useful part of page.
-```
-tmp = self.cm.ph.getDataBeetwenMarkers(data, '<div id="container" class="with_teaser">' , '<div class="nav-previous alignleft">', False)[1]
-```
-If you are afraid that a minor change or an added space causes text not to be found, there is a possibility to pass to function `getDataBeetwenMarkers` a triple of strings instead an only one. `('<div','>','container')` searches all  tags with string 'container' in itself. This second version is more stable to changes, even if it can accept wrong tags.
-
-Now 'tmp' contains all useful text about movies. Reading the content of this variable, we can see that every movie section starts with an `<a >` tag and ends with its closure `</a>`
-
-```
-<a href="https://filmowood.com/online-filmovi-sa-prevodom/falling-inn-love/" id="post-21076"    target="_blank"
-class="movie gte0 gte1 gte2 gte3 gte4 gte5 gte6 gte7 gte8 gte9">
-<div class="cover">
-<div class="poster">
-<img src="https://filmowood.com/wp-content/uploads/2019/09/MV5BNWE1NmMzNjUtMDc3NS00ZjBlLTllMTktZTVkMWQzZGVlYzdhXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_SY1000_CR006751000_AL_-180x270.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" sizes="(max-width: 767px) 89vw, (max-width: 1000px) 54vw, (max-width: 1071px) 543px, 580px" />        </div>
-<strong class="title">
-<span class="poster-name" data-t-item-title="">Falling Inn Love 2019</span>
-</strong>
+```html
+<div class="items">
+<article class="item movie"><a href="/movie/the-general-1926/"><img src="/img/the-general-1926.png" alt="The General"></a>
+<h3 class="title">The General</h3><span class="year">1926</span><p class="plot">Plot of The General &amp; more.</p></article>
+<article class="item movie"> ... </article>
 </div>
-</a><!-- #post -->                                
-<a href="https://filmowood.com/online-filmovi-sa-prevodom/paper-year/" id="post-21061"    target="_blank"
-class="movie gte0 gte1 gte2 gte3 gte4 gte5 gte6 gte7 gte8 gte9">
-<div class="cover">
-<div class="poster">
-<img src="https://filmowood.com/wp-content/uploads/2019/09/Paper-Year_46a0cecf-38b4-4b9d-af3f-b323a7acc02d_lg-180x270.jpg" class="attachment-thumbnail size-thumbnail wp-post-image" alt="" sizes="(max-width: 767px) 89vw, (max-width: 1000px) 54vw, (max-width: 1071px) 543px, 580px" />        </div>
-<strong class="title">
-<span class="poster-name" data-t-item-title="">Paper Year 2019</span>
-</strong>
-</div>
-</a><!-- #post -->    
+<div class="pagination"><span class="current">1</span><a class="page-numbers" href="/movies/page/2/">2</a>
+<a class="page-numbers" href="/movies/page/3/">3</a><a class="next page-numbers" href="/movies/page/2/">Next</a></div>
 ```
 
-So we can select every single movie with this function
+First load the page. `getPage()` returns `(sts, data)`: `sts` is False when the request failed (no connection, HTTP error) - then stop:
 
-```
-movies = self.cm.ph.getAllItemsBeetwenMarkers(tmp,'<a','</a>')
-```
-
-Now using a for cycle we can analyse every string in array named `movies` and grab informations and urls
-
-```
- for m in movies:
-            title = self.cleanHtmlStr(m)
-            url = self.cm.ph.getSearchGroups(m, "href=['\"]([^'^\"]+?)['\"]")[0]
-            icon = self.cm.ph.getSearchGroups(m, "src=['\"]([^'^\"]+?)['\"]")[0]
-            params = {'category':'explore_item','title':title, 'icon': icon , 'url': url}
-            printDBG(str(params))
-            self.addDir(params)
+```python
+def listItems(self, cItem):
+    page = int(cItem.get('page', 1) or 1)
+    sts, data = self.getPage(cItem['url_tpl'].format(page=page))
+    if not sts:
+        return
 ```
 
-This is the result of code in GUI:
-![1_0_19_2197_5_13E_EEEE0000_0_0_0_20191112204614](https://github.com/user-attachments/assets/038b719f-6ad3-40db-9b2d-7a83d3430e42)
+Then cut the page into one piece per title. The parsing helpers are in `self.cm.ph` (`libs/pCommon.py`, class `CParsingHelper`):
 
-Next step: movie page
-
-5. **exploreItem function**
-
-Now it's time to find direct urls of streaming of a movie. So let's analyse html content of a single page of a movie, starting from url obtained from main page.
-First part of function is similar to listItem function
-
-```
-def exploreItems (self, cItem):
-        printDBG('Filmowood.exploreItem %s' % cItem)
-        url = cItem['url']
-                        
-        sts, data = self.getPage(url)
-                        
-        if not sts:
-            return
+```python
+for item in self.cm.ph.getAllItemsBeetwenMarkers(data, ('<article', '>', 'item'), '</article>'):
 ```
 
-The content of a movie page it is similar to 🔗[this one](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/movie_page_filmowood.html) .
-Let's search for links.
-In this case it is simple, because page presents an embedded frame with not obfuscated informations
+A marker can be a string or a tuple `(start, end, must contain)`: `('<article', '>', 'item')` is any `<article ...>` tag that contains `item` between `<article` and `>` - whatever the other attributes are. That is more robust than the exact string `'<article class="item movie">'`, which breaks as soon as the site adds a class.
 
-```
-<iframe src="https://onlystream.tv/e/6pvw6ticrzlg/" scrolling="no" frameborder="0" width="100%" height="545" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" style="text-align: center;margin-top: 24px;box-shadow: 0px 0px 10px #fff8f8;    max-width: 970px;"></iframe>
-```
-Using ph library I can get url
-```
-frames = self.cm.ph.getAllItemsBeetwenMarkers(data,'<iframe','</iframe>') 
-        for f in frames:
-            url = self.cm.ph.getSearchGroups(f, "src=['\"]([^'^\"]+?)['\"]")[0]    
-            printDBG("found url %s" % url)
-```
-After reboot and execution, I can check log and see found url. Ops, urls are two!
-But with an if statement, I can simply select good url from false one
+From each piece take what you need:
 
-```
-found url https://onlystream.tv/e/6pvw6ticrzlg/
-found url https://www.facebook.com/plugins/share_button.php?href=https://filmowood.com/online-filmovi-sa-prevodom/falling-inn-love/&layout=button_count&size=large&mobile_iframe=true&appId=131949020287634&width=106&height=28
+```python
+    itemUrl = self.getFullUrl(self.cm.ph.getSearchGroups(item, r'''href=['"]([^'"]+)['"]''')[0])
+    title = self.cleanHtmlStr(self.cm.ph.getDataBeetwenNodes(item, ('<h3', '>'), ('</h3', '>'), False)[1])
+    icon = self.getFullIconUrl(self.cm.ph.getSearchGroups(item, r'''src=['"]([^'"]+)['"]''')[0])
+    year = self.cm.ph.getSearchGroups(item, r'class="year">\s*(\d{4})')[0]
+    desc = self.cleanHtmlStr(self.cm.ph.getDataBeetwenNodes(item, ('<p', '>', 'plot'), ('</p', '>'), False)[1])
 ```
 
-So the final version of function is:
+| helper | returns |
+|---|---|
+| `getSearchGroups(data, regex)` | list of the regex groups, `''` for each when nothing matched - so `[0]` is always safe |
+| `getDataBeetwenMarkers(data, m1, m2, withMarkers=True)` / `getDataBeetwenNodes(...)` | `(found, text)` of the first match - take `[1]` |
+| `getAllItemsBeetwenMarkers(data, m1, m2, withMarkers=True)` / `getAllItemsBeetwenNodes(...)` | list of all matches |
+| `rgetDataBeetwenMarkers2(...)`, `rgetAllItemsBeetwenMarkers(...)` | the same, searching from the end |
+| `self.cleanHtmlStr(html)` | text without tags, entities decoded (`&amp;` → `&`), whitespace cleaned |
 
-```
-    def exploreItems (self, cItem):
-        printDBG('Filmowood.exploreItem %s' % cItem)
-        url = cItem['url']
-                        
-        sts, data = self.getPage(url)
-                        
-        if not sts:
-            return
-        
-        frames = self.cm.ph.getAllItemsBeetwenMarkers(data,'<iframe','</iframe>') 
-        for f in frames:
-            url = self.cm.ph.getSearchGroups(f, "src=['\"]([^'^\"]+?)['\"]")[0]    
-            printDBG("found url %s" % url)
-            
-            if not ('facebook' in url):
-                params = MergeDicts(cItem, {'url': url})
-                printDBG(str(params))
-                self.addVideo(params)
-```
-and the result in menu
-![1_0_19_2197_5_13E_EEEE0000_0_0_0_20191113105038](https://github.com/user-attachments/assets/47e8ee57-292b-43df-a4dc-2478e8108769)
+`withMarkers=False` returns the text without the markers. The helpers do not understand nesting: the end marker is the **first** `</div>` after the start, also when it closes an inner `<div>`. Pick end markers that cannot appear inside the part you want, or cut in two steps.
 
-Now we are eager to press OK on the item and see if video starts, but a message stops our ambitions "No valid links"
-![1_0_19_2197_5_13E_EEEE0000_0_0_0_20191113105452](https://github.com/user-attachments/assets/2f378cf4-c3f7-4494-9afa-90ba66178b4a)
+Then add the row:
 
-6. **Listing Seasons and episodes**
-
-In previous section, we worked on movie pages, with a single video to show (coming from one or more servers).
-
-Now I would like to manage all seasons and episodes of a tv series.
-In our example website, let's open series section https://filmowood.com/online-serije-sa-prevodom/ and select a series.
-The content in similat to 🔗[this attached page](https://github.com/oe-mirrors/e2iplayer/raw/refs/heads/python3/Wiki-Files/series_page_filmowood.html)
-
-Looking for text (e.g words of titles of episodes), we can realize that all infos of seasons and episodes are between `<div class="seasons">` and a tag `<script>`. So with this function we can get useful part of text.
-
-```
-      tmp_seasons = self.cm.ph.getDataBeetwenMarkers(data, '<div class="seasons">' , '<script', False)[1]
+```python
+    isSeries = '/series/' in itemUrl
+    params = {'name': 'category', 'good_for_fav': True, 'url': itemUrl, 'icon': icon, 'desc': desc,
+              's_title': title, 'meta_type': 'tv' if isSeries else 'movie', 'meta_title': title, 'meta_year': year}
+    if isSeries:
+        params.update({'category': 'list_seasons', 'title': title})
+        self.addDir(params)
+    else:
+        params.update({'category': 'video', 'title': '%s (%s)' % (title, year) if (normalize and year) else title})
+        self.addVideo(params)
 ```
 
-But we have only built a single exploreItem function, so an if condition is needed to select movies and series.
+Why a new dict per row, what `good_for_fav`, `s_title` and the `meta_*` fields are for, and why the title gets the year: see [Host standard](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features). Movies are `addVideo()` rows that point to the movie page; the links are fetched only when the user opens the movie.
 
-```
-      if tmp_seasons:
-            # it is a series
-            # do something for series....
-            # .......
-      else:
-            # it is a movie 
-            frames = self.cm.ph.getAllItemsBeetwenMarkers(data,'<iframe','</iframe>') 
-            for f in frames:
-                url = self.cm.ph.getSearchGroups(f, "src=['\"]([^'^\"]+?)['\"]")[0]    
-                printDBG("found url %s" % url)
+At the end of the list, the paging rows:
 
-                if not ('facebook' in url):
-                    params = MergeDicts(cItem, {'url': url})
-                    printDBG(str(params))
-                    self.addVideo(params)
+```python
+pagination = self.cm.ph.getDataBeetwenNodes(data, ('<div', '>', 'pagination'), ('</div', '>'), False)[1]
+hasNext = 'class="next' in pagination
+lastPage = max([int(x) for x in re.findall(r'>\s*(\d+)\s*<', pagination)] or [0])
+self.addPaging(cItem, page, hasNext, lastPage)
 ```
 
-Reading cut text, we can found a `<dt>` tag to mark seasons and a `<dd>` tag to mark episodes
+## 6. Seasons and episodes
 
-```
-<dt>Sezona 1</dt>
-<dd class="without_torrents loaded" data-path="/tv/29757-hannibal/season/3">
-<div class="episode with_torrents">
-<div class="info">
-<div class="title" style="    border: 0;border-top: 1px solid #dbdcde;border-bottom: 1px solid #fff; width: 100% ">
-Epizoda 1 : The Name of the Game                                                            <span class="air-date"></span>
-</div>
-</div>
-<div class="torrents video-wrapper" style=" margin-top: 10px;  " data="" data-open="" data-very="G3pwcdvhtYK" data-only="zpjg2f76bufh"></div>
-</div>
-</dd>
-<dd class="without_torrents loaded" data-path="/tv/29757-hannibal/season/3">
-<div class="episode with_torrents">
-<div class="info">
-<div class="title" style="    border: 0;border-top: 1px solid #dbdcde;border-bottom: 1px solid #fff; width: 100% ">
-Epizoda 2 : Cherry                                                            <span class="air-date"></span>
-</div>
-</div>
-<div class="torrents video-wrapper" style=" margin-top: 10px;  " data="" data-open="" data-very="" data-only="ilg5skdwii1t"></div>
-</div>
-</dd>
+The page of a series:
+
+```html
+<div class="season" data-season="1"><ul>
+<li class="episode"><a href="/episode/sherlock-1x1/">A Study in Pink</a><span class="num">1x1</span></li>
+<li class="episode"> ... </li>
+</ul></div>
+<div class="season" data-season="2"><ul> ... </ul></div>
 ```
 
-At first sight, it seems that there isn't any information about links, but in browser we can see an embedded player that appears after a click on episode's title.
+`listSeasons()` adds one folder per `data-season`, `listEpisodes()` cuts out the block of the chosen season and adds one video per episode:
 
-<img width="1313" height="744" alt="Schermata_del_2019-11-14_18-26-56" src="https://github.com/user-attachments/assets/b3606c29-5600-4f59-b4d7-0d6561addcae" />
-
-And where is url? Url is dinamically created with javascript when title is clicked, but no code can do anything without input data... The secret is to find where these data are hidden.
-
-With Dev's Tools in browser, we can read that url for first video is https://onlystream.tv/e/zpjg2f76bufh/
-and, coming back to html code, we can see that the id code of first video is stored in value of attribute `data-only` of a `<div>` tag.
-
-It is clear! data-only is for onlystream, data-very for verystream and data-open for openstream. So link for second episode should be https://onlystream.tv/e/ilg5skdwii1t/ (click to see if it is true!)
-
-<img width="1313" height="744" alt="Schermata_del_2019-11-14_18-31-20" src="https://github.com/user-attachments/assets/c007f9e5-4688-48bf-835a-a7d3dbbf283f" />
-
-With previous deductions, we can write our code:
-
-```
-            tmp_seasons = tmp_seasons.split('<dt>')
-            if len(tmp_seasons)>1:
-                del(tmp_seasons[0])
-            for s in tmp_seasons:
-                s = '<dt>' +s
-                seasonName = self.cm.ph.getDataBeetwenMarkers(data, '<dt>' , '</dt>', False)[1]
-                printDBG("Season name: %s" % seasonName)
-                eps = self.cm.ph.getAllItemsBeetwenMarkers(s,('<dd','>'),'</dd>') 
-                for ep in eps:
-                    printDBG('----------------------')
-                    printDBG(ep)
-                    printDBG('----------------------')
-                    epName = self.cleanHtmlStr(ep)
-                    # data-open="ssksk" data-very="sjsjs" data-only="sssh"
-                    linksTab = []
-                    video_id_openload = self.cm.ph.getSearchGroups(ep, "data-open=['\"]([^'^\"]+?)['\"]")[0]
-                    
-                    video_id_verystream = self.cm.ph.getSearchGroups(ep, "data-very=['\"]([^'^\"]+?)['\"]")[0]
-                    
-                    video_id_onlystream = self.cm.ph.getSearchGroups(ep, "data-only=['\"]([^'^\"]+?)['\"]")[0]
-                    if video_id_onlystream:
-                        url_onlystream="https://onlystream.tv/e/%s" % video_id_onlystream
-                        linksTab.append({'name':'Onlystream', 'url': url_onlystream}) 
-                    
-                    title = "%s %s %s" % (cItem['title'], seasonName, epName)
-                    params = MergeDicts(cItem, {'title': title, 'url' : cItem['url'], 'links_tab': linksTab})
-                    printDBG(params)
-                    self.addVideo(params)
+```python
+data = self.cm.ph.getDataBeetwenNodes(data, ('<div', '>', 'data-season="%s"' % season), ('</ul', '>'), False)[1]
+for item in self.cm.ph.getAllItemsBeetwenMarkers(data, ('<li', '>', 'episode'), '</li>'):
+    url = self.getFullUrl(self.cm.ph.getSearchGroups(item, r'''href=['"]([^'"]+)['"]''')[0])
+    epName = self.cleanHtmlStr(self.cm.ph.getDataBeetwenNodes(item, ('<a', '>'), ('</a', '>'), False)[1])
+    numLabel = self.cleanHtmlStr(self.cm.ph.getDataBeetwenNodes(item, ('<span', '>', 'num'), ('</span', '>'), False)[1])
+    epNum = self.cm.ph.getSearchGroups(numLabel, r'\d+x(\d+)')[0]
+    ...
+    params = dict(cItem)
+    params.update({'good_for_fav': True, 'category': 'video', 'title': title, 'url': url, 'episode': epNum})
+    self.addVideo(params)
 ```
 
+Here `dict(cItem)` is right: the episode should keep the fields of its series (`s_title`, `meta_*`, `icon`). The episode title follows the naming rules (`Sherlock - S01E01 - A Study in Pink`).
+
+## 7. Links
+
+The page of a movie or episode lists its mirrors:
+
+```html
+<div class="plot">The story of ...</div>
+<ul class="mirrors"><li data-link="https://voe.sx/e/abc123">VOE</li><li data-link="https://otherhoster.com/e/1">Other</li></ul>
+```
+
+```python
+def getLinksForVideo(self, cItem):
+    sts, data = self.getPage(cItem['url'])
+    if not sts:
+        return []
+    plot = self.cleanHtmlStr(self.cm.ph.getDataBeetwenNodes(data, ('<div', '>', 'plot'), ('</div', '>'), False)[1])
+    linksTab = []
+    for url in re.findall(r'''data-link=['"]([^'"]+)['"]''', data):
+        url = self.getFullUrl(url)
+        if self.up.checkHostSupport(url) != 1:
+            continue
+        linksTab.append({'name': self.up.getHostName(url, True), 'url': strwithmeta(url, {'Referer': cItem['url']}), 'need_resolve': 1})
+    if not linksTab:
+        SetIPTVPlayerLastHostError(_('This video is only on hosters E2iPlayer cannot play.'))
+        return []
+    return applySidecarToLinks(linksTab, buildSidecarFromItem(cItem, IsSidecarEnabled(), plot))
 
 
+def getVideoLinks(self, videoUrl):
+    if not self.cm.isValidUrl(videoUrl):
+        return []
+    sidecar = sidecarFromUrlMeta(videoUrl, IsSidecarEnabled())
+    return decorateResolvedLinkItems(self.up.getVideoLinkExt(videoUrl), sidecar)
+```
 
-thx for this original Text to [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/A-more-complex-example-of-host-:-building-item-lists-from-HTML)
+* `self.up.checkHostSupport(url)` is 1 when the urlparser knows the hoster. Unknown hosters are left out instead of offering links that cannot play.
+* `need_resolve: 1` means: this is a hoster page, not a stream. When the user picks it, E2iPlayer calls `getVideoLinks(url)`, which asks the urlparser for the stream. A direct stream (`.mp4`, `.m3u8`) gets `need_resolve: 0`.
+* `strwithmeta(url, {...})` attaches HTTP headers to a url - the urlparser and the players send them. Many hosters need the `Referer` of the page that embeds them.
+* The sidecar calls pass plot and poster on to downloads, see [Host standard → sidecar](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features#7-sidecar-files).
+
+How the urlparser finds the stream and how to add a hoster it does not know: [Understanding Urlparser](https://github.com/oe-mirrors/e2iplayer/wiki/Understanding-Urlparser).
+
+## 8. When the links are not in the HTML
+
+Often the page only shows a player button, and the link appears after a click. The link is then built by JavaScript - from data that is somewhere: in `data-*` attributes, in a JSON block inside a `<script>`, or loaded with a request you can see in the Network tab of the developer tools.
+
+A typical case: the episodes carry only ids
+
+```html
+<div class="player" data-voe="abc123" data-dood="" data-filemoon="x9y8z7"></div>
+```
+
+and the developer tools show that clicking "VOE" loads `https://voe.sx/e/abc123`. So the host builds the urls itself:
+
+```python
+for attr, urlTpl in (('data-voe', 'https://voe.sx/e/%s'), ('data-filemoon', 'https://filemoon.sx/e/%s')):
+    videoId = self.cm.ph.getSearchGroups(item, attr + r'''=['"]([^'"]+)['"]''')[0]
+    if videoId:
+        linksTab.append({'name': attr[5:], 'url': urlTpl % videoId, 'need_resolve': 1})
+```
+
+For a JSON answer use `json_loads` from `libs/e2ijson.py` instead of searching the text with regular expressions.
+
+---
+
+Based on the original text by [Maxbambi](https://gitlab.com/maxbambi/e2iplayer/-/wikis/A-more-complex-example-of-host-:-building-item-lists-from-HTML), thank you!
