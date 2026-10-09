@@ -38,7 +38,7 @@ Many options have sub-options that only appear when the main option is switched 
 
 *Settings screen layout* (first option) switches between:
 - **Long list** (default): all options in one list, separated by headers like `----- BASIC CONFIGURATION -----`.
-- **Categories**: first a list of the 14 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back.
+- **Categories**: first a list of the 16 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back.
 
 The options and their order are the same in both layouts. This page follows the same order.
 
@@ -122,12 +122,21 @@ Some hosts (currently **Bflix** and **serienstream.to**) show movie/series detai
 | **Pin protection for plugin** | No | Asks for the PIN every time E2iPlayer is started. *GUI restart needed.* |
 | **Pin protection for configuration** | No | Asks for a PIN before the settings open. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Use own pin for configuration** | No | Settings use their own PIN instead of the plugin PIN. |
-| **Set pin code** | — | Press **OK** to change the PIN (old PIN → new PIN → confirm). The default PIN is **0000**. |
+| **Set pin code** | — | Press **OK** to change the PIN (old PIN → new PIN → confirm). The default PIN is **0000**. It is also the PIN of every protected host that has no own PIN. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Set own configuration pin code** | — | Press **OK** to set/change the separate settings PIN. |
+| **Remember a host's pin until E2iPlayer is closed** | Yes | For PIN-protected hosts (see below): *Yes* = after the right PIN the host stays unlocked until you close E2iPlayer. *No* = the PIN is asked every time the host is opened. |
 | **https - validate SSL certificates** | No | Checks the SSL certificates of websites. Safer, but many streaming sites use broken or expired certificates and would stop working, so it is off by default. |
-| **Allow external link-decryption service (enc-dec.app)** | No | The 7reels/cineb resolvers *VidEasy*, *VidCore/VidFast*, *VidLink* and *Peachify* cannot decrypt their links on the box. When on, E2iPlayer sends the site's encrypted token (containing the TMDb id of what you play) to the third-party service enc-dec.app, which sees that id and your IP address. You have to confirm twice. Leave it off if you don't use these resolvers. |
+| **Allow external link-decryption service (enc-dec.app)** | No | The resolvers *VidCore*, *VidUp* and *VidFast* cannot decrypt their links on the box (*VidEasy*, *VidLink* and *Peachify* decrypt on the box and don't need it). When on, E2iPlayer sends the site's encrypted token (containing the TMDb id of what you play) to the third-party service enc-dec.app, which sees that id and your IP address. You have to confirm twice. Leave it off if you don't use these resolvers. |
 
-> The XXX host has its own separate PIN in its own settings.
+**PIN for a single host:** every host can be protected on its own. Open the host's settings (*Services configuration* → host → **OK**, or BLUE → *Configure host* inside the host):
+
+| Option | What it does |
+|---|---|
+| **Pin protection for this host** | Asks for the PIN before the host opens, before its settings open and before its favourites play. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Use own pin instead of the player pin** | No = the PIN from *Set pin code* above. Yes = a separate PIN only for this host. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Set own pin** / **Change own pin** | Press **OK** to set it (without an own PIN set, it is **0000**). |
+
+A wrong PIN takes you back to the host selection. Autoplay and CH+/CH− in the player skip items of protected hosts. The XXX host uses the same options now (its former own PIN settings were taken over).
 
 ## 6. Skin configuration
 
@@ -250,12 +259,14 @@ Some sites protect their links with a captcha (reCAPTCHA, hCaptcha, Cloudflare T
 | **https://subdl.com/ API Key** | empty | Optional. SubDL works without a key; with a key the official SubDL API is searched as well. |
 | **https://sub.wyzie.io/ API Key** | empty | Needed for the *Wyzie Subs* provider. Free key from https://store.wyzie.io/redeem. |
 | **https://opensubtitles.org/ login / password** | empty | Optional account for the OpenSubtitles.org providers (higher download limit). Anonymous downloads work too. |
+| **https://www.opensubtitles.com/ API Key** | empty | Needed for the *OpenSubtitles.com API* provider. Free: create your own *API consumer* at https://www.opensubtitles.com/consumers and enter its key. |
+| **https://www.opensubtitles.com/ login / password** | empty | Optional opensubtitles.com account. Searching is free, downloads are counted: without a login only a few per IP and day, an account raises the daily limit. |
 | **https://napisy24.pl/ login / password** | empty | Account for Napisy24.pl (Polish subtitles). |
 | **https://www.titulky.com/ login / password** | empty | Optional account for Titulky.com (Czech/Slovak). Without it the site's captcha and countdown are shown before a download. |
 | **https://titlovi.com/ login / password** | empty | Needed for Titlovi.com (Balkan languages). Free titlovi.com account; the search uses the API of the official Kodi addon. |
 | **https://www.prijevodi-online.org/ login / password** | empty | Prijevodi-Online.org: series subtitles download without an account, movie subtitles need one. The site currently asks for a captcha at login, which E2iPlayer cannot solve; you then get a message. |
 
-The subtitle providers are used when you search for subtitles during playback (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). Most of them need no account: OpenSubtitles (API, REST and v3), SubDL, SubSource, Subf2m, Subtitlecat (incl. machine translations), YTS Subs, MovieSubtitles.org, IndexSubtitle.cc, JustSubtitles.com, Subs.ro, YouTube captions, Napiprojekt.pl (Polish, needs the subtitle parser extension), and Subtitles Mora (Arabic) and Titulky.com (Czech/Slovak), which are only listed when the Enigma2 language is Arabic or Czech/Slovak. Subtitles of the same release (resolution, source, group) as the playing stream are listed first.
+The subtitle providers are used when you search for subtitles during playback (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). Most of them need no account: OpenSubtitles.org (API, REST and v3), SubDL, SubSource, Subf2m, Subtitlecat (incl. machine translations), YTS Subs, MovieSubtitles.org, IndexSubtitle.cc, JustSubtitles.com, Subs.ro, YouTube captions, Napiprojekt.pl (Polish, needs the subtitle parser extension), and Subtitles Mora (Arabic) and Titulky.com (Czech/Slovak), which are only listed when the Enigma2 language is Arabic or Czech/Slovak. *OpenSubtitles.com API* needs your own API key (see above). Subtitles of the same release (resolution, source, group) as the playing stream are listed first.
 
 ## 13. Players & playback configuration
 
@@ -280,7 +291,25 @@ The subtitle providers are used when you search for subtitles during playback (s
 
 The external players only appear when they are installed (`/usr/bin/exteplayer3`, `/usr/bin/gstplayer2` or `/usr/bin/gstplayer`). The *System* page of the Info screen shows which ones are present.
 
-## 14. Debug configuration
+## 14. Torrent configuration
+
+Torrent links (magnet / .torrent) are played through **TorrServer**, a separate program that you install yourself. All options are explained on [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer#torrent-configuration).
+
+| Option | Default | What it does |
+|---|---|---|
+| **Play torrents with TorrServer** | No | Switches torrent playback and the torrent hosts on. You are asked to confirm (torrents are peer-to-peer, your IP address is visible to other users). The other options appear when it is on. |
+
+## 15. Screensaver configuration
+
+After some time without a key press, E2iPlayer shows a screensaver: a moving logo or cover with the title and a clock on black. The first key press only ends the screensaver, it does nothing else.
+
+| Option | Default | What it does |
+|---|---|---|
+| **Screensaver in E2iPlayer menus** | 5 minutes | In every E2iPlayer screen except the players (host lists, settings, download manager, …): off, 1, 2, 5, 10 or 15 minutes. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**While live TV is running** | Hide the menu (live TV visible) | *Hide the menu*: only the E2iPlayer windows disappear and the TV channel behind them stays visible. *Black screensaver*: the screensaver as above. Without live TV in the background the black screensaver is always used. |
+| **Screensaver during audio playback** | 1 minute | During audio-only playback in the external player (radio, music): off, 30 seconds, 1, 2 or 5 minutes. Shows the cover or host logo, title and playing time. |
+
+## 16. Debug configuration
 
 | Option | Default | What it does |
 |---|---|---|

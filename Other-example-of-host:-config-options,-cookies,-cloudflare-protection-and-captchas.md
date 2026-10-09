@@ -114,6 +114,16 @@ On a normal answer it behaves like `getPage()`. When the answer is a browser che
 
 For this to work, `defaultParams` needs `cookiefile` and the cookie flags (see above) - the clearance is stored there. A hard block (the site refuses the IP or the country) cannot be solved by a browser; then `getPageCFProtection()` returns `sts = False` without starting MyE2i.
 
+**curl-impersonate (Chrome fingerprint):** some Cloudflare setups only look at the TLS / HTTP2 fingerprint of the client - urllib, curl and pycurl get "Just a moment...", a client with Chrome's fingerprint gets the page without any cookie or browser. When the box has `curl-impersonate` (see [Install → Helper programs](https://github.com/oe-mirrors/e2iplayer/wiki/Install#helper-programs)), `getPageCFProtection()` tries that first on a Cloudflare challenge, before MyE2i. If it passes, the domain is remembered for the session and every later request to it (pages, covers, subtitles, downloads) goes the same way. Nothing to do in the host for that.
+
+A host that knows its site needs it can ask for it directly:
+
+```python
+sts, data = self.cm.getPage(url, {'impersonate': True})   # True = as Chrome, False = never, missing = automatic
+```
+
+Without the binary the normal request is made. For HLS streams whose server refuses every normal client (HTTP 403 for hlsdl and the players' ffmpeg), the urlparser marks the links with `iptv_impersonate_hls` (`urlparserhelper.getImpersonateM3U8Playlist()`): they are played buffered and downloaded through the *curl-impersonate hls* downloader.
+
 ## 5. Captchas
 
 For a Google reCAPTCHA (also v3/Enterprise), hCaptcha or Turnstile inside the site (login form, "show links" button), derive the scraper from `CaptchaHelper`:

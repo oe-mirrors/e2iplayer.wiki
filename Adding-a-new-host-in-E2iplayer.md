@@ -13,9 +13,18 @@ Icons: PNG with 8 bits per channel (palette with transparency or RGBA), no 1/2/4
 
 There is no host list to edit anymore - E2iPlayer finds every `host*.py` in the `hosts` folder by itself, and a new host is switched on by default.
 
-`hostgroups.txt` is JSON: group name → list of host names. The groups are `moviesandseries`, `cartoonsandanime`, `sport`, `live`, `documentary`, `science`, `music`, the language groups (`polish`, `english`, `german`, `french`, `russian`, `hungarian`, `arabic`, `greek`, `latino`, `italian`, `swedish`, `balkans`) and `others`. A host can be in several groups, e.g. `moviesandseries` and `german`. Users can change the groups in the GUI later.
+`hostgroups.txt` is JSON: group name → list of host names. The groups are `worldwide` (hosts that work in every country, in addition to their other groups), `moviesandseries`, `cartoonsandanime`, `sport`, `live`, `iptv` (IPTV account portals), `torrent` (torrent hosts - they belong **only** in this group, it is hidden while torrent playback is off), `documentary`, `science`, `music`, the language groups (`polish`, `english`, `german`, `french`, `russian`, `hungarian`, `arabic`, `greek`, `latino`, `italian`, `swedish`, `balkans`) and `others`. A host can be in several groups, e.g. `moviesandseries` and `german`. Users can change the groups in the GUI later.
 
 ## What the code file must contain
+
+The first two lines of every host file:
+
+```python
+# -*- coding: utf-8 -*-
+# Last Modified: 09.10.2026
+```
+
+Line 2 is the date of the last real change (`dd.mm.yyyy`); update it with every change of the host. The host selection shows it in its info line (*Host: myhost, Last Modified: …*), so users can tell which version they have. Older notes can stay below it as `# <date> - <note>` lines.
 
 E2iPlayer imports the file and uses three names from it:
 
@@ -37,6 +46,10 @@ class IPTVHost(CHostBase):
         # added to favourites ([] = decided per row by its 'good_for_fav' field)
         CHostBase.__init__(self, HelloWorld(), False, [])
 ```
+
+`gettytul()` must be **one `return` of a fixed string**, nothing computed: the host lists read the title straight from the file without importing the host (fast host lists, only opened hosts are loaded). The test `tests/test_host_titles.py` checks this for every host, so a computed title makes the CI fail. The host itself may still use it, e.g. `self.MAIN_URL = gettytul()`.
+
+**PIN protection** comes with every host by itself: its settings get *Pin protection for this host* and an optional own PIN, without any code in the host (`IHost.isProtectedByPinCode()` / `getPinCode()` read them). Don't build an own PIN into a host.
 
 The scraper class (`HelloWorld` here) is derived from `CBaseHostClass` (`IPTVPlayer/components/ihost.py`). It holds the current list in `self.currList`, gives you `self.cm` (HTTP and parsing, `libs/pCommon.py`) and `self.up` (the urlparser), and has these methods for you to fill:
 
@@ -115,7 +128,7 @@ Every row is a dict. `title`, `url`, `icon` and `desc` are used by E2iPlayer, `c
 1. Copy the files into the plugin folder on the box: `/usr/lib/enigma2/python/Plugins/Extensions/IPTVPlayer/` (`hosts/`, `icons/logos/`, `icons/PlayerSelector/`).
 2. Restart the GUI (enigma2) - hosts are loaded only at start.
 3. Switch on the debug log before you test: *Settings → Debug configuration → Debug logs*, see [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs). Every `printDBG()` of your host and every exception (`printExc()`) ends up there. Without the log you are blind.
-4. Open the host. A host that can't be imported (syntax error, missing module) is left out of the host list with the message "Following host are broken or additional python modules are needed."; an error while it is opened shows the last lines of the traceback. The log has the whole traceback.
+4. Open the host. The host list does not import the host, only opening it does. A host that can't be imported (syntax error, missing module) is left out of the host list with the message "Following host are broken or additional python modules are needed."; an error while it is opened shows the last lines of the traceback. The log has the whole traceback.
 
 After every change of the code the GUI has to be restarted again. Check the syntax on the PC first, for both Python versions:
 

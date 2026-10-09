@@ -134,7 +134,9 @@ Buttons per item, depending on the status:
 - **Filter settings**: type a word to find an option.
 - A change is **saved immediately** (switches and lists at once, text fields when you leave the field or press Enter). Passwords and API keys are never sent to the browser; their field stays empty ("unchanged"), leave it empty to keep the old value or type a new one.
 - Options that only work after a GUI restart are marked **needs a GUI restart**. After changing one, a hint with **Restart GUI now** appears.
-- **PIN settings cannot be changed from the web** (PIN codes and PIN protection on/off, including the XXX host PIN). They are shown with *only on the receiver*.
+- **PIN settings cannot be changed from the web** (PIN codes and PIN protection on/off, including the PIN options of single hosts). They are shown with *only on the receiver*.
+- **Folders without a drive:** if you enter a cache, buffering or TorrServer cache folder that is not on a mounted HDD/USB stick (e.g. `/media/hdd` without a HDD), a notice tells you so: E2iPlayer would switch the folder back at the next start (the TorrServer cache stays in RAM).
+- **Torrent playback:** switching on *Play torrents with TorrServer* asks you to confirm the torrent warning first. If TorrServer is not installed, a notice shows how to install it (see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer)).
 - **Settings protected by a PIN:** when *Pin protection for configuration* (or for the whole plugin) is on, the web page shows the settings **read-only**.
 
 ## Logs and support package

@@ -116,6 +116,7 @@ E2iPlayer picks the tool automatically:
 |---|---|
 | Normal file (http/https/ftp) | **wget** (default) or **curl**, set in *Settings → Downloading → Program for file downloads*. If curl is missing, wget is used. |
 | HLS / m3u8 streams | **hlsdl** |
+| HLS streams of servers that block every normal client (HTTP 403, e.g. vidzy) | **curl-impersonate hls**: fetches the playlist and segments with the TLS fingerprint of Chrome and writes one `.ts` file. Needs the package `curl-impersonate` from the feed (see [Install → Helper programs](https://github.com/oe-mirrors/e2iplayer/wiki/Install#helper-programs)); without it you get *"curl-impersonate is not installed on the receiver …"*. Also used for buffered playback of these streams. |
 | DASH (mpd) and some special streams | **ffmpeg** |
 | Separate audio + video (e.g. YouTube) | **MergeDownloader**: downloads both parts and joins them with ffmpeg |
 | f4m | **f4mdump** |
@@ -128,7 +129,7 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
 ## File names and extra files
 
 - Files are saved in the **Downloads location** (default `/hdd/movie/`) as `<title>.<extension>`. Characters that are not allowed in file names (`/ : * ? " < > |`) are replaced by `-`.
-- If a file with the same name already exists, the new one is called `2. <title>`, `3. <title>`, …
+- If a file with the same name already exists, the new one is called `<title> 2.<extension>`, `<title> 3.<extension>`, … (the number goes before the extension, so media servers still sort and match it).
 - A finished file may get a different extension than expected, e.g. `.mkv` instead of `.mp4`, when audio and video are merged.
 - For separate audio + video downloads (e.g. YouTube), E2iPlayer notices when the file already exists and shows *"Download already exists"* instead of downloading it again.
 

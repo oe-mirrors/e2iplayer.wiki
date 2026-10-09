@@ -26,11 +26,18 @@ E2iPlayer calls the sites it supports **hosts** (or services). By default they a
 
 With *Enable hosts groups* switched off, you get one list of all hosts instead of groups.
 
+Some groups worth knowing:
+- **Worldwide**: hosts that work in every country and language, e.g. YouTube, Dailymotion, Twitch, Vimeo, TED, SHOUTcast, Mixcloud. They stay in their language/topic groups as well.
+- **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*.
+- **Torrent**: the torrent hosts. Only shown while torrent playback is switched on, see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer).
+
+Below the icons (or the list) an **info line** shows the selected host's name and the date of its last change, e.g. `Host: youtube, Last Modified: 05.10.2026` (for the XXX host its version). Useful when you report a problem.
+
 ### Keys
 
 | Key | Function |
 |---|---|
-| **OK** | Open the group or host. |
+| **OK** | Open the group or host. A PIN-protected host asks for the PIN first (see [Settings → Security](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#5-security-configuration)). |
 | **EXIT** | Back from a group to the group list. On the group list: close E2iPlayer. |
 | **MENU** | Open the E2iPlayer **settings**. |
 | **RED** | **Enable reordering** / **Disable reordering** (see below). |
@@ -38,7 +45,7 @@ With *Enable hosts groups* switched off, you get one list of all hosts instead o
 | **YELLOW** | Open the **Download manager**. |
 | **BLUE** | **More** menu (see below). |
 
-> On images other than openATV, the icon grid looks slightly different: only BLUE (*More*) and MENU are shown, and the tiles *All* and *Configuration* are at the end of the list. Everything else is in the BLUE menu.
+> On images other than openATV, Egami and Pure2, the icon grid looks slightly different: only BLUE (*More*) and MENU are shown, and the tiles *All* and *Configuration* are at the end of the list. Everything else is in the BLUE menu.
 
 ### BLUE "More" menu on the start screen
 

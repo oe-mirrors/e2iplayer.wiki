@@ -72,6 +72,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 | **MENU** | Player menu |
 | **8** | Loop on/off (repeats the video) |
 | **RECORD** | Buffering mode only: stop playback and continue the download in the download manager |
+| **CH+** / **CH−** (also **>\|** / **\|<**) | Next / previous playable item of the list you started from (videos and audio; PIN-protected items are skipped). Live TV stays off in between. Not for files played from the download manager. |
 | **EXIT** | Close the open window, hide the info bar, or stop playback |
 | **STOP** | Stop playback |
 
@@ -149,6 +150,7 @@ If nothing is found: *"Simplify the title and try again."* (e.g. without year or
 | Provider | Needs |
 |---|---|
 | OpenSubtitles.org REST, OpenSubtitles.org API, OpenSubtitles v3 (Stremio) | — (OpenSubtitles.org login optional, *Settings → Subtitles*) |
+| OpenSubtitles.com API | your own free API key (*Settings → Subtitles*), login optional (more downloads per day) |
 | SubSource.net, SubDL.com | — (optional API key: the official API is searched as well) |
 | Subf2m, Subtitlecat (incl. machine translations), YTS Subs, MovieSubtitles.org, IndexSubtitle.cc, JustSubtitles.com | — |
 | Wyzie Subs | Free API key from store.wyzie.io (*Settings → Subtitles*) |
@@ -200,6 +202,12 @@ The positions are stored together with audio/subtitle choices in the movie metad
 ## Autoplay
 
 **PLAY** in a host list plays all items one after another, starting at the selected item. Before each item a countdown runs (*Autoplay start delay*, default 3 s). The first link of each item is used. Any key stops autoplay. With BLUE → *Randomize a playlist* you can shuffle the list first.
+
+To go through a list by hand instead, use **CH+ / CH−** in the player: the player closes and the next / previous item of the list starts.
+
+## Screensaver during audio playback
+
+During audio-only playback (radio, music) the external player shows a screensaver after 1 minute without a key: the cover or host logo, the title and the playing time, moving on black. The first key press only ends it. Delay or off: *Settings → Screensaver configuration* (see [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#15-screensaver-configuration)).
 
 ---
 

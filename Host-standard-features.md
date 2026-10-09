@@ -32,7 +32,7 @@ E2iPlayer exists in two forks: this one (Python 3 images) and [e2iplayer-zadmari
 * HTTP only through `self.cm` (`getPage`, `getPageCFProtection`, `saveWebFile`) - no `requests`, no `os.system`/`subprocess`, no `time.sleep`
 * check both before a pull request: `python2 -m py_compile hostname.py` and `python3 -m py_compile hostname.py`
 
-A few newer framework parts exist only in this fork, for example `components/configsecret.py` (hidden passwords) and `tools/iptvpaging.py` (see [9](#9-first-page-jump-next-page)). The template imports `iptvpaging` with a fallback, so it still loads where the module is missing.
+Newer framework parts such as `components/configsecret.py` (hidden passwords) and `tools/iptvpaging.py` (see [9](#9-first-page-jump-next-page)) are in both forks now (python3 and zadmario). The template still imports `iptvpaging` with a fallback, so it also loads on older installations without the module.
 
 ## 2. Rows and stable urls
 
@@ -246,9 +246,6 @@ self.addDir(params)
 
 Only add it when the site really has a next page - a "Next page" that opens an empty list is a bug.
 
-> [!NOTE]
-> `tools/iptvpaging.py` is part of the pending pull request with the revived hosts (branch `feature/revive-backup-hosts`). Until it is merged, and on the zadmario fork, only "Next page" is available - the template falls back to it by itself.
-
 **First page + Jump + Next page** together come from `tools/iptvpaging.py`. The host keeps the url of its list as a template with `{page}` in it:
 
 ```python
@@ -310,6 +307,7 @@ Before you open a pull request:
 - [ ] search where the site has one (see [Building a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function))
 - [ ] a message instead of an empty list when nothing can be played
 - [ ] new texts in English inside `_()`, no API keys or passwords in the code
+- [ ] line 2 of the file `# Last Modified: dd.mm.yyyy`, updated with every change; `gettytul()` returns a fixed string
 - [ ] logo and PlayerSelector icons, entry in `hostgroups.txt` (see [Adding a new host](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer))
 - [ ] tested on a box with a debug log (see [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs))
 - [ ] pull request against `python3` following [CONTRIBUTING.md](https://github.com/oe-mirrors/e2iplayer/blob/python3/CONTRIBUTING.md) - including whether AI helped

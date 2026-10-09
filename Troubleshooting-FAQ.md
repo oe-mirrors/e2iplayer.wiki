@@ -26,8 +26,8 @@ E2iPlayer has no resolver for this video hoster (or it is known not to work). **
 ### Last error: "File Not Found" / "File was deleted"
 The hoster removed the file. **Use another mirror.** Nothing can be done in E2iPlayer.
 
-### "No valid links available." without any Last error, for VidEasy / VidCore / VidFast / VidLink / Peachify
-These resolvers (7reels / cineb hosts) need the external service enc-dec.app, which is **switched off by default** for privacy reasons. You can switch it on in *Settings → Security → Allow external link-decryption service (enc-dec.app)*. Read the explanation first: it sends the TMDb id of what you play and your IP address to a third party. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-security-configuration).
+### "No valid links available." without any Last error, for VidCore / VidUp / VidFast
+These resolvers need the external service enc-dec.app (VidEasy, VidLink and Peachify no longer do, they decrypt on the box), which is **switched off by default** for privacy reasons. You can switch it on in *Settings → Security → Allow external link-decryption service (enc-dec.app)*. Read the explanation first: it sends the TMDb id of what you play and your IP address to a third party. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-security-configuration).
 
 ### "Unknown protocol […]"
 The resolved link is not a stream E2iPlayer understands. Try another mirror. If it happens for every video of a host, report it.
@@ -118,6 +118,9 @@ The drive of your cache folder (HDD/USB) was not mounted when E2iPlayer started.
 ### "No storage found for the downloads location. Where would you like to save your downloads?"
 The downloads folder is not on a real drive (e.g. no HDD connected). Choose a folder on a HDD or USB stick.
 
+### 'There is no storage device under "…" (… free). E2iPlayer will switch this folder back to "…" at the next start.'
+You chose a cache or buffering folder that is not on a mounted drive. On many images `/media/hdd` exists even without a HDD, as an empty folder in a tiny RAM disk. Choose the folder of your USB stick or HDD instead (the console command `df -h` shows where it is mounted).
+
 ### 'Directory "…" does not exists.' / 'There is no enough free space in the folder "…"'
 The download or buffering folder is missing or has less than about 1.5 GB free. Free up space or choose another folder in *Settings → Downloading / Buffering*. *"Tip! You can connect USB flash drive to fix this problem."*
 
@@ -153,6 +156,12 @@ Wait until a download finishes or raise *Number of downloaded files simultaneous
 
 ## Missing components
 
+### "TorrServer was not found on the receiver. …" / "Torrent links are played with TorrServer. …"
+Torrent links need TorrServer, which you install yourself, and *Settings → Torrent configuration → Play torrents with TorrServer*. See [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer).
+
+### "curl-impersonate is not installed on the receiver (…). This stream only plays with it."
+The stream's server refuses every normal client. Install the package `curl-impersonate` from your image's feed (see [Install → Helper programs](https://github.com/oe-mirrors/e2iplayer/wiki/Install#helper-programs)).
+
 ### "The duktape utility is necessary here but it was not detected."
 Some hosts need a JavaScript engine (duktape or QuickJS). Restart Enigma2 and accept the installation when E2iPlayer offers it, or install it from the feed.
 
@@ -162,7 +171,7 @@ Downloaded subtitles are packed. Install `unzip` / `unrar` from the feed.
 ### Subtitles parser shows "not available (the Python parser is used)"
 The fast native subtitle parser is not installed. Subtitles still work, just slower with very large subtitle files.
 
-**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, wget, curl, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, gstplayer, PyCurl, Pillow and the subtitle parser, each with its version or "not installed".
+**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, wget, curl, curl-impersonate, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, gstplayer, PyCurl, Pillow and the subtitle parser, each with its version or "not installed".
 
 ---
 
@@ -172,7 +181,7 @@ The fast native subtitle parser is not installed. Subtitles still work, just slo
 |---|---|
 | "Some settings will be applied only after GUI restart." | Restart the Enigma2 GUI to apply menu entries, auto start, skin, PIN or web interface changes. |
 | "Some changes will be applied only after movie player restart." | Start the video again. |
-| "Pin incorrect!" | Wrong PIN. The default PIN is **0000**. The XXX host has its own PIN. |
+| "Pin incorrect!" | Wrong PIN. The default PIN is **0000**. A host with *Use own pin instead of the player pin* has its own PIN (also **0000** until you set one). |
 | "Service […] has no additional settings." | This host has no own options. Only information. |
 | "At least one of plugin browser, extension list and main menu has to stay on…" | You tried to hide all start entries. One must stay on, otherwise E2iPlayer could not be started any more. |
 
@@ -182,7 +191,7 @@ The fast native subtitle parser is not installed. Subtitles still work, just slo
 
 ## Other questions
 
-**A host is missing on the start screen.** It may be disabled (*Settings → Services configuration*), in a hidden group, or removed because the site is dead.
+**A host is missing on the start screen.** It may be disabled (*Settings → Services configuration*), in a hidden group, or removed because the site is dead. The torrent hosts are only shown while torrent playback is switched on (*Settings → Torrent configuration*).
 
 **E2iPlayer is slow on my box.** Switch off *Display thumbnails*, use *Simple list* as host list type, and turn off debug logging.
 

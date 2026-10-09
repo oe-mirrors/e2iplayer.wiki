@@ -7,6 +7,7 @@
 * [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)
 * [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager)
 * [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface)
+* [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer)
 
 **Captchas**
 * [Solve Cloudflare / hCaptcha / reCAPTCHA with MyE2i](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Cloudflare-hCaptcha-reCAPTCHA-with-MyE2i)

@@ -65,7 +65,7 @@ Needs the WebInterface / OpenWebif plugin on your box (installed on almost every
 1. On the E2iPlayer home screen press **BLUE** (*More*) and choose **Info**. (In the E2iPlayer settings, **BLUE** opens the same screen.)
 2. Use **LEFT / RIGHT** to switch between the three pages:
    - **About**: version, project link, credits.
-   - **System**: E2iPlayer, Python, image and box version, every external tool E2iPlayer uses (ffmpeg, hlsdl, wget, curl, f4mdump, rtmpdump, exteplayer3, gstplayer, duktape, QuickJS) with its version, free space of the storage folders, and the current debug-log setting with its file size.
+   - **System**: E2iPlayer, Python, image and box version, every external tool E2iPlayer uses (ffmpeg, hlsdl, wget, curl, curl-impersonate, f4mdump, rtmpdump, exteplayer3, gstplayer, duktape, QuickJS) with its version (for curl-impersonate also the sites that were opened *as Chrome* in this session), free space of the storage folders, and the current debug-log setting with its file size.
    - **Log**: the end of the debug log, updated live every 2 seconds while you watch.
 3. Buttons:
    - **GREEN — Save**: saves the current page to a file:

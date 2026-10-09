@@ -71,11 +71,13 @@ E2iPlayer uses several external programs. Most of them are in the package **`eni
 | **gstplayer** | External player *gstplayer* |
 | **ffmpeg** | DASH downloads, joining separate audio/video (e.g. YouTube), picture conversion |
 | **wget** / **curl** | Normal file downloads (Settings → Downloading → *Program for file downloads*) |
+| **curl-impersonate** | Requests with the TLS fingerprint of Chrome: sites whose Cloudflare only checks that fingerprint open without a captcha, and HLS streams of servers that refuse every normal client play and download. In the openATV / OE-A feed it is installed together with `e2iplayer-deps`; on other images search the feed for `curl-impersonate`. |
 | **rtmpdump** | RTMP streams |
 | **duktape** / **QuickJS** | JavaScript engine some hosts need to decode their links |
 | **PyCurl** (`python3-pycurl`) | Alternative HTTP library, can help with TLS/SSL problems (*Use the PyCurl for HTTP(S) requests*) |
 | **Pillow** (`python3-pillow`) | Converting WebP/AVIF thumbnails |
 | **unzip** / **unrar** | Packed subtitles downloaded from subtitle sites |
+| **TorrServer** | Torrent playback. Not in any feed, you install it yourself: see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer). |
 
 Package names can differ slightly between images. Search the feed for the program name.
 
