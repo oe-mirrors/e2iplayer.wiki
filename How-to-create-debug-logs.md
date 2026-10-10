@@ -18,8 +18,8 @@ When something doesn't work (a host shows no list, a video won't play, a downloa
 
 ![screenshot_20250824171147](https://github.com/user-attachments/assets/cd5edb7e-45ad-46fc-b39a-d3b881dcbaa5)
 
-**2.** Scroll all the way down to the last section, `----- DEBUG CONFIGURATION -----`.
-(If you switched *Settings screen layout* to *Categories*, open the last category, **Debug Configuration**.)
+**2.** Open the last category, **Debug Configuration** (the settings open in the category view by default).
+(With *Settings screen layout* set to *Long list*, scroll all the way down to the last section, `----- DEBUG CONFIGURATION -----`. Or press **BLUE** (*Search*) and type `debug`.)
 
 <!-- SCREENSHOT: category overview with "Debug Configuration" highlighted -->
 
@@ -62,7 +62,7 @@ Needs the WebInterface / OpenWebif plugin on your box (installed on almost every
 
 ### b) Info screen on the box
 
-1. On the E2iPlayer home screen press **BLUE** (*More*) and choose **Info**. (In the E2iPlayer settings, **BLUE** opens the same screen.)
+1. On the E2iPlayer home screen press **INFO**, or **BLUE** (*More*) and choose **Info**. (In the E2iPlayer settings, **INFO** opens the same screen.)
 2. Use **LEFT / RIGHT** to switch between the three pages:
    - **About**: version, project link, credits.
    - **System**: E2iPlayer, Python, image and box version, every external tool E2iPlayer uses (ffmpeg, hlsdl, wget, curl, curl-impersonate, f4mdump, rtmpdump, exteplayer3, gstplayer, duktape, QuickJS) with its version (for curl-impersonate also the sites that were opened *as Chrome* in this session), free space of the storage folders, and the current debug-log setting with its file size.

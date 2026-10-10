@@ -5,6 +5,7 @@
 * [Controls and navigation](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation)
 * [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings)
 * [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)
+* [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection)
 * [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager)
 * [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface)
 * [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer)

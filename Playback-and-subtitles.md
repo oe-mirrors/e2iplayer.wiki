@@ -72,7 +72,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 | **MENU** | Player menu |
 | **8** | Loop on/off (repeats the video) |
 | **RECORD** | Buffering mode only: stop playback and continue the download in the download manager |
-| **CH+** / **CH−** (also **>\|** / **\|<**) | Next / previous playable item of the list you started from (videos and audio; PIN-protected items are skipped). Live TV stays off in between. Not for files played from the download manager. |
+| **CH+** / **CH−** (also **>\|** / **\|<**) | Next / previous playable item of the list you started from (videos and audio; PIN-protected items are skipped). Live TV stays off in between. In a *Play marked items* run only the marked items. Not for files played from the download manager. |
 | **EXIT** | Close the open window, hide the info bar, or stop playback |
 | **STOP** | Stop playback |
 
@@ -86,6 +86,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 - **Subtitles**
 - **Audio tracks** (when the video has several)
 - **Video options**
+- **Show playlist** (only during autoplay, see [Autoplay](#autoplay))
 - **Stop playback with buffer save** (buffering mode only)
 
 ### Audio tracks
@@ -105,6 +106,7 @@ Only options your box supports are shown.
 
 It shows:
 - the title, a progress bar (with the buffered part) and the time played, remaining and total
+- during autoplay: the line `Playlist n/m`, e.g. `Playlist 3/10 (marked, shuffled)`
 - a play/pause icon and a loop icon
 - the player (ffmpeg or gstreamer logo)
 - video information, e.g. `h264 1920x1080p, 25fps, 16:9, HLS`
@@ -201,7 +203,9 @@ The positions are stored together with audio/subtitle choices in the movie metad
 
 ## Autoplay
 
-**PLAY** in a host list plays all items one after another, starting at the selected item. Before each item a countdown runs (*Autoplay start delay*, default 3 s). The first link of each item is used. Any key stops autoplay. With BLUE → *Randomize a playlist* you can shuffle the list first.
+**PLAY** (or BLUE → *Play all from here*) in a host list plays all items one after another, starting at the selected item. Before each item a countdown runs (*Autoplay start delay*, default 3 s). The first link of each item is used; items without a working link are skipped. **EXIT** or **STOP** in the player ends autoplay. With BLUE → *Randomize a playlist* / *Reverse a playlist* you can change the order first, with BLUE → *Select* and *Play marked items* you play only the rows you marked.
+
+During autoplay the external players show `Playlist n/m` in the info bar, and **MENU → Show playlist** lists the items of the run: OK on one of them jumps there. All details: [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection).
 
 To go through a list by hand instead, use **CH+ / CH−** in the player: the player closes and the next / previous item of the list starts.
 

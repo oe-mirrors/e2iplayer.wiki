@@ -152,6 +152,10 @@ There is nothing to call - `tools/iptvdownloaded.py` keys the row by host name +
 * movies and episodes are VIDEO rows (`addVideo`) with a stable page `url` (see [2](#2-rows-and-stable-urls))
 * the links are fetched in `getLinksForVideo()` when the row is opened, not stored in the row
 
+**Live rows:** give a live stream row `'live': True` (or `'is_live': True`) in its dict. Such a row can't be marked in the selection mode, is never taken by a batch download, and a recording of it (GREEN) gets no downloaded marker. A link with `iptv_livestream` in its meta also gets no marker.
+
+**Batch download** (*Download all items of this page* / *Download marked items*) reopens a row later the way a favourite is opened: with `getFavouriteData()` of the row (see [4](#4-favourites)) and `getLinksForFavourite()`. So a row that works as a favourite also works in a batch download - nothing else to do. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#batch-download-of-a-page).
+
 ## 6. Name normalisation
 
 The title of a video row becomes the file name of its download, so it should be clean: no colour codes, no "HD | 1080p | German" tails. With *Settings → Downloading configuration → Normalize item / file names (Show - SxxExx - Title)* switched on (default), hosts use this form:

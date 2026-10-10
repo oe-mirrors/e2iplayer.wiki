@@ -27,20 +27,28 @@ The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → 
 | **GREEN** | Save and close |
 | **RED** | Cancel (discard changes) |
 | **YELLOW** | Reset **all** settings (except text fields such as logins, API keys, proxy addresses) to their defaults |
-| **BLUE** | Open the Info screen (About / System / Log) |
+| **BLUE** | **Search** in the settings (see below) |
+| **INFO** | Open the Info screen (About / System / Log) |
 | **EXIT** | In a category: back to the category list. Otherwise: close (asks whether to save changes). |
 
 Many options have sub-options that only appear when the main option is switched on (they are shown indented). Some settings need an Enigma2 GUI restart; E2iPlayer tells you so after saving.
 
 **Logins, passwords and API keys:** passwords and API keys are never shown in clear text in the list, not even in the selected row: one `*` per character, `*****` while the field is empty (like the PIN, so nothing readable ends up on a screenshot). Empty login / e-mail fields show `xxxxx`. Press **OK** to see and edit the real value in the keyboard. The web interface does not send passwords and keys to the browser either; there the field stays empty ("unchanged") until you type a new value.
 
-## Two layouts: long list or categories
+## Two layouts: categories or long list
 
 *Settings screen layout* (first option) switches between:
-- **Long list** (default): all options in one list, separated by headers like `----- BASIC CONFIGURATION -----`.
-- **Categories**: first a list of the 16 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back.
+- **Categories** (default): first a list of the 16 categories; OK opens one, **&lt; / &gt;** jumps to the next, EXIT goes back. The title shows the category and its number, e.g. `E2iPlayer - < Downloading Configuration > (10/16)`.
+- **Long list**: all options in one list, separated by headers like `----- BASIC CONFIGURATION -----`.
 
 The options and their order are the same in both layouts. This page follows the same order.
+
+## Searching the settings
+
+**BLUE** (*Search*) opens the keyboard. Type a word or several words: every option whose name contains all of them is listed, in the E2iPlayer settings with its category, e.g. `Debug logs (Debug Configuration)`. **OK** on a result jumps to that option (in the category view the category is opened first). Nothing found: *"No matching entries found."*
+
+- Only options that are currently shown are found: sub-options of an option that is switched off stay hidden (e.g. the debug sub-options while *Debug logs* is *No*).
+- The search works the same in every host's own settings (*Configure host*, or *Services configuration* → host → OK).
 
 ---
 
@@ -48,7 +56,7 @@ The options and their order are the same in both layouts. This page follows the 
 
 | Option | Default | What it does |
 |---|---|---|
-| **Settings screen layout** | Long list | *Long list* or *Categories*, see above. Takes effect immediately. |
+| **Settings screen layout** | Categories | *Categories* or *Long list*, see above. Takes effect immediately. |
 | **Initialize web interface** | No | Starts the E2iPlayer web interface at `http://<box-ip>/iptvplayer` (needs the WebInterface/OpenWebif plugin). From there you can browse hosts, search, play links on the TV, add favourites, manage the download manager, change settings, view/download the debug log and create a support package. See [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface). *GUI restart needed.* |
 | **Show IPTVPlayer in plugin browser** | Yes | Entry in Enigma2's plugin browser. *GUI restart needed.* |
 | **Show IPTVPlayer in extension list (blue button)** | Yes | Entry in the extension list you get with the BLUE button while watching TV. *GUI restart needed.* |
@@ -75,7 +83,7 @@ The options and their order are the same in both layouts. This page follows the 
 | &nbsp;&nbsp;&nbsp;&nbsp;**Show flags** | Yes | Shows language flags for the keyboard layouts. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Font size offset** | 0 | Makes the keyboard text smaller (−6) or larger (+6). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Text field alignment** | Left | Alignment of the input line (right is useful for right-to-left languages). |
-| **T9 letter jump in lists** | Yes | Number keys jump to the first entry starting with that letter (like typing on a phone: 2 = A/B/C, …). Works in host lists, favourites, search history and download manager. When off, the number keys keep their old functions (e.g. 8 = autoplay). |
+| **T9 letter jump in lists** | Yes | Number keys jump to the first entry starting with that letter (like typing on a phone: 2 = A/B/C, …). Works in host lists, favourites, search history and download manager. When off, the number keys keep their old functions (e.g. 8 = autoplay, see [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#number-keys-in-a-host-list)). |
 | **Remember last search entry** | Yes | The search keyboard opens with your last search term already filled in. |
 | **Remember last search history selection** | Yes | When you come back to a host's search history list, the cursor is on the entry you used last. |
 | **The number of items in the search history** | 50 | How many previous searches are kept per host. 0 = no history. |
@@ -151,7 +159,7 @@ A wrong PIN takes you back to the host selection. Autoplay and CH+/CH− in the 
 | **Display thumbnails** | Yes | Loads and shows cover images for list items. Off = faster on slow boxes/connections, no thumbnail downloads. |
 | **Hosts list type** | Graphic services selector | How the host selection looks: *Graphic services selector* (icon grid), *List view* (list with icons) or *Simple list* (text only). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Enable hosts groups** | Yes | Hosts are sorted into groups (e.g. by language/type) on the start screen. Off = one list with all hosts. |
-| &nbsp;&nbsp;&nbsp;&nbsp;**Service icon size** | 100x100 | Graphic selector only: size of the host icons (100, 120, 135 px). |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Service icon size** | 135x135 on FHD/WQHD, 100x100 on HD | Graphic selector only: size of the host and group icons (100, 120, 135 px). The tiles have the same pixel size on every screen resolution, so on FHD/WQHD skins the largest size is the default. A size you chose yourself is kept. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Number of rows / columns** | auto | Only on older images without grid support: layout of the icon grid. |
 | **Create LCD/VFD summary screen** | Yes | Shows playback info on the front display (LCD/VFD) during external playback. *Auto*: only on boxes with a graphical display. |
 
@@ -222,8 +230,11 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 | **Start download manager per default** | No | The download manager starts working on its queue as soon as E2iPlayer opens. Off = queued downloads wait until you start the manager. |
 | **Show download manager after adding new item** | Yes | Opens the download manager when you add a download. |
 | **Number of downloaded files simultaneously** | 1 | How many downloads run at the same time (1–50). More parallel downloads = each is slower. |
+| **Pause between the batch lookups of one host [s]** | 20 | [Batch download](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager#batch-download-a-whole-page-or-the-marked-rows): seconds to wait between looking up the links of two items of the same host (0, 10, 20, 30, 60, 120). Sites like s.to block visitors without a login after many lookups in a short time. |
 | **Program for file downloads (HTTP/FTP)** | wget | Tool for normal file downloads: *wget* or *curl*. Falls back to wget if curl is not installed. HLS/m3u8 and other stream types always use their own tools (hlsdl, ffmpeg, …). |
 | **File format of DASH (MPD) downloads** | MKV | Container of DASH downloads (ffmpeg joins the video and audio parts): *MKV*, *MP4* or *TS*. The finished file gets the matching extension. MKV takes every codec; MP4 and TS can fail with some codecs (e.g. VP9/Opus in TS). If a host sets its own format, that one is used. Buffered playback is not affected. |
+| **File format of HLS (M3U8) downloads** | Automatic | Container of HLS downloads (hlsdl or ffmpeg): *Automatic*, *MKV*, *MP4* or *TS*. *Automatic* keeps what the stream delivers (usually `.ts`, `.mp4` for fMP4 streams, `.aac` for audio-only streams). The other choices convert the file with ffmpeg when needed. |
+| **File format of single video files (FFmpeg)** | Automatic | Container of single files that ffmpeg downloads: *Automatic*, *MKV*, *MP4* or *TS*. *Automatic* keeps the format of the source (an MP4 stays `.mp4`); separate audio + video parts, live recordings and unknown formats become `.mkv`. |
 | **Show download notification** | Yes | Short on-screen message when a download finishes or fails. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Download notification duration** | 5 s | How long the message is shown (1–10 s). |
 
@@ -232,7 +243,7 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 | Option | Default | What it does |
 |---|---|---|
 | **Create sidecar files (.txt/.jpg)** | Yes | Saves the description (.txt) and cover (.jpg) next to a downloaded video, for media servers like Plex/Jellyfin/Kodi. Only hosts that support it. |
-| **Normalize item / file names (Show - SxxExx - Title)** | Yes | Titles and download file names in a media-server friendly form, e.g. `Show - S01E02 - Title`, `Title (2024)` or `Show - Title (2024-05-01)`. Currently used by the mediathek hosts (ARD, ZDF, ARTE, ORF, SRG), serienstream.to and hdfilme. |
+| **Normalize item / file names (Show - SxxExx - Title)** | Yes | Titles and download file names in a media-server friendly form, e.g. `Show - S01E02 - Title`, `Title (2024)` or `Show - Title (2024-05-01)`. Used by most hosts (all hosts on the host standard). |
 
 ## 11. Captcha configuration
 
@@ -272,7 +283,7 @@ The subtitle providers are used when you search for subtitles during playback (s
 
 | Option | Default | What it does |
 |---|---|---|
-| **Autoplay start delay** | 3 | **PLAY** in a list plays all items one after another (autoplay). This is the countdown in seconds before the next item starts (0–9). With 0, the list is not shown between items. |
+| **Autoplay start delay** | 3 | **PLAY** in a list plays all items one after another (autoplay). This is the countdown in seconds before the next item starts (0–9). With 0, the list is not shown between items. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
 | **Block wmv files** | Yes | Refuses to play `.wmv` links (most boxes can't play them). |
 | **Movie player selection list** | Standard | The "Set active movie player" choice (**BLUE** *More* in a host list). *Standard*: auto + the configured players. *Extended*: every available player directly. |
 | **First movie player without buffering mode** | auto | Player used for links played directly (no buffering). |

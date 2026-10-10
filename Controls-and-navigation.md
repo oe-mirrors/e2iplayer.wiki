@@ -31,6 +31,8 @@ Some groups worth knowing:
 - **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*.
 - **Torrent**: the torrent hosts. Only shown while torrent playback is switched on, see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer).
 
+The group icons carry the group's name. In the icon grid the tile size is *Settings → Skin → Service icon size* (135x135 by default on FHD/WQHD skins, 100x100 on HD).
+
 Below the icons (or the list) an **info line** shows the selected host's name and the date of its last change, e.g. `Host: youtube, Last Modified: 05.10.2026` (for the XXX host its version). Useful when you report a problem.
 
 ### Keys
@@ -44,6 +46,7 @@ Below the icons (or the list) an **info line** shows the selected host's name an
 | **GREEN** | **Disable/Enable groups**: choose which groups are shown. |
 | **YELLOW** | Open the **Download manager**. |
 | **BLUE** | **More** menu (see below). |
+| **INFO** / **EPG** / **HELP** | Open the **Info screen** (About, System information, debug log). |
 
 > On images other than openATV, Egami and Pure2, the icon grid looks slightly different: only BLUE (*More*) and MENU are shown, and the tiles *All* and *Configuration* are at the end of the list. Everything else is in the BLUE menu.
 
@@ -95,7 +98,7 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | **BLUE** / **OPTION** | **More** menu (see below). |
 | **MENU** | Item actions: favourites, watched status, host-specific actions (see below). |
 | **INFO** / **EPG** | Show details (description, cover, extra info) of the selected item. |
-| **PLAY** | **Autoplay**: plays the list from the selected item on, one after another. A short countdown runs between items (*Autoplay start delay*). Any key stops it. |
+| **PLAY** | **Autoplay**: plays the list from the selected item on, one after another. A short countdown runs between items (*Autoplay start delay*). EXIT or STOP in the player, or EXIT during the countdown, stops it. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
 | **CH+** | Back to the previous category. |
 | **CH−** | Next page, if the list ends with a "next page" entry. |
 | **1–9** | **T9 letter jump**: jumps to the next entry starting with that letter (2 = A B C, 3 = D E F, …). |
@@ -113,6 +116,8 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 
 Keys 1–4 also remember that player for this host.
 
+**Selection mode** (BLUE → *Select*): **OK** marks or unmarks the row instead of opening it, **EXIT** ends the selection mode. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#selection-mode-marking-rows).
+
 ### BLUE "More" menu inside a host
 
 | Option | When | What it does |
@@ -120,13 +125,18 @@ Keys 1–4 also remember that player for this host.
 | **Add to User Links** / **Edit User Links** | YouTube, URL list, XXX | Save a link (e.g. a YouTube channel) in your own link list, or edit that list (see below). |
 | **Add item to favorites** / **Edit favorites** | Items that can be saved | Save the item in a favourites group / open the favourites manager. |
 | **Set active movie player** / **Change active movie player** | Always | Choose which player this host uses: *Auto selection based on the settings*, or a player with/without buffering. Stored per host. |
-| **Randomize a playlist** / **Reverse a playlist** | Hosts that allow it | Shuffle or reverse the playable items of the list (useful with autoplay). |
+| **Play all from here** / **Select** / **Select all** | Lists with at least two video, audio or picture rows | Start autoplay at the selected row, or switch on the selection mode (OK marks rows). |
+| **Play / Download / Add … to favourites / Remove … from favourites marked items (n)**, **Unselect all** | Selection mode | What can be done with the marked rows. |
+| **Randomize a playlist** / **Undo shuffle**, **Reverse a playlist** / **Undo reverse** | Lists with more than one playable item | Shuffle or reverse the playable items of the list (toggles, the header shows *shuffled* / *reversed*). |
+| **Download all items of this page** | Lists with at least two video/audio rows that can be saved as favourites (not in the XXX host) | Batch download of the page. |
 | **Configure host** | Hosts with settings | The host's own settings (logins, quality, proxy, …). |
 | **Edit search history** | Hosts with search | Rename, sort or delete previous searches. |
 | **Download manager** | Always | Opens the download manager. |
 | **Find item** | Lists with more than one entry | Type part of a title. One match jumps to it, several matches open a list. |
 | **Help** | Always | Short key overview. |
 | **Exit** | Always | Close E2iPlayer. |
+
+The list functions (autoplay, selection, shuffle/reverse, batch download) are explained on [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection).
 
 ### MENU "Select action" inside a host
 
@@ -172,6 +182,7 @@ Many videos are available from several hosters (mirrors):
 - With **one** link, playback starts right away.
 - With **several** links, the **Select link** list opens. Choose one.
 - If a link fails, you get *"No valid links available."* and the list opens again. The failed link is shown **in red**, so you can pick another one.
+- A link you already chose while the host is open gets a tick and grey text. The marks are forgotten when you leave the host.
 
 ---
 
@@ -182,6 +193,14 @@ In a host: **MENU** (or BLUE) → **Add item to favorites** → choose a group, 
 
 ### Watching
 Open the host **Favorites** on the start screen. Your groups are listed there, and in each group the saved items.
+
+A group with more than one YouTube channel also shows **Newest videos (all YouTube channels)**: the latest uploads of these channels, newest first (switch it off in the Favorites host settings: *Show "Newest videos" of all YouTube channels in a group*). **INFO** on one of these videos shows its full description from YouTube. The age of the video is only in the description, not in the title, so it doesn't end up in the file name of a download.
+
+### Several items at once
+In a host list or inside a favourites group: BLUE → **Select**, mark the rows with OK, then BLUE → **Add marked items to favourites (n)** or **Remove marked items from favourites (n)**. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#what-happens-with-the-marked-rows).
+
+### Favourite sites of the XXX host
+The XXX host keeps its own list of favourite **sites**: **MENU** on a site in its main menu → *Add item to favorites* / *Remove from favorites*. Favourite sites get the favourite star at the end of the row, and the folder **+++ Favorites +++ (n)** at the top of the XXX main menu lists them, grouped like the main menu, with a search over these sites only. The list is stored in the config folder (`hostxxx/xxxfavorites.txt`).
 
 ### Favorites manager
 Open it with BLUE → **Edit favorites**.
@@ -234,11 +253,13 @@ Items in the lists can be coloured and marked:
 | Title green + download symbol at the end of the row | **Downloaded** (file still exists) | green |
 | Download symbol (in progress) at the end of the row | In the download queue / downloading | — |
 | Title cyan + star at the end of the row | **In your favourites** | cyan |
+| Tick on the item icon | **Marked** in the selection mode | — |
 
 - **Started** is set automatically when playback starts.
 - **Watched** is set automatically when you stop after more than 95 % of the video (with the external players).
 - Seasons and series are marked from the state of their episodes.
 - Set or remove it manually with **MENU** → *Set watched* / *Unset watched*.
+- A recording of a **live** stream (GREEN on a live row) gets no downloaded marker; the next broadcast is a new one.
 
 Colours and switches are in *Settings → Service configuration* (*Allow watched flag to be set*, *Mark downloaded items*, *Mark favourite items*). Watched status and favourites can be deleted in *Settings → Storage → Detail/expert mode*.
 
@@ -246,7 +267,7 @@ Colours and switches are in *Settings → Service configuration* (*Allow watched
 
 ## Info screen
 
-Start screen **BLUE** → **Info** (or BLUE in the settings).
+Start screen **INFO** (or **BLUE** → **Info**), or **INFO** in the settings.
 
 | Key | Function |
 |---|---|

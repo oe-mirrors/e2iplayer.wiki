@@ -120,7 +120,7 @@ Buttons per item, depending on the status:
 | Download error | **Download again**, **Delete** |
 | Archive | **Watch**, **Delete** |
 
-*Watch* is only shown when the file exists in the downloads folder.
+*Watch* is only shown when the file exists in the downloads folder. An item of a [batch download](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager#batch-download-a-whole-page-or-the-marked-rows) whose links are being looked up is listed as downloading; **Stop download** gives up the lookup.
 
 - **Watch** here **downloads the file from the box to your PC** (via OpenWebif). This is the easiest way to copy a download to your computer without FTP. It only works for files in the E2iPlayer downloads folder.
 - **Resume download** continues where the download stopped, if the downloader supports it (wget, curl, hlsdl). Otherwise it starts again from the beginning. Details in [Download manager → Resuming](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager#resuming-an-interrupted-download).

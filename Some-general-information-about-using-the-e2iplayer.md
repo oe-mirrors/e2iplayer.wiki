@@ -10,6 +10,8 @@
 
 * [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)
 
+* [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection)
+
 * [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager)
 
 * [Web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface)
