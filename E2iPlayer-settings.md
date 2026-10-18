@@ -343,7 +343,7 @@ All debug options, and how to get the log, are explained in detail on [How to cr
 Opened with **OK** on *Services configuration*.
 
 - Every host is listed with **on / off**. Switched-off hosts disappear from E2iPlayer's lists (and are not loaded). **GREEN** saves.
-- **OK** on a host opens that host's **own settings** (logins, quality, language, proxy use, …), if it has any. Otherwise you get "Service has no additional settings". There **YELLOW** resets the host's own settings to their defaults (its PIN protection stays as it is).
+- **OK** on a host opens that host's **own settings** (logins, quality, language, proxy use, …), if it has any, and below them its PIN protection (every host has that). Only for switched-on hosts; a PIN-protected host asks for its PIN first. There **YELLOW** resets the host's own settings to their defaults (its PIN protection stays as it is).
 - **BLUE** *Enable reordering mode*: then **OK** picks up a host (shown red), **UP/DOWN** moves it, **OK** drops it. The order is used for the host list. **BLUE** again ends reordering.
 
 ## External movie player config

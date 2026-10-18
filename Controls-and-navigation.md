@@ -129,7 +129,7 @@ Keys 1–4 also remember that player for this host.
 | **Play / Download / Add … to favourites / Remove … from favourites marked items (n)**, **Unselect all** | Selection mode | What can be done with the marked rows. |
 | **Randomize a playlist** / **Undo shuffle**, **Reverse a playlist** / **Undo reverse** | Lists with more than one playable item | Shuffle or reverse the playable items of the list (toggles, the header shows *shuffled* / *reversed*). |
 | **Download all items of this page** | Lists with at least two video/audio rows that can be saved as favourites (not in the XXX host) | Batch download of the page. |
-| **Configure host** | Hosts with settings | The host's own settings (logins, quality, proxy, …). |
+| **Configure host** | Always | The host's own settings (logins, quality, proxy, …), if it has any, and its PIN protection. |
 | **Edit search history** | Hosts with search | Rename, sort or delete previous searches. |
 | **Download manager** | Always | Opens the download manager. |
 | **Find item** | Lists with more than one entry | Type part of a title. One match jumps to it, several matches open a list. |
