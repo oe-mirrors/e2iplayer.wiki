@@ -31,7 +31,7 @@ Some groups worth knowing:
 - **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*.
 - **Torrent**: the torrent hosts. Only shown while torrent playback is switched on, see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer).
 
-The group icons carry the group's name. In the icon grid the tile size is *Settings → Skin → Service icon size* (135x135 by default on FHD/WQHD skins, 100x100 on HD).
+The group icons carry the group's name. The group titles show how many hosts are in the group, e.g. *German (12)*, *All (200)*. In the icon grid the tile size is *Settings → Skin → Service icon size* (135x135 by default on FHD/WQHD skins, 100x100 on HD).
 
 Below the icons (or the list) an **info line** shows the selected host's name and the date of its last change, e.g. `Host: youtube, Last Modified: 05.10.2026` (for the XXX host its version). Useful when you report a problem.
 
@@ -91,7 +91,7 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | Key | Function |
 |---|---|
 | **OK** | Open the category / play the video. A locked folder asks for the PIN. |
-| **EXIT** | One level back. While a list is loading: cancel loading. |
+| **EXIT** | One level back: to the list you opened this one from. If you paged through the list (next page, jump, first / previous / last page, CH+ / CH−), EXIT skips all these pages in one step - use **CH−** for one page back. While a list is loading: cancel loading. |
 | **RED** | **Close**: back to the host/group selection. |
 | **GREEN** / **RECORD** | **Download** the selected video (only for items that can be downloaded). See [Download manager](https://github.com/oe-mirrors/e2iplayer/wiki/Download-manager). |
 | **YELLOW** | **Refresh** the current list. |
@@ -99,8 +99,8 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | **MENU** | Item actions: favourites, watched status, host-specific actions (see below). |
 | **INFO** / **EPG** | Show details (description, cover, extra info) of the selected item. |
 | **PLAY** | **Autoplay**: plays the list from the selected item on, one after another. A short countdown runs between items (*Autoplay start delay*). EXIT or STOP in the player, or EXIT during the countdown, stops it. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
-| **CH+** | Back to the previous category. |
-| **CH−** | Next page, if the list ends with a "next page" entry. |
+| **CH+** | **Next page**, if the list has a "next page" entry. |
+| **CH−** | **One page back**: to the page before (after a jump to page 78, CH− opens page 77, then 76, …). On page 1 it does nothing. Both CH keys do nothing while a list is loading. |
 | **1–9** | **T9 letter jump**: jumps to the next entry starting with that letter (2 = A B C, 3 = D E F, …). |
 | **0** | Play with automatic player selection. |
 

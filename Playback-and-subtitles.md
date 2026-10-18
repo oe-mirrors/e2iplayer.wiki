@@ -60,7 +60,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 
 | Key | Function |
 |---|---|
-| **OK** / **PLAY** / **PAUSE** | Play / pause |
+| **OK** / **PLAY** / **PAUSE** | Play / pause (PAUSE also resumes, for remotes with one play/pause key) |
 | **LEFT / RIGHT** | Move the seek position in 5 s steps. Hold the key for bigger steps. The jump happens one second after the last press. |
 | **1 / 4 / 7** | Jump back (step size from your image's seek settings) |
 | **3 / 6 / 9** | Jump forward |
@@ -77,7 +77,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 | **STOP** | Stop playback |
 
 - Fast forward / rewind (FF/REW, trick play) is not supported by the external players.
-- Seeking only works within the part that is already available (in buffering mode: already downloaded). **Live streams cannot be seeked.**
+- Seeking only works within the part that is already available (in buffering mode: already downloaded; the jump keys stop a few seconds before the end of the downloaded part). **Live streams cannot be seeked.**
 - The exact keys for 1/3/4/6/7/9 and STOP depend on your image's key settings.
 
 ### Player menu (MENU)
@@ -169,7 +169,7 @@ Providers for your Enigma2 language come first. Subtitles of the same release as
 Downloaded subtitles are stored in the cache folder (`<cache folder>/Subtitles/`) and can be cleaned up in *Settings → Storage → Detail/expert mode*. Packed subtitles need `unzip` / `unrar` on the box.
 
 ### Subtitle files next to the video
-With *Automatically turn on external subtitles* (on by default), a file with the same name as a local video (e.g. `movie.srt` for `movie.mp4`) is loaded automatically, as long as you haven't chosen another subtitle for this video before.
+With *Automatically turn on external subtitles* (on by default), a file with the same name as a local video (e.g. `movie.srt` for `movie.mp4`) is loaded automatically, as long as you haven't chosen another subtitle for this video before. Subtitles saved with a download (`movie.de.srt`, `movie.en.srt`, see *Subtitles* in *Settings → Downloading*) are found too: the box language first, then English, then any other.
 
 ### Formats
 - **Always supported:** SRT, WebVTT (`.vtt`), MPL/MPL2, SSA/ASS, MicroDVD, SubViewer and TMPlayer (also in `.sub` / `.txt` files; the content decides the format, not the extension).

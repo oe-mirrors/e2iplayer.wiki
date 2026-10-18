@@ -21,10 +21,12 @@ The first two lines of every host file:
 
 ```python
 # -*- coding: utf-8 -*-
-# Last Modified: 09.10.2026
+LAST_MODIFIED = "16.10.2026"
 ```
 
 Line 2 is the date of the last real change (`dd.mm.yyyy`); update it with every change of the host. The host selection shows it in its info line (*Host: myhost, Last Modified: …*), so users can tell which version they have. Older notes can stay below it as `# <date> - <note>` lines.
+
+It must be **code, not a comment**: images that install E2iPlayer from the feed often get the hosts only as compiled `.pyc` files, where comments are gone. E2iPlayer reads `LAST_MODIFIED` and the fixed title of `gettytul()` from the `.pyc` without importing the host. The old comment `# Last Modified: dd.mm.yyyy` is still understood in `.py` files from other sources, but shows nothing on `.pyc`-only installs.
 
 E2iPlayer imports the file and uses three names from it:
 

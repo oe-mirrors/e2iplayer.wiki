@@ -26,7 +26,7 @@ The settings can also be changed from your PC: `http://<box-ip>/iptvplayer` → 
 | **&lt; / &gt;** | Category view only: jump to the previous / next category |
 | **GREEN** | Save and close |
 | **RED** | Cancel (discard changes) |
-| **YELLOW** | Reset **all** settings (except text fields such as logins, API keys, proxy addresses) to their defaults |
+| **YELLOW** | Reset settings to their defaults, after a yes/no question. In the category view: only the options of the **open category**. In the long list: only the section the cursor is in. On the category list itself: **all** settings. Text fields (logins, API keys, proxy addresses, paths) are never reset. The reset is saved like any other change (GREEN, or *"Save changes?"* on EXIT). |
 | **BLUE** | **Search** in the settings (see below) |
 | **INFO** | Open the Info screen (About / System / Log) |
 | **EXIT** | In a category: back to the category list. Otherwise: close (asks whether to save changes). |
@@ -235,6 +235,8 @@ In **buffering mode**, E2iPlayer first downloads the stream to a file and the pl
 | **File format of DASH (MPD) downloads** | MKV | Container of DASH downloads (ffmpeg joins the video and audio parts): *MKV*, *MP4* or *TS*. The finished file gets the matching extension. MKV takes every codec; MP4 and TS can fail with some codecs (e.g. VP9/Opus in TS). If a host sets its own format, that one is used. Buffered playback is not affected. |
 | **File format of HLS (M3U8) downloads** | Automatic | Container of HLS downloads (hlsdl or ffmpeg): *Automatic*, *MKV*, *MP4* or *TS*. *Automatic* keeps what the stream delivers (usually `.ts`, `.mp4` for fMP4 streams, `.aac` for audio-only streams). The other choices convert the file with ffmpeg when needed. |
 | **File format of single video files (FFmpeg)** | Automatic | Container of single files that ffmpeg downloads: *Automatic*, *MKV*, *MP4* or *TS*. *Automatic* keeps the format of the source (an MP4 stays `.mp4`); separate audio + video parts, live recordings and unknown formats become `.mkv`. |
+| **Subtitles** | No | Saves the subtitles a link brings along (only hosts that offer subtitle tracks with their links) together with the download. *.srt*: next to the file as `<name>.de.srt`, `<name>.en.srt`, … (`<name>.srt` when the language is unknown; WebVTT is converted to SRT). *MKV / .srt*: a finished `.mkv` gets them as subtitle tracks inside the file (with language), other formats keep the `.srt` files. Buffered playback saves no subtitles. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Subtitle languages** | System language + English | Which tracks are saved: the box language and English, or *All*. |
 | **Show download notification** | Yes | Short on-screen message when a download finishes or fails. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Download notification duration** | 5 s | How long the message is shown (1–10 s). |
 
@@ -341,7 +343,7 @@ All debug options, and how to get the log, are explained in detail on [How to cr
 Opened with **OK** on *Services configuration*.
 
 - Every host is listed with **on / off**. Switched-off hosts disappear from E2iPlayer's lists (and are not loaded). **GREEN** saves.
-- **OK** on a host opens that host's **own settings** (logins, quality, language, proxy use, …), if it has any. Otherwise you get "Service has no additional settings".
+- **OK** on a host opens that host's **own settings** (logins, quality, language, proxy use, …), if it has any. Otherwise you get "Service has no additional settings". There **YELLOW** resets the host's own settings to their defaults (its PIN protection stays as it is).
 - **BLUE** *Enable reordering mode*: then **OK** picks up a host (shown red), **UP/DOWN** moves it, **OK** drops it. The order is used for the host list. **BLUE** again ends reordering.
 
 ## External movie player config

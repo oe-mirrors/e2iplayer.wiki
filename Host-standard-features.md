@@ -152,7 +152,7 @@ There is nothing to call - `tools/iptvdownloaded.py` keys the row by host name +
 * movies and episodes are VIDEO rows (`addVideo`) with a stable page `url` (see [2](#2-rows-and-stable-urls))
 * the links are fetched in `getLinksForVideo()` when the row is opened, not stored in the row
 
-**Live rows:** give a live stream row `'live': True` (or `'is_live': True`) in its dict. Such a row can't be marked in the selection mode, is never taken by a batch download, and a recording of it (GREEN) gets no downloaded marker. A link with `iptv_livestream` in its meta also gets no marker.
+**Live rows:** give a live stream row `'live': True` (or `'is_live': True`) in its dict. Such a row gets the live icon in the list (unless the row sets its own `image_type`), can't be marked in the selection mode, is never taken by a batch download, and a recording of it (GREEN) gets no downloaded marker. A link with `iptv_livestream` in its meta also gets no marker.
 
 **Batch download** (*Download all items of this page* / *Download marked items*) reopens a row later the way a favourite is opened: with `getFavouriteData()` of the row (see [4](#4-favourites)) and `getLinksForFavourite()`. So a row that works as a favourite also works in a batch download - nothing else to do. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#batch-download-of-a-page).
 
@@ -205,6 +205,8 @@ def getVideoLinks(self, videoUrl):
     return decorateResolvedLinkItems(self.up.getVideoLinkExt(videoUrl), sidecar)
 ```
 
+**Movie details in the `.txt`:** `buildSidecarFromItem()` also hands the download manager a metadata lookup (see [8](#8-info-key-and-movie-metadata)), taken from the row's `meta_type` / `meta_title` / `meta_year` / `meta_imdb`. The download manager runs it in the background when the download starts and writes title, year, rating, genres, cast … and the plot into the `.txt`, with that poster as `.jpg`; without an answer the site's text and cover are used. If INFO of the row was opened before, its lookup is used again (from the cache). A host whose INFO calls `getMeta()` with other arguments (an IMDb id from the page, an original title, `maxYearDiff`, …) passes the same ones with `metaQuery=sidecarMetaQuery(mediaType, title, year, imdbId, skip, maxYearDiff, altTitles)` from `libs/urlmetahelper.py`; `metaQuery={}` switches the lookup off. Do not look up metadata in `getLinksForVideo()` yourself.
+
 ## 8. INFO key and movie metadata
 
 What the user gets: INFO on a movie or series shows plot, poster, rating, genre, cast, runtime - from the services switched on in *Settings → Metadata providers configuration* (TMDb and OMDb with the user's own free API key, IMDb, TVmaze and Cinemeta without key). Texts come in the user's language where the service has them. Results are cached.
@@ -215,6 +217,7 @@ What the user gets: INFO on a movie or series shows plot, poster, rating, genre,
 params.update({'meta_type': 'movie',     # or 'tv' for a series and its seasons/episodes
                'meta_title': title,      # the plain title, without year or quality
                'meta_year': year})       # '' when unknown
+# optional: 'meta_imdb': 'tt1234567' when the list already gives the IMDb id (used for the download's .txt)
 ```
 
 and the host returns its INFO content from it:
@@ -277,6 +280,18 @@ def handleService(self, index, refresh=0, searchPattern='', searchType=''):
 
 If a host builds its rows with `dict(cItem)` anyway, remove the paging fields from them with `stripPagerKeys(params)` from the same module - otherwise a folder opened from page 5 starts at page 5.
 
+**CH+ / CH− and EXIT** work with these rows, nothing extra to do: CH+ opens the "Next page" row, CH− goes one page back (back over the pages the user came from, else a "Previous page" row with `'image_type': 'PREVIOUS'`, else after a jump the Jump row with the page before preset), EXIT skips all pages of the list in one step. For the page numbers in the header, give every pager row the page it opens in `page`. A host with **its own Jump** (not `jumpTarget()`) takes the page CH− preset first and only asks when there is none:
+
+```python
+try:
+    from Plugins.Extensions.IPTVPlayer.tools.iptvpaging import takePresetJumpPage
+except ImportError:  # builds without it
+    def takePresetJumpPage():
+        return None
+
+page = takePresetJumpPage() or self.askForPage(...)   # the host's own keypad / keyboard question
+```
+
 ## 10. Messages instead of empty lists
 
 An empty list tells the user nothing. When a title has no playable link, the site answers with an error, the content is geo-blocked or premium-only, say so:
@@ -311,7 +326,7 @@ Before you open a pull request:
 - [ ] search where the site has one (see [Building a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function))
 - [ ] a message instead of an empty list when nothing can be played
 - [ ] new texts in English inside `_()`, no API keys or passwords in the code
-- [ ] line 2 of the file `# Last Modified: dd.mm.yyyy`, updated with every change; `gettytul()` returns a fixed string
+- [ ] line 2 of the file `LAST_MODIFIED = "dd.mm.yyyy"` (code, not a comment), updated with every change; `gettytul()` returns a fixed string
 - [ ] logo and PlayerSelector icons, entry in `hostgroups.txt` (see [Adding a new host](https://github.com/oe-mirrors/e2iplayer/wiki/Adding-a-new-host-in-E2iplayer))
 - [ ] tested on a box with a debug log (see [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs))
 - [ ] pull request against `python3` following [CONTRIBUTING.md](https://github.com/oe-mirrors/e2iplayer/blob/python3/CONTRIBUTING.md) - including whether AI helped

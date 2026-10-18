@@ -86,6 +86,8 @@ The captions on the solving page follow the language of your browser (English an
 
 If the extension is too old, a red banner with a download link appears at the top of that page and a hint is shown on the receiver.
 
+**Links behind redirects** (e.g. *cimanow*): some sites build the video link only in the browser, behind an ad gateway with several redirects and a countdown. For these MyE2i opens the start page in a new tab and follows it until the link appears; then the tab closes itself and the link goes to the receiver. Wait for the countdown, and click the button of the page if it does not continue on its own. This needs extension version **1.21** or newer.
+
 ---
 
 ## Debug snapshot (for host developers)

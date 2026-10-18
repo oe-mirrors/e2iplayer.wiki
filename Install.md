@@ -39,11 +39,11 @@ What the script does:
 
 1. Installs missing helper packages from the feed: `enigma2-plugin-extensions-e2iplayer-deps`, `enigma2-plugin-extensions-ppanel`, PyCurl (`python3-pycurl`) and duktape. On OpenPLI it also installs `libcrypto-compat` if needed.
 2. Checks that the image uses Python 3.
-3. Downloads the current state of the `python3` branch from GitHub.
-4. **Deletes the installed E2iPlayer plugin folder** (`/usr/lib/enigma2/python/Plugins/Extensions/IPTVPlayer`) and copies the new one in its place.
+3. Downloads the current state of the `python3` branch from GitHub and unpacks only the plugin folder. This needs about 100 MB in `/var/volatile/tmp` (RAM). On boxes with little RAM (e.g. DM800SE), where less is free, the script uses `/home/root/_workdir/tmp` (flash) instead and removes it again at the end.
+4. Checks that the new plugin was unpacked completely. Only then it **deletes the installed E2iPlayer plugin folder** (`/usr/lib/enigma2/python/Plugins/Extensions/IPTVPlayer`) and copies the new one in its place. If the download or unpacking fails, your installed E2iPlayer stays as it is.
 5. Asks whether the Enigma2 GUI should be restarted now (*y*/*n*, default yes). Don't restart while a recording is running.
 
-The output is also written to `/home/root/_workdir/_e2iplayer_install.log`.
+The output is also written to `/home/root/_workdir/_e2iplayer_install.log` (send this file along when you report an install problem).
 
 > **Your settings are kept.** They are not stored in the plugin folder: the options are in `/etc/enigma2/settings`, favourites, search history, host order etc. in the config folder (default `/etc/enigma2/IPTVPlayer/`). Only files you added **inside** the plugin folder yourself (e.g. your own host files or logos) are lost. Keep a copy of them.
 

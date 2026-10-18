@@ -33,14 +33,15 @@ The header shows **Manager status: STARTED** or **STOPPED**.
 
 | Key | Function |
 |---|---|
-| **OK** | Opens the *Select action* menu for the selected item (see below). |
+| **OK** | **Plays** the file at once with your first player. An item without a playable file (pending, being looked up, failed before the download) opens the *Select action* menu instead. In the selection mode: mark / unmark the item. |
+| **MENU** | *Select action*: every action of the selected item (see below), plus **Select** / **Select all** for the selection mode. |
 | **GREEN** | **Start** / **Stop** the queue. *Stop* also stops all running downloads. |
 | **YELLOW** | Switch between **Downloads** (the queue) and **Archive** (video and audio files already in the downloads folder, also `.mp3` and `.aac`). |
 | **RED** | **Enable reordering** / **Disable reordering**. Only available while the manager is stopped and the queue is shown. |
 | **BLUE** | **Find item**: type part of a file name. One match jumps to it, several matches open a list. Shown when the list has more than one entry. |
 | **1–9** | Jump to the first file starting with that letter (T9, like on a phone). Can be switched off with *T9 letter jump in lists*. |
 | **UP / DOWN** | Move the selection. |
-| **EXIT** | Close the screen. **Downloads continue in the background.** |
+| **EXIT** | Close the screen. **Downloads continue in the background.** In the selection mode: end the selection mode first. |
 
 ### Status of an item
 
@@ -55,7 +56,7 @@ The header shows **Manager status: STARTED** or **STOPPED**.
 
 Each row also shows which downloader is used, e.g. `[wget]` or `[hlsdl m3u8]`.
 
-### Select action (OK)
+### Select action (MENU)
 
 What you can do depends on the status:
 
@@ -70,10 +71,15 @@ What you can do depends on the status:
 | Archive | **Play with [...] player**, **Remove file**, **Rename file** |
 
 - **Play with [...] player**: two entries, your first and second player (see [Playback and subtitles](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles)). With *Automatically turn on external subtitles* (external movie player config), a subtitle file with the same name next to the video (`.srt`, `.vtt`, …) is loaded automatically.
-- **Remove file**: deletes the video **and** its sidecar files (`.txt`, `.jpg`) and `.iptv.cmd` file.
-- **Rename file**: renames the video; its `.txt`/`.jpg` files are renamed as well.
+- **Remove file**: deletes the video **and** its sidecar files (`.txt`, `.jpg`), its subtitle files (`.srt`, `.de.srt`, …) and `.iptv.cmd` file.
+- **Rename file**: renames the video; its `.txt`/`.jpg` and subtitle files are renamed as well.
 - **Download again**: starts again from the beginning (an old hlsdl resume file is removed first).
 - **Stop downloading**: ends the download right away (for wget, curl and hlsdl the tool itself is ended, so nothing is written to the file afterwards). The item becomes *ABORTED* and the partial file stays.
+- **Stopping a live recording** (ffmpeg and hlsdl) is its normal end: the item becomes *DOWNLOADED*, the file gets the extension of its real format (e.g. `.ts`) and its `.txt` is written.
+
+### Removing several items (selection mode)
+
+**MENU** → **Select** (or **Select all**), then **OK** marks or unmarks an item (the cursor moves on to the next one). **MENU** → **Remove marked items (n)** removes them after a question (*"Remove n marked items? Their files are deleted too."*): finished, aborted and failed items with their files, pending items from the queue, and in the Archive the files. Running downloads and items being looked up can't be marked. **MENU** → *Unselect all* or **EXIT** ends the selection mode.
 
 ### Changing the order of the queue
 
@@ -165,7 +171,9 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
 
 Used by most hosts: all hosts on the [host standard](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features) (e.g. the mediathek hosts, serienstream, hdfilme, cineb, kinoking, 7reels).
 
-**Sidecar files** (*Create sidecar files (.txt/.jpg)*, default on): after a complete download, some hosts save the description as `<name>.txt` and the cover as `<name>.jpg` next to the video. Media servers and file browsers can show them. Supported by most hosts (all hosts on the host standard, and e.g. YouTube and filmpalast).
+**Sidecar files** (*Create sidecar files (.txt/.jpg)*, default on): after a complete download, some hosts save the description as `<name>.txt` and the cover as `<name>.jpg` next to the video. Media servers and file browsers can show them. Supported by most hosts (all hosts on the host standard, and e.g. YouTube and filmpalast). Hosts with movie details in INFO (TMDB / IMDb lookup) also write those details into the `.txt` (title and year, rating, genres, duration, cast, …, then the plot) and use that poster as `.jpg`. The lookup runs in the background when the download starts, so playing a link is not slowed down.
+
+**Subtitle files** (*Subtitles* in *Settings → Downloading*, default off): when a link brings its own subtitle tracks, they are saved with the download as `<name>.de.srt`, `<name>.en.srt`, … (or put into a finished `.mkv` with *MKV / .srt*). With *Automatically turn on external subtitles* the player loads them when you play the file (box language first, then English, then any other). See [Settings → Downloading](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#10-downloading-configuration).
 
 **`.iptv.cmd` files**: only kept when the debug log is on (see [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs)). Otherwise they are deleted automatically.
 
