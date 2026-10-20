@@ -21,7 +21,7 @@ Which of these entries exist is set in *Settings → Basic configuration*. See [
 E2iPlayer calls the sites it supports **hosts** (or services). By default they are sorted into **groups** (*Movies and series*, *Live*, *German*, *English*, *Music*, …) and shown as icons. The layout depends on *Settings → Skin → Hosts list type*:
 
 - **Graphic services selector** (icon grid, default)
-- **List view** (list with icons)
+- **List view** (list with icons; each row shows the host's title and its key, e.g. `https://aniworld.to/ (aniworld)`, or `aniworld.to (aniworld)` with *Settings → Skin → Host titles in lists* = *Short name*)
 - **Simple list** (text only, fastest; no reordering or group editing, but [folders](#folders-inside-a-group) work)
 
 With *Enable hosts groups* switched off, you get one list of all hosts instead of groups.
