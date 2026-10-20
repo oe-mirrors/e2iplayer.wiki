@@ -50,7 +50,7 @@ The pages work on desktop, tablet and phone. The menu at the top is always the s
 `http://<box-ip>/iptvplayer/hosts`
 
 - Shows the logos of all **enabled** hosts, in your host order (otherwise alphabetical).
-- **Groups**: the same host groups as on the TV (*All*, the predefined and your own groups) as buttons above the list. A group shows its hosts in the group's own order.
+- **Groups**: the same host groups as on the TV (*All*, the predefined and your own groups) as buttons above the list. A group shows its hosts in the group's own order. The [folders inside a group](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#folders-inside-a-group) are not shown here: their hosts are listed with the group's other hosts, at the folder's place.
 - **Filter**: type part of a host name to narrow the list.
 - Click a logo to open the host.
 

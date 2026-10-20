@@ -197,7 +197,7 @@ Press **OK** on a folder to choose another one. E2iPlayer protects itself agains
 | Option | What it does |
 |---|---|
 | **Delete movie player preferences now** | Forgets the player you selected per host. |
-| **Delete host order and groups now** | Resets your host order and group layout. |
+| **Delete host order and groups now** | Resets your host order and group layout, including the [folders inside the groups](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#folders-inside-a-group). |
 | **Delete search history now** | Deletes the search history of all hosts. |
 | **Delete favourites and watched status now** | Deletes all favourites and watched/started marks. |
 | **Delete all config files now** | Everything above at once. |

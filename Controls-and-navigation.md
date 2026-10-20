@@ -22,7 +22,7 @@ E2iPlayer calls the sites it supports **hosts** (or services). By default they a
 
 - **Graphic services selector** (icon grid, default)
 - **List view** (list with icons)
-- **Simple list** (text only, fastest; no reordering or group editing)
+- **Simple list** (text only, fastest; no reordering or group editing, but [folders](#folders-inside-a-group) work)
 
 With *Enable hosts groups* switched off, you get one list of all hosts instead of groups.
 
@@ -39,8 +39,8 @@ Below the icons (or the list) an **info line** shows the selected host's name an
 
 | Key | Function |
 |---|---|
-| **OK** | Open the group or host. A PIN-protected host asks for the PIN first (see [Settings → Security](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#5-security-configuration)). |
-| **EXIT** | Back from a group to the group list. On the group list: close E2iPlayer. |
+| **OK** | Open the group, folder or host. A PIN-protected host asks for the PIN first (see [Settings → Security](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#5-security-configuration)). |
+| **EXIT** | Back from a folder to its group, from a group to the group list. On the group list: close E2iPlayer. |
 | **MENU** | Open the E2iPlayer **settings**. |
 | **RED** | **Enable reordering** / **Disable reordering** (see below). |
 | **GREEN** | **Disable/Enable groups**: choose which groups are shown. |
@@ -57,15 +57,19 @@ Depending on where you are, it offers:
 | Option | What it does |
 |---|---|
 | **Add host … to group** | Adds the selected host to another group. |
+| **Move to folder...** | In a group: puts the selected host into one of the group's folders or into a new one (see [Folders inside a group](#folders-inside-a-group)). |
+| **Remove from folder** | Inside a folder: puts the selected host back into the group. |
+| **New folder...** | In a group: creates a folder in this group. |
+| **Select hosts for this folder...** / **Rename** / **Change folder icon** / **Delete folder** | On a folder (*Select hosts …* also inside a folder): see [Folders inside a group](#folders-inside-a-group). |
 | **Enable / Disable reordering mode** | Same as RED. |
-| **Sort by name** | Sorts the current list alphabetically. |
-| **Search** | Find a host by name in the current list. Several matches open a list. |
+| **Sort by name** | Sorts the current list alphabetically (folders first). |
+| **Search** | Find a host by name in the current list; in a group also the hosts inside its folders (shown as *Name [Folder]*). Several matches open a list. |
 | **Download manager** | Opens the download manager. |
 | **Disable/Enable services** | Switch hosts on or off (on the host list and in *All*). |
 | **Disable/Enable groups** | Choose which groups are shown (on the group list). |
-| **Reset to defaults** | Resets the order and hidden entries of **this list** to the default. Only shown when you changed something. |
+| **Reset to defaults** | Resets the order and hidden entries of **this list** to the default. Only shown when you changed something. In a group with folders it deletes the folders too (you are asked first); not offered inside a folder. |
 | **Hide "…" group** | Hides the selected group. |
-| **Remove "…" item** | Removes the selected host from this group (it stays available in *All*). |
+| **Remove "…" item** | Removes the selected host from this group, also from inside a folder (it stays available in *All*). |
 | **Settings** | Same as MENU. |
 | **Info** | Opens the Info screen (About, System information, debug log). |
 
@@ -77,6 +81,26 @@ Depending on where you are, it offers:
 - **All hosts:** the group **All** always contains every enabled host.
 - **Switch a host off completely:** BLUE → *Disable/Enable services*, or *Settings → Service configuration → Services configuration*.
 - **Undo everything in a list:** BLUE → *Reset to defaults*.
+
+### Folders inside a group
+
+A long group can be split into your own **folders**, e.g. *Sport*, *Religion*, *Movies* and *Series* inside the group *Arabic*. The default groups stay as they are; the folders are only an extra layer inside a group.
+
+- **Create a folder:** in a group, BLUE → **New folder...** → enter a name. The list *Select hosts for this folder...* opens right away: tick the hosts that belong into the folder and save with **GREEN**.
+- **Open a folder:** **OK**. **EXIT** goes back to the group. When you leave a host you opened from a folder, you are back in that folder.
+- **Put one host into a folder:** BLUE on the host → **Move to folder...** → choose a folder, or **New folder...** to create one with this host in it. Inside a folder the same list also has **Remove from folder**, and BLUE on a host offers **Remove from folder** directly.
+- **Folder menu** (BLUE on a folder):
+  - **Select hosts for this folder...**: every host of the group with a tick. **OK** or **LEFT/RIGHT** ticks or unticks a row, **BLUE** ticks all / none, **YELLOW** goes back to the state when the list was opened, **GREEN** saves, **EXIT** asks *Save changes?*. The folder's hosts come first, then the group's own hosts, then the hosts of other folders with *[folder name]* behind them. Ticked hosts move into the folder (also out of another folder), unticked hosts of the folder go back to the group.
+  - **Rename**: change the name. Empty names and the name of another folder of the same group are not accepted.
+  - **Change folder icon**: the plain folder icon (*Default*) or one of the group icons (*Movies and series*, *Sport*, *Music*, *Documentary*, …).
+  - **Delete folder**: after a question, the folder is removed and its hosts go back to the group, at the folder's place.
+- **OK on an empty folder** opens *Select hosts for this folder...* directly.
+- **Display:** a folder shows *Name (number of hosts)*. In the icon grid, a folder with the plain folder icon has its name written on the icon; a folder with a group icon shows that icon's own label. The header inside a folder shows *Group / Folder* (not in the icon grid of other images, which has no header line).
+- **Order:** folders are moved like hosts (RED). *Sort by name* puts the folders first.
+- A host is always in **one place**: in the group itself or in exactly one folder of that group. The group title (e.g. *Arabic (42)*) counts the hosts in the folders too, and *Add host … to group* knows that a host is already in the group.
+- Folders work in every group except **All**, in all three list types.
+- Hosts that are hidden right now (switched off, torrent playback off) keep their place in the folder and come back there.
+- Only one folder level: there are no folders inside folders.
 
 **Favorites** and **LocalMedia** (files on your HDD/USB) are also shown as hosts.
 
