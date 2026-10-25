@@ -83,12 +83,14 @@ The options and their order are the same in both layouts. This page follows the 
 | &nbsp;&nbsp;&nbsp;&nbsp;**Show flags** | Yes | Shows language flags for the keyboard layouts. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Font size offset** | 0 | Makes the keyboard text smaller (−6) or larger (+6). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Text field alignment** | Left | Alignment of the input line (right is useful for right-to-left languages). |
-| **T9 letter jump in lists** | Yes | Number keys jump to the first entry starting with that letter (like typing on a phone: 2 = A/B/C, …). Works in host lists, favourites, search history and download manager. When off, the number keys keep their old functions (e.g. 8 = autoplay, see [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#number-keys-in-a-host-list)). |
+| **T9 letter jump in lists** | Yes | Number keys jump to the first entry starting with that letter (like typing on a phone: 2 = A/B/C, …). Works in host lists, favourites, search history and download manager. When on, the number keys only jump. When off, they keep their old functions (1–4 = play with a chosen player, 8 = autoplay, see [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#number-keys-in-a-host-list)). |
 | **Remember last search entry** | Yes | The search keyboard opens with your last search term already filled in. |
 | **Remember last search history selection** | Yes | When you come back to a host's search history list, the cursor is on the entry you used last. |
 | **The number of items in the search history** | 50 | How many previous searches are kept per host. 0 = no history. |
 
 > The *Own model* keyboard options can also be changed from the keyboard itself (MENU → Settings).
+>
+> A **USB keyboard** types straight into the text field of E2iPlayer's own keyboard (letters, Enter, arrows, Backspace).
 
 ## 3. Service configuration
 
@@ -287,6 +289,8 @@ The subtitle providers are used when you search for subtitles during playback (s
 | Option | Default | What it does |
 |---|---|---|
 | **Autoplay start delay** | 3 | **PLAY** in a list plays all items one after another (autoplay). This is the countdown in seconds before the next item starts (0–9). With 0, the list is not shown between items. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
+| **Default video quality** | Ask | When the links of a video are its qualities (1080p, 720p, …), the one closest to this choice starts without the *Select link* list: the highest one not above it, the lowest one when all are above it. *Best* = the highest. *Ask* = always show the list. See [Selecting a link](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#selecting-a-link). |
+| **Select link automatically** | No | Tries the mirrors one after the other without the *Select link* list (preferred quality first, failed mirrors and trailers skipped); a mirror that does not resolve or does not start in the external player is skipped quietly. Only the last one shows its error. |
 | **Block wmv files** | Yes | Refuses to play `.wmv` links (most boxes can't play them). |
 | **Movie player selection list** | Standard | The "Set active movie player" choice (**BLUE** *More* in a host list). *Standard*: auto + the configured players. *Extended*: every available player directly. |
 | **First movie player without buffering mode** | auto | Player used for links played directly (no buffering). |

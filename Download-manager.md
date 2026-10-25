@@ -161,6 +161,7 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
 - The file format depends on the source and on three settings in *Settings → Downloading*:
   - *File format of HLS (M3U8) downloads* and *File format of single video files (FFmpeg)*: **Automatic** (default) keeps the format of the source: an MP4 stays `.mp4`, an HLS stream becomes `.ts` (radio streams `.aac`), separate audio + video parts become `.mkv`. **MKV**, **MP4** or **TS** convert to that format.
   - *File format of DASH (MPD) downloads*: MKV (default), MP4 or TS.
+  - An HLS download whose video frames are not evenly spaced (e.g. a 24 fps film on a 30 fps raster) stays `.ts` even with MKV or MP4 chosen: converted, such files showed a black picture.
   - If a host sets its own format, that one is used. So a finished file may get a different extension than the one shown while downloading.
 - For separate audio + video downloads (e.g. YouTube), E2iPlayer notices when the file already exists and shows *"Download already exists"* instead of downloading it again.
 

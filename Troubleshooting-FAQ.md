@@ -17,7 +17,7 @@ This page explains the most common E2iPlayer messages: what they mean and what y
 ### "No valid links available."
 The host found no playable link, or resolving the link failed.
 - Look at the **Last error** line below the message. It usually tells you why (see the next entries).
-- If the video has several mirrors, the failed one is marked and the link list opens again: **try another mirror**.
+- If the video has several mirrors, the failed one is marked and the link list opens again: **try another mirror**. With *Select link automatically* (*Settings → Players & playback*) E2iPlayer tries the other mirrors by itself and shows this message only when all of them failed.
 - If it happens for every video of a host, the site has probably changed. Update E2iPlayer or report it.
 
 ### Last error: 'Hosting "…" not supported.' / 'Hosting "…" unknown.'
@@ -40,6 +40,12 @@ An error occurred inside the host. Update E2iPlayer. If it still happens, [repor
 
 ### "Following host are broken or additional python modules are needed."
 The listed hosts could not be loaded. Usually a Python package from the feed is missing, or a host file is broken. Update E2iPlayer and your image. The debug log shows the exact error.
+
+### "FF_ERROR: Invalid data found when processing input"
+exteplayer3 could not open the stream. Try another mirror, or play it in **buffering mode** (key **1** with *T9 letter jump in lists* off, or *Settings → Buffering*): then hlsdl/wget fetch the stream and the player reads the file. With *Select link automatically* this message is not shown while other mirrors are left; the next one is tried instead.
+
+### Only sound, no picture
+Most receivers decode H.264 only up to 1920 pixels width (4K only as HEVC/VP9). A link like `2592x1080 … avc1` then plays the sound with a black picture. Choose another mirror or a lower quality. *Select link automatically* and *Default video quality* leave such links out when there is something else.
 
 ### 'It seems that the video player "…" does not work properly.'
 The external player (`exteplayer3` or `gstplayer`) is missing or broken.
@@ -171,7 +177,7 @@ Downloaded subtitles are packed. Install `unzip` / `unrar` from the feed.
 ### Subtitles parser shows "not available (the Python parser is used)"
 The fast native subtitle parser is not installed. Subtitles still work, just slower with very large subtitle files.
 
-**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, wget, curl, curl-impersonate, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, gstplayer, PyCurl, Pillow and the subtitle parser, each with its version or "not installed".
+**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, wget, curl, curl-impersonate, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, gstplayer, uchardet, unzip, unrar, TorrServer, PyCurl, Pillow, websocket-client, pycryptodome and the subtitle parser, each with its version or "not installed" and what does not work without it. It also shows free RAM, date and time ("clock not set" breaks HTTPS), IPv6 and the free space of the download and buffering folders.
 
 ---
 

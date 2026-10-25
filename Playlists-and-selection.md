@@ -34,7 +34,7 @@ The sequencer plays the rows of a list one after another, starting at the select
 
 - **PLAY** in a host list, or
 - **BLUE** → **Play all from here**, or
-- number key **8**, when *T9 letter jump in lists* is off or no title starts with a letter of key 8 (see [Number keys](#number-keys-in-a-host-list)), or
+- number key **8**, when *T9 letter jump in lists* is off (see [Number keys](#number-keys-in-a-host-list)), or
 - **BLUE** → **Play marked items (n)** in the selection mode: only the marked rows, starting at the first marked one.
 
 ### What it plays
@@ -43,7 +43,7 @@ The sequencer plays the rows of a list one after another, starting at the select
 - Rows of a PIN-protected host that was not unlocked yet are **skipped**.
 - Categories, search entries and other folders are skipped; the sequencer does not open them.
 - A **"More"** row at the end of a list loads the next items and the run goes on with them. (A plain run only: a *Play marked items* run ends after the last marked row.) Loading the next items gives a new list, so its order is the original one again.
-- When an item has several links, the **first link** is taken without asking. When an item has no working link, the sequencer goes on with the next one.
+- When an item has several links, one is chosen without asking, the same way as *Select link automatically* (see [Selecting a link](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#selecting-a-link)): your *Default video quality* first; a mirror that cannot be resolved or does not start is skipped and the next one is tried. When an item has no working link, the sequencer goes on with the next item.
 - A **picture** is shown for about 10 seconds, then the next item starts. **OK**, **PLAY** or **PAUSE** in the picture viewer keeps the picture on screen.
 
 ### Between the items
@@ -54,7 +54,7 @@ Before each item a countdown runs: *Settings → Players & playback → Autoplay
 
 - In the player: **EXIT** or **STOP** ends the playback **and** the run. When a video ends by itself, the next item starts.
 - In the picture viewer, EXIT only closes the picture and the run goes on; stop it in the list during the countdown.
-- In the list (during the countdown): **EXIT**, **OK**, a colour key, **MENU** (when it has entries), **INFO** or **CH+ / CH−** stop it, and so does a number key that starts a player (0–4). A number key that only jumps to a title (T9) moves the selection, and the sequencer goes on from there.
+- In the list (during the countdown): **EXIT**, **OK**, a colour key, **MENU** (when it has entries), **INFO** or **CH+ / CH−** stop it, and so does a number key that starts a player (0, and 1–4 with T9 off). A number key that only jumps to a title (T9) moves the selection, and the sequencer goes on from there.
 - At the end of the list the run stops by itself.
 
 ### CH+ / CH− in the player
@@ -138,4 +138,4 @@ Start the sequencer afterwards (**PLAY** or *Play all from here*) to play the li
 | **4** | Second player, without buffering |
 | **8** | Start the autoplay sequencer |
 
-Keys 1–4 and 8 do this when T9 is off, or when no title starts with a letter of that key. Keys 1–4 also remember that player for this host. More in [Controls and navigation](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#keys-1).
+Keys 1–4 and 8 do this only when T9 is off. With T9 on they only jump, also when no title starts with a letter of that key. Keys 1–4 also remember that player for this host. More in [Controls and navigation](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#keys-1).

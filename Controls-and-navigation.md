@@ -28,7 +28,9 @@ With *Enable hosts groups* switched off, you get one list of all hosts instead o
 
 Some groups worth knowing:
 - **Worldwide**: hosts that work in every country and language, e.g. YouTube, Dailymotion, Twitch, Vimeo, TED, SHOUTcast, Mixcloud. They stay in their language/topic groups as well.
-- **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*.
+- **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*. Both can sort their categories and lists (*Sort the list:* Default / A-Z / Z-A in the host settings).
+- **Adult**: the XXX host as its own group.
+- **Language groups**, e.g. *German*, *English*, *Arabic*, *Polish*, *Greek*, *Latino*, *Dutch*, *Turkish* and *Nordic* (Swedish, Norwegian, Finnish and Danish hosts).
 - **Torrent**: the torrent hosts. Only shown while torrent playback is switched on, see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer).
 
 The group icons carry the group's name. The group titles show how many hosts are in the group, e.g. *German (12)*, *All (200)*. In the icon grid the tile size is *Settings → Skin → Service icon size* (135x135 by default on FHD/WQHD skins, 100x100 on HD).
@@ -125,10 +127,10 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | **PLAY** | **Autoplay**: plays the list from the selected item on, one after another. A short countdown runs between items (*Autoplay start delay*). EXIT or STOP in the player, or EXIT during the countdown, stops it. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
 | **CH+** | **Next page**, if the list has a "next page" entry. |
 | **CH−** | **One page back**: to the page before (after a jump to page 78, CH− opens page 77, then 76, …). On page 1 it does nothing. Both CH keys do nothing while a list is loading. |
-| **1–9** | **T9 letter jump**: jumps to the next entry starting with that letter (2 = A B C, 3 = D E F, …). |
+| **1–9** | **T9 letter jump**: jumps to the next entry starting with that letter (2 = A B C, 3 = D E F, …). Pressing the same key again takes its next letter (4, 4 = H). |
 | **0** | Play with automatic player selection. |
 
-**Number keys with T9 switched off** (*T9 letter jump in lists* = No), or when no entry matches the letter:
+**Number keys with T9 switched off** (*T9 letter jump in lists* = No):
 
 | Key | Function |
 |---|---|
@@ -138,7 +140,7 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | 4 | Play with the second player, without buffering |
 | 8 | Start autoplay |
 
-Keys 1–4 also remember that player for this host.
+Keys 1–4 also remember that player for this host. With T9 on (default), 1–9 only jump, also when no entry starts with the letter, so typing a letter with several presses never starts a video or autoplay.
 
 **Selection mode** (BLUE → *Select*): **OK** marks or unmarks the row instead of opening it, **EXIT** ends the selection mode. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection#selection-mode-marking-rows).
 
@@ -207,6 +209,12 @@ Many videos are available from several hosters (mirrors):
 - With **several** links, the **Select link** list opens. Choose one.
 - If a link fails, you get *"No valid links available."* and the list opens again. The failed link is shown **in red**, so you can pick another one.
 - A link you already chose while the host is open gets a tick and grey text. The marks are forgotten when you leave the host.
+
+**Without the list** (*Settings → Players & playback*):
+- **Default video quality**: when the links are the qualities of one video (e.g. 1080p / 720p / 480p), the one closest to your choice starts right away: the highest one not above it, or the lowest one when all are above it. *Best* takes the highest. *Ask* (default) shows the list as before.
+- **Select link automatically**: the mirrors are tried one after the other: your quality first, then the next lower ones, mirrors without a quality in their name, the higher ones last. Mirrors that already failed and trailers are skipped. A mirror that cannot be resolved, or whose stream stops in the external player before the picture starts, is skipped without a message; the status line shows *Trying link 2 of 5*. Only the last mirror shows its error, and if it cannot be resolved either, the list opens for a choice by hand. Leaving the player with EXIT never switches to another mirror.
+- In an automatic choice, H.264 links wider than 1920 pixels (e.g. 2592x1080) are left out when there is something else: most receivers play only the sound of them.
+- Autoplay always chooses this way, also with *Select link automatically* off.
 
 ---
 
@@ -301,5 +309,7 @@ Start screen **INFO** (or **BLUE** → **Info**), or **INFO** in the settings.
 | **YELLOW** | *Log* page: auto refresh on/off |
 | **BLUE** | *Log* page: clear the debug log |
 | **OK / EXIT** | Close |
+
+The **System** page lists the receiver (CPU architecture, kernel, free RAM, date and time, whether IPv6 is in use), the download and buffering folders with their free space, and every tool and Python module E2iPlayer uses, each with its version or *not installed*. For a missing one it says what does not work without it (e.g. HLS downloads, JavaScript hosts, subtitles, torrents).
 
 See [How to create debug logs](https://github.com/oe-mirrors/e2iplayer/wiki/How-to-create-debug-logs) for details.
