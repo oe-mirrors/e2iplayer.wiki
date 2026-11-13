@@ -31,6 +31,8 @@ Download the current version (always the same link, the file is replaced with ev
 
 To update later: download the new `.zip`, overwrite the folder and press **Reload** on the extension page.
 
+Keep the extension up to date: some sites need a newer version (e.g. CimaNow needs **1.23** or newer, where the browser loads the site's page for the box). E2iPlayer tells you when yours is too old.
+
 > If you still have the original *MyE2iV3* extension installed, remove it first. The extension in this package has its own ID and does not replace it.
 
 > The extension uses Manifest v3 and needs **Chrome / Edge / Brave / Opera version 111 or newer** (March 2023). Older browsers that only know Manifest v2 are not supported - current Chrome and Edge do not run Manifest v2 extensions any more anyway.

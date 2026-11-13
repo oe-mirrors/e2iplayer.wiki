@@ -35,12 +35,20 @@ If E2iPlayer is not available in your feed, or you want the **newest development
 wget -q "https://raw.githubusercontent.com/oe-mirrors/e2iplayer/refs/heads/python3/e2iplayer_install.sh" -O - | /bin/sh
 ```
 
+If `wget` fails with an SSL/HTTPS error (some images only have the limited BusyBox wget), use curl:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/oe-mirrors/e2iplayer/refs/heads/python3/e2iplayer_install.sh" | /bin/sh
+```
+
+The script itself downloads with **curl** when it works, otherwise with **wget**. HTTP errors (404, rate limit) stop the download instead of saving an error page; a second try skips the certificate check. If neither tool is installed, it says so (`opkg install curl`).
+
 What the script does:
 
 1. Installs missing helper packages from the feed: `enigma2-plugin-extensions-e2iplayer-deps`, `enigma2-plugin-extensions-ppanel`, PyCurl (`python3-pycurl`) and duktape. On OpenPLI it also installs `libcrypto-compat` if needed.
 2. Checks that the image uses Python 3.
 3. Downloads the current state of the `python3` branch from GitHub and unpacks only the plugin folder. This needs about 100 MB in `/var/volatile/tmp` (RAM). On boxes with little RAM (e.g. DM800SE), where less is free, the script uses `/home/root/_workdir/tmp` (flash) instead and removes it again at the end.
-4. Checks that the new plugin was unpacked completely. Only then it **deletes the installed E2iPlayer plugin folder** (`/usr/lib/enigma2/python/Plugins/Extensions/IPTVPlayer`) and copies the new one in its place. If the download or unpacking fails, your installed E2iPlayer stays as it is.
+4. Checks that the new plugin was unpacked completely. Only then it **deletes the installed E2iPlayer plugin folder** (`/usr/lib/enigma2/python/Plugins/Extensions/IPTVPlayer`) and copies the new one in its place. The native subtitle parser (`_subparser.so`, not part of the source archive) is kept. If the download or unpacking fails, your installed E2iPlayer stays as it is.
 5. Asks whether the Enigma2 GUI should be restarted now (*y*/*n*, default yes). Don't restart while a recording is running.
 
 The output is also written to `/home/root/_workdir/_e2iplayer_install.log` (send this file along when you report an install problem).
@@ -66,16 +74,16 @@ E2iPlayer uses several external programs. Most of them are in the package **`eni
 
 | Program / package | Used for |
 |---|---|
-| **e2iplayer-deps** (`hlsdl`, `f4mdump`, `lsdir`, `cmdwrap`, subtitle parser) | HLS/m3u8 buffering and downloads, continuing HLS downloads (hlsdl v0.31+), f4m streams, the fast subtitle parser |
+| **e2iplayer-deps** (`hlsdl`, `f4mdump`, `lsdir`, `cmdwrap`, subtitle parser, `e2ipow`, `exteplayer3png`) | HLS/m3u8 buffering and downloads, continuing HLS downloads (hlsdl v0.31+), f4m streams, the fast subtitle parser, the fast captcha check of Byse (`e2ipow`), image subtitles (PGS/DVB) in exteplayer3 (`exteplayer3png`) |
 | **exteplayer3** | External player *eplayer3* (recommended, plays most streams) |
 | **gstplayer** | External player *gstplayer* |
-| **ffmpeg** | DASH downloads, joining separate audio/video (e.g. YouTube), picture conversion |
+| **ffmpeg** / **ffprobe** | DASH playback and downloads, joining separate audio/video (e.g. YouTube), picture conversion (WebP/AVIF covers to JPEG); `ffprobe` gives the file details in the player's INFO panel |
 | **wget** / **curl** | Normal file downloads (Settings → Downloading → *Program for file downloads*) |
 | **curl-impersonate** | Requests with the TLS fingerprint of Chrome: sites whose Cloudflare only checks that fingerprint open without a captcha, and HLS streams of servers that refuse every normal client play and download. In the openATV / OE-A feed it is installed together with `e2iplayer-deps`; on other images search the feed for `curl-impersonate`. |
 | **rtmpdump** | RTMP streams |
-| **duktape** / **QuickJS** | JavaScript engine some hosts need to decode their links |
+| **duktape** / **QuickJS** | JavaScript engine some hosts need to decode their links. *VidCore / VidUp / VidFast* need **QuickJS** (`qjs`, package `quickjs`) to resolve on the box. |
 | **PyCurl** (`python3-pycurl`) | Alternative HTTP library, can help with TLS/SSL problems (*Use the PyCurl for HTTP(S) requests*) |
-| **Pillow** (`python3-pillow`) | Converting WebP/AVIF thumbnails |
+| **Pillow** (`python3-pillow`) | Converting WebP/AVIF thumbnails, fitting the cover on the LCD |
 | **unzip** / **unrar** | Packed subtitles downloaded from subtitle sites |
 | **TorrServer** | Torrent playback. Not in any feed, you install it yourself: see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer). |
 

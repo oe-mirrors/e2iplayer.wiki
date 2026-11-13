@@ -52,6 +52,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 - When you stop playback, you are asked *"Stop playing?"*. *No* continues buffering.
 - *"Whole file must be downloaded to start playback!"*: this MP4 has its index at the end. Wait, or use external eplayer3 without buffering, which starts much faster.
 - The buffer file is written to the *Buffering location* (default: the downloads folder). Use a HDD/USB stick, not the flash.
+- **DASH live streams** in buffering mode start 30 s behind live and read those 30 s at once (ffmpeg 6.1+), so the player has a margin against network stalls.
 - **HLS live streams** start about 2 minutes behind live by default. If that delay bothers you (e.g. live sports), set *[HLS/M3U8] live stream starts behind live* in *Settings → Buffering* to a shorter value.
 
 ---
@@ -65,7 +66,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 | **1 / 4 / 7** | Jump back (step size from your image's seek settings) |
 | **3 / 6 / 9** | Jump forward |
 | **UP / DOWN** | Move the subtitles up/down (with external subtitles). In the *Synchronize* window: change the subtitle delay. |
-| **INFO** / **EPG** | Show the info bar and keep it visible; press again to hide it |
+| **INFO** / **EPG** | Open the **info panel** over the running video together with the info bar (see [Info panel](#info-panel-info)); press again or EXIT to close both |
 | **BLUE** / **SUBTITLE** | Subtitle menu |
 | **GREEN** / **YELLOW** / **AUDIO** | Audio track menu |
 | **RED** | Video options (picture format, video mode) |
@@ -77,7 +78,7 @@ Normally the player gets the stream address directly. In **buffering mode**, E2i
 | **STOP** | Stop playback |
 
 - Fast forward / rewind (FF/REW, trick play) is not supported by the external players.
-- Seeking only works within the part that is already available (in buffering mode: already downloaded; the jump keys stop a few seconds before the end of the downloaded part). **Live streams cannot be seeked.**
+- Seeking only works within the part that is already available (in buffering mode: already downloaded; the jump keys and the seek bar stop a few seconds before the end of the downloaded part). **Live streams cannot be seeked.**
 - The exact keys for 1/3/4/6/7/9 and STOP depend on your image's key settings.
 
 ### Player menu (MENU)
@@ -115,7 +116,16 @@ The last part is the **stream type** (HLS, DASH, MP4, MKV, TS, RTMP, …).
 
 - It hides after *Info bar timeout* (default 5 s) and stays visible while paused.
 - A clock (*Video player OSD clock format*) and colour themes (*Player Skin*) can be set in *Settings → Skin*.
-- The front display (LCD/VFD) can show playback info (*Create LCD/VFD summary screen*).
+- The front display (LCD/VFD) shows title, cover, progress and times (*Settings → Skin → LCD / VFD*, see [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#6-skin-configuration)).
+
+### Info panel (INFO)
+
+**INFO** during playback opens a panel at the top of the screen; the video keeps running. INFO again or EXIT closes it together with the info bar. It shows:
+- title and cover, host, link and server
+- video and audio formats. For local files and the buffer file: container, profile, bit depth, HDR, channels and bitrates (read with `ffprobe`); for streams the bitrate from the link list
+- the rows and the text of the host's INFO page (fetched once in the background; until then the description of the list row)
+
+Files played from the download manager or the web interface show only the data of the player and the file. The panel is added to every player skin, also to skins of other authors.
 
 ---
 
@@ -176,6 +186,9 @@ With *Automatically turn on external subtitles* (on by default), a file with the
 - **With the subtitle parser extension** (`_subparser`), also: SMI, RT, DKS, JSS, PSB, TTML.
 
 The extension is also faster. When it fails on a file, the Python parsers are tried. The Info screen (*System* page) shows whether it is installed. It can be switched off with *Use subtitles parser extension if available*.
+
+- **Image subtitles** (PGS from Blu-ray, DVB, XSUB) inside the video are listed and shown as pictures with exteplayer3 when `exteplayer3png` (from `e2iplayer-deps`) is installed and the exteplayer3 build supports it. The Info screen shows whether it is there.
+- **DASH (MPD) subtitles**: subtitle files of the MPD (WebVTT, TTML, SRT) are offered as external subtitles. Segmented subtitles of a VOD stream (TTML or WebVTT in many small pieces) are joined on the box to one `.vtt`; the download window shows *NN% (done / all segments)* meanwhile. Tracks for the hard of hearing are named *SDH*.
 
 ### Look
 Font size, colour, background, border, shadow, position and line wrapping are set in the **external movie player config** (MENU → *Configuration* during playback). Most changes are visible immediately. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#external-movie-player-config).

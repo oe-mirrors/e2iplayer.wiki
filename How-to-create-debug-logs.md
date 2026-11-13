@@ -35,6 +35,8 @@ When something doesn't work (a host shows no list, a video won't play, a downloa
 
 ![screenshot_20250824171650](https://github.com/user-attachments/assets/994396cd-c255-43a1-afd1-256fbd5a7f5d)
 
+Every line in the log file starts with the time, e.g. `21:07:13.482 ...`, and a line `=== 2026-11-13 ===` marks the first entry of each day. Hangs, slow hosts and timeouts can be read straight from the log. When you report a problem, tell us roughly at what time it happened.
+
 **4.** As soon as a file option is selected, more options appear below it. They are all explained in the section [Debug options explained](#3-debug-options-explained). For a normal bug report the defaults are fine.
 
 **5.** Press the GREEN button **Save**.

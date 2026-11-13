@@ -145,7 +145,7 @@ E2iPlayer picks the tool automatically:
 | Normal file (http/https/ftp) | **wget** (default) or **curl**, set in *Settings → Downloading → Program for file downloads*. If curl is missing, wget is used. |
 | HLS / m3u8 streams | **hlsdl** |
 | HLS streams of servers that block every normal client (HTTP 403, e.g. vidzy) | **curl-impersonate hls**: fetches the playlist and segments with the TLS fingerprint of Chrome and writes one `.ts` file. Needs the package `curl-impersonate` from the feed (see [Install → Helper programs](https://github.com/oe-mirrors/e2iplayer/wiki/Install#helper-programs)); without it you get *"curl-impersonate is not installed on the receiver …"*. Also used for buffered playback of these streams. |
-| DASH (mpd) and some special streams | **ffmpeg** |
+| DASH (mpd) and some special streams | **ffmpeg**. For DASH it reads a local MPD with only the chosen video and audio track, so the quality you picked is the one saved. Live DASH is recorded in real time. |
 | Separate audio + video (e.g. YouTube) | **MergeDownloader**: downloads both parts and joins them with ffmpeg |
 | f4m | **f4mdump** |
 | RTMP | **rtmpdump** |
@@ -162,6 +162,7 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
   - *File format of HLS (M3U8) downloads* and *File format of single video files (FFmpeg)*: **Automatic** (default) keeps the format of the source: an MP4 stays `.mp4`, an HLS stream becomes `.ts` (radio streams `.aac`), separate audio + video parts become `.mkv`. **MKV**, **MP4** or **TS** convert to that format.
   - *File format of DASH (MPD) downloads*: MKV (default), MP4 or TS.
   - An HLS download whose video frames are not evenly spaced (e.g. a 24 fps film on a 30 fps raster) stays `.ts` even with MKV or MP4 chosen: converted, such files showed a black picture.
+  - Some hosts have their own *Create MKV* option in their host settings (e.g. the XXX host, serienstream.to, hdfilme, filmpalast): the download then ends up as `.mkv`.
   - If a host sets its own format, that one is used. So a finished file may get a different extension than the one shown while downloading.
 - For separate audio + video downloads (e.g. YouTube), E2iPlayer notices when the file already exists and shows *"Download already exists"* instead of downloading it again.
 
@@ -172,7 +173,7 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
 
 Used by most hosts: all hosts on the [host standard](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features) (e.g. the mediathek hosts, serienstream, hdfilme, cineb, kinoking, 7reels).
 
-**Sidecar files** (*Create sidecar files (.txt/.jpg)*, default on): after a complete download, some hosts save the description as `<name>.txt` and the cover as `<name>.jpg` next to the video. Media servers and file browsers can show them. Supported by most hosts (all hosts on the host standard, and e.g. YouTube and filmpalast). Hosts with movie details in INFO (TMDB / IMDb lookup) also write those details into the `.txt` (title and year, rating, genres, duration, cast, …, then the plot) and use that poster as `.jpg`. The lookup runs in the background when the download starts, so playing a link is not slowed down.
+**Sidecar files** (*Create sidecar files (.txt/.jpg)*, default on): after a complete download, some hosts save the description as `<name>.txt` and the cover as `<name>.jpg` next to the video. Media servers and file browsers can show them. Supported by most hosts (all hosts on the host standard, and e.g. YouTube and filmpalast). Hosts with movie details in INFO (TMDB / IMDb lookup) also write those details into the `.txt` (title and year, rating, genres, duration, cast, …, then the plot) and use that poster as `.jpg` (or a 16:9 still with *Use 16:9 pictures* in *Settings → Metadata providers*). The lookup runs in the background when the download starts, so playing a link is not slowed down. A WebP or AVIF picture is converted to a real JPEG (with ffmpeg, or Pillow without it), because many images can't show WebP. The XXX host writes sidecar files too.
 
 **Subtitle files** (*Subtitles* in *Settings → Downloading*, default off): when a link brings its own subtitle tracks, they are saved with the download as `<name>.de.srt`, `<name>.en.srt`, … (or put into a finished `.mkv` with *MKV / .srt*). With *Automatically turn on external subtitles* the player loads them when you play the file (box language first, then English, then any other). See [Settings → Downloading](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#10-downloading-configuration).
 

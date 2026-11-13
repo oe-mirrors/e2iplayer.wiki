@@ -95,7 +95,7 @@ When a host would open a message on the TV while you use it from the web, the me
 - A progress bar shows which host is searched and how many are done. **Stop** ends the search.
 - Filter buttons: **Folders**, **Videos**, **Music** and **Only exact matches** (only results whose name or description contains your text). The filters only change what is shown, not the search itself.
 - The results are grouped by host. Click a result or **Open in host →** to open that host with the same search, and continue from there.
-- PIN-protected hosts are skipped.
+- PIN-protected hosts are skipped, and so is the *Group search* host (on the TV it does the same for one group, see [Controls → Group search](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#group-search)).
 
 ## Download manager
 

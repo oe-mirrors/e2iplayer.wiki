@@ -27,7 +27,7 @@ E2iPlayer has no resolver for this video hoster (or it is known not to work). **
 The hoster removed the file. **Use another mirror.** Nothing can be done in E2iPlayer.
 
 ### "No valid links available." without any Last error, for VidCore / VidUp / VidFast
-These resolvers need the external service enc-dec.app (VidEasy, VidLink and Peachify no longer do, they decrypt on the box), which is **switched off by default** for privacy reasons. You can switch it on in *Settings → Security → Allow external link-decryption service (enc-dec.app)*. Read the explanation first: it sends the TMDb id of what you play and your IP address to a third party. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-security-configuration).
+These resolvers run the site's own player code on the box with **QuickJS** (`qjs`, package `quickjs` from the feed). This takes 40-50 s on a typical receiver; the loading line counts the seconds, so wait for it. Without QuickJS, or when the local run finds nothing, they need the external service enc-dec.app, which is **switched off by default** for privacy reasons. Install QuickJS first. Only if that does not help, switch the service on in *Settings → Security → Allow external link-decryption service (enc-dec.app)*. Read the explanation first: it sends the TMDb id of what you play and your IP address to a third party. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-security-configuration).
 
 ### "Unknown protocol […]"
 The resolved link is not a stream E2iPlayer understands. Try another mirror. If it happens for every video of a host, report it.
@@ -111,6 +111,15 @@ Old images with outdated SSL libraries often can't connect to modern sites at al
 ### "Access Forbidden"
 The site refused the request (HTTP 403). Usually a region lock or bot protection.
 
+### Debug log: `PROTECTION: Cloudflare: site server down`
+Cloudflare answered with an error 520-530: the site's own server behind Cloudflare is down or unreachable. This is not a bot check, so MyE2i can't help. Try again later.
+
+### "Not available in your country (geo-blocking)."
+The site works, but not from your country (e.g. Pluto TV in countries without Pluto TV, RIK outside Cyprus). A proxy for that country helps only if the host has a proxy option.
+
+### curl-impersonate: "DNS server returned general failure"
+Some routers answer the name lookups of curl-impersonate (it has its own resolver) with an error while the box's normal lookups work. E2iPlayer then looks the name up with the system resolver and repeats the request, so this message should no longer stop a stream. If it still does, update E2iPlayer.
+
 ### "Critical Error - cookie can't be saved!"
 The cache folder is not writable or full. Check *Settings → Storage* and the free space of that drive.
 
@@ -177,7 +186,7 @@ Downloaded subtitles are packed. Install `unzip` / `unrar` from the feed.
 ### Subtitles parser shows "not available (the Python parser is used)"
 The fast native subtitle parser is not installed. Subtitles still work, just slower with very large subtitle files.
 
-**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, wget, curl, curl-impersonate, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, gstplayer, uchardet, unzip, unrar, TorrServer, PyCurl, Pillow, websocket-client, pycryptodome and the subtitle parser, each with its version or "not installed" and what does not work without it. It also shows free RAM, date and time ("clock not set" breaks HTTPS), IPv6 and the free space of the download and buffering folders.
+**Which tools are installed?** Open the Info screen (BLUE → *Info* → page *System*). It lists hlsdl, ffmpeg, ffprobe, wget, curl, curl-impersonate, rtmpdump, f4mdump, duktape, QuickJS, exteplayer3, exteplayer3png, gstplayer, e2ipow, uchardet, unzip, unrar, TorrServer, PyCurl, Pillow, websocket-client, pycryptodome and the subtitle parser, each with its version or "not installed" and what does not work without it. A tool that is installed but crashes or cannot be executed shows *"installed, does not start (path)"*: reinstall that package (the debug log has the exit code). It also shows free RAM, date and time ("clock not set" breaks HTTPS), IPv6 and the free space of the download and buffering folders.
 
 ---
 

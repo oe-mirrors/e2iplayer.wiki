@@ -218,7 +218,11 @@ params.update({'meta_type': 'movie',     # or 'tv' for a series and its seasons/
                'meta_title': title,      # the plain title, without year or quality
                'meta_year': year})       # '' when unknown
 # optional: 'meta_imdb': 'tt1234567' when the list already gives the IMDb id (used for the download's .txt)
+# optional on episode rows: 'meta_season': 2, 'meta_episode': 5 - with "Use 16:9 pictures" on, INFO and the
+#   sidecar .jpg show that episode's still (TMDb / Cinemeta / TVmaze / IMDb), without them the title's backdrop
 ```
+
+`libs/moviemeta.py` also has `getImage169()` / `getSeasonImages169()` for a host that wants these stills as row icons (serienstream.to does). A host that must keep its own picture in INFO sets `query['keep_img']`.
 
 and the host returns its INFO content from it:
 

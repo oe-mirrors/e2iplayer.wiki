@@ -110,7 +110,7 @@ The options and their order are the same in both layouts. This page follows the 
 
 ## 4. Metadata providers configuration
 
-Some hosts (currently **Bflix** and **serienstream.to**) show movie/series details on the info screen: plot, poster, year, duration, genres, ratings, age rating, seasons/episodes, cast, directors, … E2iPlayer asks the services switched on here, in the order **TMDb → IMDb → TVmaze → Cinemeta → OMDb**, until one knows the title. If none does, the site's own description and picture are shown. Results are cached for 7 days (titles not found for 1 day) in the cache folder (*movie metadata cache*, see *Storage configuration*).
+Most movie and series hosts (all hosts on the [host standard](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features), e.g. serienstream.to, hdfilme, cineb, French Stream, the Italian hosts) show movie/series details on the info screen and in the `.txt` of a download: plot, poster, year, duration, genres, ratings, age rating, seasons/episodes, cast, directors, … E2iPlayer asks the services switched on here, in the order **TMDb → IMDb → TVmaze → Cinemeta → OMDb**, until one knows the title. If none does, the site's own description and picture are shown. Results are cached for 7 days (titles not found for 1 day) in the cache folder (*movie metadata cache*, see *Storage configuration*).
 
 | Option | Default | What it does |
 |---|---|---|
@@ -122,6 +122,7 @@ Some hosts (currently **Bflix** and **serienstream.to**) show movie/series detai
 | **Use Cinemeta (no key, English)** | Yes | Stremio's Cinemeta catalogue (IMDb based). |
 | **Use OMDb** | No | omdbapi.com, also shows the Rotten Tomatoes and Metacritic ratings. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**OMDb API key (free at omdbapi.com)** | empty | Your own free OMDb key. |
+| **Use 16:9 pictures (per episode) instead of the portrait poster** | No | The INFO screen and the `.jpg` of a download show a 16:9 picture instead of the poster: for an episode its own still, for a film or series its backdrop. Asked from the services switched on above (TMDb, Cinemeta, TVmaze, IMDb), the first one with a picture wins. If none has one, the poster is used. serienstream.to also shows these stills as row pictures of its episodes. |
 
 > Without any key, IMDb, TVmaze and Cinemeta already give details for most titles. A TMDb key adds better matches and translated texts.
 
@@ -136,7 +137,7 @@ Some hosts (currently **Bflix** and **serienstream.to**) show movie/series detai
 | &nbsp;&nbsp;&nbsp;&nbsp;**Set own configuration pin code** | — | Press **OK** to set/change the separate settings PIN. |
 | **Remember a host's pin until E2iPlayer is closed** | Yes | For PIN-protected hosts (see below): *Yes* = after the right PIN the host stays unlocked until you close E2iPlayer. *No* = the PIN is asked every time the host is opened. |
 | **https - validate SSL certificates** | No | Checks the SSL certificates of websites. Safer, but many streaming sites use broken or expired certificates and would stop working, so it is off by default. |
-| **Allow external link-decryption service (enc-dec.app)** | No | The resolvers *VidCore*, *VidUp* and *VidFast* cannot decrypt their links on the box (*VidEasy*, *VidLink* and *Peachify* decrypt on the box and don't need it). When on, E2iPlayer sends the site's encrypted token (containing the TMDb id of what you play) to the third-party service enc-dec.app, which sees that id and your IP address. You have to confirm twice. Leave it off if you don't use these resolvers. |
+| **Allow external link-decryption service (enc-dec.app)** | No | Only a fallback now: the resolvers *VidCore*, *VidUp* and *VidFast* run the site's own player code on the box when QuickJS (`qjs`, package `quickjs`) is installed. That takes 40-50 s on a typical box; the loading line counts the seconds. Only without QuickJS, or when the local run gives nothing, these links need this service (*VidEasy*, *VidLink* and *Peachify* never need it; *StreamDB* still does). When on, E2iPlayer sends the site's encrypted token (containing the TMDb id of what you play) to the third-party service enc-dec.app, which sees that id and your IP address. You have to confirm twice. Leave it off if you don't use these resolvers. |
 
 **PIN for a single host:** every host can be protected on its own. Open the host's settings (*Services configuration* → host → **OK**, or BLUE → *Configure host* inside the host):
 
@@ -159,12 +160,30 @@ A wrong PIN takes you back to the host selection. Autoplay and CH+/CH− in the 
 | **Video player OSD clock format** | None | Clock in the info banner of the external video player during playback: none, 24 h or 12 h. |
 | **Player Skin** | default | Colour theme of the external video player's info bar/progress bar (black, red, blue, green, cobalt, …). |
 | **Display thumbnails** | Yes | Loads and shows cover images for list items. Off = faster on slow boxes/connections, no thumbnail downloads. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Poster grid for lists with pictures** | No | Lists whose items bring their own pictures are shown as a grid of posters with the title below; other lists stay normal lists. Can also be switched inside a host with **TEXT** or BLUE → *Poster grid on* / *off*. See [Controls → Poster grid](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#poster-grid). |
 | **Hosts list type** | Graphic services selector | How the host selection looks: *Graphic services selector* (icon grid), *List view* (list with icons) or *Simple list* (text only). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Enable hosts groups** | Yes | Hosts are sorted into groups (e.g. by language/type) on the start screen. Off = one list with all hosts. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Host titles in lists** | Website address | How hosts are named in the list view, the simple list, the search results and *Select hosts for this folder...*. Most hosts have their web address as title: *Website address* shows it in full (`https://aniworld.to/ (aniworld)`), *Short name* without `https://`, `www.` and the closing `/` (`aniworld.to (aniworld)`, `akwam.ss/old (akwamold)`). Hosts with a real name (e.g. *ARADrama*) look the same with both. The host key in brackets stays; the status line below the list still shows the full address. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Service icon size** | 135x135 on FHD/WQHD, 100x100 on HD | Graphic selector only: size of the host and group icons (100, 120, 135 px). The tiles have the same pixel size on every screen resolution, so on FHD/WQHD skins the largest size is the default. A size you chose yourself is kept. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Number of rows / columns** | auto | Only on older images without grid support: layout of the icon grid. |
-| **Create LCD/VFD summary screen** | Yes | Shows playback info on the front display (LCD/VFD) during external playback. *Auto*: only on boxes with a graphical display. |
+
+**LCD / VFD** (front display; the rows below *Show E2iPlayer on the display* only appear when it is not *No*, and only the rows of the chosen cover size are shown):
+
+| Option | Default | What it does |
+|---|---|---|
+| **Show E2iPlayer on the display** | Yes | E2iPlayer's own screens on the front display: player, buffering screen, download manager, main list, host selection, settings, menus, favourites, search history and picture viewer. On colour displays from 220x176 the player shows title, progress bar, played time, percent and remaining time (live streams: running time and *Live*); smaller displays keep a simple summary. *Auto*: only on boxes with a graphical display. *No*: the image's default screens. (Formerly *Create LCD/VFD summary screen*.) |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Cover on the LCD** | Yes | Shows the picture of the row (player, buffering) or the download's `.jpg` (download manager) on colour displays from 320 px wide. Without a picture the title uses the whole width. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Cover size** | Small (16:9) | *Small (16:9)*, *Medium (beside the title)*, *Large (title below)* or *Large (info on the right)*. The last one shows up to four info rows beside the picture; buffering screen and download manager use *title below* instead. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Cover picture on the LCD** | Automatic | *Automatic (crop or blurred background)*, *Fill the field (crop)* or *Whole picture (black bars)*. A uniform border (e.g. YouTube letterbox) is cut first; logos with transparency are shown as they are. Needs Pillow. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**LCD font size** | Large | Normal, Large, Very large. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Time on the LCD (player)** | Minutes | *Minutes* or *With seconds*. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Long titles on the LCD** | Scroll | *Scroll*, *Page by page* or *Smaller text*. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Scrolling title runs (then it stands still)** | 2 | A scrolling title rests 8 s at its beginning, then runs 1, 2, 3 or 5 times (or *Endless*). |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover: size of the title line** / **size of the times below the bar** | 100 % / 70 % | Text sizes of the large layouts. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover, info on the right: row 1 … 4** | Time, End time, Remaining, Percent | What each row shows: None, Time, Date, End time, Remaining, Played, Length, Percent. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Progress bar color on the LCD** / **Progress bar frame on the LCD** | Red / White | Colour of the bar and its frame (*Same as the bar*, *No frame*). |
+
+LCD skin authors can replace the player layout with a screen named `IPTVExtMoviePlayerColorSummary` (sources `parent.lcdRemainedMin`, `parent.lcdCurrTimeHM`, `parent.lcdRemainedHM`, `parent.lcdLengthHM`, widget `lcdCover`). Other plugins such as LCD4linux find title, cover and live state of the running E2iPlayer playback in `IPTVExtMoviePlayer.playback`.
 
 ## 7. Proxies configuration
 
