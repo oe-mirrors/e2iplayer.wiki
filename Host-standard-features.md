@@ -115,6 +115,13 @@ def _getWatchedKeyForItem(self, cItem):
     return ''
 ```
 
+When every season (and the series) has a page url of its own, the mixin's helper is the whole function - `pathOf` turns a url into the stable id (the url itself, or its path without the domain):
+
+```python
+def _getWatchedKeyForItem(self, cItem):
+    return self.wfCategoryKey(cItem, self._path, ('video',), ('list_seasons', 'list_episodes'))
+```
+
 **c) Nothing else.** The scraper mixin replaces `addDir()`/`addVideo()` and remembers which folder a row was listed in, so a finished episode marks its season and series. Because of that, a host with the mixin must not override `addDir()`/`addVideo()` itself.
 
 Keep the key independent of paging: page 2 of a season is the same folder as page 1. For urls with paging parameters, `self.wfNormalizeUrlKey(url)` removes `page`, `offset`, `limit` and similar query parameters.
@@ -129,12 +136,10 @@ By default the favourite stores the whole row (`json_dumps(cItem)`). That breaks
 FAV_FIELDS = ('name', 'type', 'category', 'url', 's_title', 'season', 'meta_type', 'meta_title', 'meta_year')
 
 def getFavouriteData(self, cItem):
-    try:
-        return json_dumps(dict((key, cItem[key]) for key in self.FAV_FIELDS if key in cItem))
-    except Exception:
-        printExc()
-    return CBaseHostClass.getFavouriteData(self, cItem)
+    return self.getFavouriteFieldsData(cItem)
 ```
+
+`getFavouriteFieldsData()` (`CBaseHostClass`) stores only the `FAV_FIELDS` keys of the row, and the whole row if that fails.
 
 Opening a favourite calls your normal code with this dict as `cItem`:
 
@@ -186,24 +191,19 @@ Keep the plain title in a field of your own (`s_title` in the template) - it is 
 
 What the user gets: next to a downloaded `Movie (2020).mp4` a `Movie (2020).txt` with the plot and a `Movie (2020).jpg` with the poster (*Settings → Downloading configuration → Create sidecar files (.txt/.jpg)*), for media servers and other players.
 
-The host puts plot and poster into the url meta of its links, the download manager writes the files (`libs/urlmetahelper.py`). Two places:
+The host puts plot and poster into the url meta of its links, the download manager writes the files (`libs/urlmetahelper.py`):
 
 ```python
 from Plugins.Extensions.IPTVPlayer.components.iptvconfigmenu import IsSidecarEnabled
-from Plugins.Extensions.IPTVPlayer.libs.urlmetahelper import buildSidecarFromItem, applySidecarToLinks, sidecarFromUrlMeta, decorateResolvedLinkItems
+from Plugins.Extensions.IPTVPlayer.libs.urlmetahelper import buildSidecarFromItem, applySidecarToLinks
 
 def getLinksForVideo(self, cItem):
     ...
     # plot = a longer text from the movie page, if there is one; the row's desc and icon are added
     return applySidecarToLinks(linksTab, buildSidecarFromItem(cItem, IsSidecarEnabled(), plot))
-
-def getVideoLinks(self, videoUrl):
-    # the links need_resolve=1 come back here: carry the sidecar over to the resolved streams
-    if not self.cm.isValidUrl(videoUrl):
-        return []
-    sidecar = sidecarFromUrlMeta(videoUrl, IsSidecarEnabled())
-    return decorateResolvedLinkItems(self.up.getVideoLinkExt(videoUrl), sidecar)
 ```
+
+The links with `need_resolve: 1` go to `getVideoLinks()` of `CBaseHostClass`: it asks the urlparser for the streams and carries the sidecar over to them. A host only writes its own `getVideoLinks()` when it does more than that; then it ends with `decorateResolvedLinkItems(links, sidecarFromUrlMeta(videoUrl, IsSidecarEnabled()))`.
 
 **Movie details in the `.txt`:** `buildSidecarFromItem()` also hands the download manager a metadata lookup (see [8](#8-info-key-and-movie-metadata)), taken from the row's `meta_type` / `meta_title` / `meta_year` / `meta_imdb`. The download manager runs it in the background when the download starts and writes title, year, rating, genres, cast … and the plot into the `.txt`, with that poster as `.jpg`; without an answer the site's text and cover are used. If INFO of the row was opened before, its lookup is used again (from the cache). A host whose INFO calls `getMeta()` with other arguments (an IMDb id from the page, an original title, `maxYearDiff`, …) passes the same ones with `metaQuery=sidecarMetaQuery(mediaType, title, year, imdbId, skip, maxYearDiff, altTitles)` from `libs/urlmetahelper.py`; `metaQuery={}` switches the lookup off. Do not look up metadata in `getLinksForVideo()` yourself.
 
@@ -239,7 +239,18 @@ class IPTVHost(...):
         return 'meta_title' in cItem          # which rows have INFO
 ```
 
-When the site gives an IMDb id (`tt1234567`), `getMetaByImdbId('movie', imdbId)` finds the title exactly. Both `getMeta()` and `getMetaByImdbId()` return `{'title', 'plot', 'poster', 'info'}` or `{}`, so a host can also merge the result with its own data. Never put an API key into a host - the keys are the user's own settings.
+When the site gives an IMDb id (`tt1234567`), `getMetaByImdbId('movie', imdbId)` finds the title exactly. Both `getMeta()` and `getMetaByImdbId()` return `{'title', 'plot', 'poster', 'info'}` or `{}`, so a host can also merge the result with its own data. Two helpers do the usual merge:
+
+```python
+from Plugins.Extensions.IPTVPlayer.libs.moviemeta import getItemMeta, metaArticle
+
+def getArticleContent(self, cItem):
+    ...  # story, poster and info lines read from the site's page
+    # the services' plot first, the site's text after it when it says something else; the services' info lines win
+    return metaArticle(cItem, getItemMeta(cItem), story=story, poster=poster, info=otherInfo)
+```
+
+`getItemMeta(cItem)` is `getMeta()` for the row's `meta_type` / `meta_title` / `meta_year` (`{}` without them). Never put an API key into a host - the keys are the user's own settings.
 
 Not for sport clips, news, radio or music videos - there `getArticleContent()` returns the site's own data, or the host has no INFO.
 
@@ -322,9 +333,10 @@ Before you open a pull request:
 - [ ] HTTP only through `self.cm`, one User-Agent for the whole host, no `time.sleep`/`os.system`
 - [ ] movies/episodes are VIDEO rows with a stable page `url`; links are fetched in `getLinksForVideo()`
 - [ ] watched key per movie/episode/season/series, `''` for menus and paging rows
-- [ ] `good_for_fav` on titles, `getFavouriteData()` with a small field set; a favourite opens again
+- [ ] `good_for_fav` on titles, `getFavouriteData()` with a small field set (`FAV_FIELDS` + `getFavouriteFieldsData()`); a favourite opens again
 - [ ] titles: `Title (Year)` / `Show - SxxExx - Name` when normalisation is on, no colour codes in video titles
-- [ ] sidecar in `getLinksForVideo()` and `getVideoLinks()`
+- [ ] sidecar in `getLinksForVideo()` (the `getVideoLinks()` of `CBaseHostClass` carries it over)
+- [ ] no copies of what `CBaseHostClass` already does: plain `getPage()` (use `defaultParams` / `USE_CF_PROTECTION`), plain `getVideoLinks()`, a `DEFAULT_ICON_URL` line for the `PlayerSelector/<host>135.png` tile
 - [ ] `meta_type`/`meta_title`/`meta_year` + `getArticleContent()` + `withArticleContent()` for movies and series
 - [ ] "Next page" only when there is one; `last_page` when known; First/Jump via `iptvpaging` when available
 - [ ] search where the site has one (see [Building a search function](https://github.com/oe-mirrors/e2iplayer/wiki/Building-a-search-function))

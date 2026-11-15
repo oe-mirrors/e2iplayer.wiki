@@ -202,17 +202,10 @@ def getLinksForVideo(self, cItem):
         SetIPTVPlayerLastHostError(_('This video is only on hosters E2iPlayer cannot play.'))
         return []
     return applySidecarToLinks(linksTab, buildSidecarFromItem(cItem, IsSidecarEnabled(), plot))
-
-
-def getVideoLinks(self, videoUrl):
-    if not self.cm.isValidUrl(videoUrl):
-        return []
-    sidecar = sidecarFromUrlMeta(videoUrl, IsSidecarEnabled())
-    return decorateResolvedLinkItems(self.up.getVideoLinkExt(videoUrl), sidecar)
 ```
 
 * `self.up.checkHostSupport(url)` is 1 when the urlparser knows the hoster. Unknown hosters are left out instead of offering links that cannot play.
-* `need_resolve: 1` means: this is a hoster page, not a stream. When the user picks it, E2iPlayer calls `getVideoLinks(url)`, which asks the urlparser for the stream. A direct stream (`.mp4`, `.m3u8`) gets `need_resolve: 0`.
+* `need_resolve: 1` means: this is a hoster page, not a stream. When the user picks it, E2iPlayer calls `getVideoLinks(url)`, which asks the urlparser for the stream - the `getVideoLinks()` of `CBaseHostClass` does that, the host does not need its own. A direct stream (`.mp4`, `.m3u8`) gets `need_resolve: 0`.
 * `strwithmeta(url, {...})` attaches HTTP headers to a url - the urlparser and the players send them. Many hosters need the `Referer` of the page that embeds them.
 * The sidecar calls pass plot and poster on to downloads, see [Host standard → sidecar](https://github.com/oe-mirrors/e2iplayer/wiki/Host-standard-features#7-sidecar-files).
 

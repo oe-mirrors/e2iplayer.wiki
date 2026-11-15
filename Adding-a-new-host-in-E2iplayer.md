@@ -11,6 +11,8 @@ A host called `myhost` consists of:
 
 Icons: PNG with 8 bits per channel (palette with transparency or RGBA), no 1/2/4-bit or grayscale PNGs, and keep them small (quantize, e.g. with pngquant/oxipng).
 
+The `myhost135.png` tile is also the default icon of the host's rows that have no picture of their own (`DEFAULT_ICON_URL`, set by `CBaseHostClass`). A host sets `self.DEFAULT_ICON_URL` only when it wants another picture there.
+
 There is no host list to edit anymore - E2iPlayer finds every `host*.py` in the `hosts` folder by itself, and a new host is switched on by default.
 
 `hostgroups.txt` is JSON: group name → list of host names. The groups are `worldwide` (hosts that work in every country, in addition to their other groups), `moviesandseries`, `cartoonsandanime`, `sport`, `live`, `iptv` (IPTV account portals), `torrent` (torrent hosts - they belong **only** in this group, it is hidden while torrent playback is off), `documentary`, `science`, `music`, the language groups (`polish`, `english`, `german`, `french`, `russian`, `hungarian`, `arabic`, `greek`, `latino`, `italian`, `swedish`, `balkans`) and `others`. A host can be in several groups, e.g. `moviesandseries` and `german`. Users can change the groups in the GUI later.
@@ -57,7 +59,7 @@ The scraper class (`HelloWorld` here) is derived from `CBaseHostClass` (`IPTVPla
 
 * `handleService(index, refresh, searchPattern, searchType)` - called every time the user opens a row. `self.currItem` is the row that was opened; you fill `self.currList` with the rows of the new list.
 * `getLinksForVideo(cItem)` - called when a VIDEO row is opened: returns the links (mirrors/qualities) as `[{'name': ..., 'url': ..., 'need_resolve': 0 or 1}]`.
-* `getVideoLinks(url)` - called for a link with `need_resolve: 1` when the user picks it: returns the playable streams, usually through `self.up.getVideoLinkExt(url)`.
+* `getVideoLinks(url)` - called for a link with `need_resolve: 1` when the user picks it: returns the playable streams. The one of `CBaseHostClass` asks the urlparser (`self.up.getVideoLinkExt(url)`) - override it only when the host has to do more.
 * `getArticleContent(cItem)` - the content of the INFO key (optional).
 
 ## HelloWorld

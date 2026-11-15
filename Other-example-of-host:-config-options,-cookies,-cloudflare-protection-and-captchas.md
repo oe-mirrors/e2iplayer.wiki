@@ -30,18 +30,15 @@ def GetConfigList():
 
 ## 2. HTTP parameters and cookies
 
-All requests go through `self.cm.getPage(url, params, post_data)` (`libs/pCommon.py`). A host keeps one parameter dict and passes a copy of it:
+All requests go through `self.cm.getPage(url, params, post_data)` (`libs/pCommon.py`). A host keeps one parameter dict, `self.defaultParams`:
 
 ```python
 CBaseHostClass.__init__(self, {'history': 'mysite', 'cookie': 'mysite.cookie'})   # sets self.COOKIE_FILE
 self.HEADER = self.cm.getDefaultHeader(browser='chrome')
 self.defaultParams = {'header': self.HEADER, 'use_cookie': True, 'load_cookie': True, 'save_cookie': True, 'cookiefile': self.COOKIE_FILE}
-
-def getPage(self, url, addParams=None, post_data=None):
-    if addParams is None:
-        addParams = dict(self.defaultParams)
-    return self.cm.getPage(url, addParams, post_data)
 ```
+
+`self.getPage(url, addParams=None, post_data=None)` comes from `CBaseHostClass`: without `addParams` it sends a copy of `self.defaultParams`. The host does not write its own `getPage()` for that - only when it really does more (a referer per request, a retry, a second domain ...).
 
 Use **one** User-Agent for the whole host: session cookies and Cloudflare clearances are bound to it. `getDefaultHeader(browser=...)` knows `chrome`, `firefox`, `edge`, `safari`, `android`, `iphone`, `vlc` and more (`common.USER_AGENTS`); with `randomUA=True` it picks one of a group - call it once in `__init__`, not per request.
 
@@ -101,14 +98,14 @@ Call it at the start of `listMainMenu()` (or before the first request that needs
 
 ## 4. Cloudflare and other browser checks
 
-Use `getPageCFProtection()` instead of `getPage()`:
+Set one class attribute, and `self.getPage()` goes through `self.cm.getPageCFProtection()`:
 
 ```python
-def getPage(self, url, addParams=None, post_data=None):
-    if addParams is None:
-        addParams = dict(self.defaultParams)
-    return self.cm.getPageCFProtection(url, addParams, post_data)
+class MySite(CBaseHostClass):
+    USE_CF_PROTECTION = True
 ```
+
+(A host with its own `getPage()` calls `self.cm.getPageCFProtection(url, addParams, post_data)` there instead of `self.cm.getPage()`.)
 
 On a normal answer it behaves like `getPage()`. When the answer is a browser check (Cloudflare "Just a moment...", DDoS-Guard, Sucuri, Imperva ...), it identifies the protection (`libs/botprotection.py`) and hands the page to **MyE2i**: the user opens the shown address in the browser of a phone or PC with the MyE2i extension, solves the check there, and the clearance cookie and the browser's User-Agent come back into the host's cookie jar. Following requests pass without a new check until the site asks again. Setup for users: [Solve Cloudflare / hCaptcha / reCAPTCHA with MyE2i](https://github.com/oe-mirrors/e2iplayer/wiki/Solve-Cloudflare-hCaptcha-reCAPTCHA-with-MyE2i).
 
