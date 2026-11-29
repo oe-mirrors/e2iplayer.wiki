@@ -28,7 +28,7 @@ With *Enable hosts groups* switched off, you get one list of all hosts instead o
 
 Some groups worth knowing:
 - **Worldwide**: hosts that work in every country and language, e.g. YouTube, Dailymotion, Twitch, Vimeo, TED, SHOUTcast, Mixcloud. They stay in their language/topic groups as well.
-- **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*. Both can sort their categories and lists (*Sort the list:* Default / A-Z / Z-A in the host settings).
+- **IPTV Portals**: your own IPTV accounts, *Xtream IPTV* and *Stalker Portal (MAG)*. Both can sort their categories and lists (*Sort the list:* Default / A-Z / Z-A in the host settings), hide categories by words (*Hide categories containing (comma separated):*) and also read the accounts / portals of other IPTV plugins on the box (Xtream: X-Streamity and GT IPTV Player Pro, Stalker: EStalker and GT IPTV Player Pro; read only, can be switched off in the host settings).
 - **Adult**: the XXX host as its own group.
 - **News**: news channels and sites (e.g. Euronews, Al Jazeera, DW, TVN24). Its icon can also be used for your own folders.
 - **Language groups**, e.g. *German*, *English*, *Arabic*, *Polish*, *Greek*, *Latino*, *Dutch*, *Turkish*, *Portuguese* and *Nordic* (Swedish, Norwegian, Finnish and Danish hosts).
@@ -126,7 +126,7 @@ A host shows lists of categories, videos, search entries and so on. The footer o
 | **YELLOW** | **Refresh** the current list. |
 | **BLUE** / **OPTION** | **More** menu (see below). |
 | **MENU** | Item actions: favourites, watched status, host-specific actions (see below). |
-| **INFO** / **EPG** | Show details (description, cover, extra info) of the selected item. |
+| **INFO** / **EPG** | Show details (description, cover, extra info) of the selected item, with the title's backdrop behind it (*Settings → Skin → Backdrop (fanart)*). On a film or series: **BLUE** *Trailer* (see [Trailer](#trailer)). |
 | **PLAY** | **Autoplay**: plays the list from the selected item on, one after another. A short countdown runs between items (*Autoplay start delay*). EXIT or STOP in the player, or EXIT during the countdown, stops it. See [Playlists and selection](https://github.com/oe-mirrors/e2iplayer/wiki/Playlists-and-selection). |
 | **CH+** | **Next page**, if the list has a "next page" entry. |
 | **CH−** | **One page back**: to the page before (after a jump to page 78, CH− opens page 77, then 76, …). On page 1 it does nothing. Both CH keys do nothing while a list is loading. |
@@ -174,7 +174,7 @@ The list functions (autoplay, selection, shuffle/reverse, batch download) are ex
 With *Settings → Skin → Poster grid for lists with pictures* on (default off), or after **TEXT** / BLUE → *Poster grid on*, lists whose items bring their own pictures are shown as a grid of posters with the title below. Lists without pictures stay normal lists. The switch is the setting itself: it applies at once and stays for all hosts.
 
 - **Arrow keys** move between the tiles (LEFT / RIGHT continue in the row before / after), **CH+ / CH−** still page through the host's pages, OK / INFO / GREEN / MENU work as in the list.
-- Portrait posters are shown in two rows; when most pictures of the list are landscape (video thumbnails), the tiles are 16:9 in three rows.
+- Portrait posters are shown in two rows; when most pictures of the list are landscape (video thumbnails), the tiles are 16:9 in three rows. *Number of rows* (below the poster grid setting) sets 1-4 rows instead: fewer rows give bigger posters.
 - With the built-in skin the grid takes the place of the cover and part of the description. Other skins keep their layout; their cover box shows the picture of the selected tile.
 - Favourite, download, selection and watched markers are drawn on the poster.
 - Posters load while they are shown. A poster that could not be loaded shows a red X and is loaded again later.
@@ -187,7 +187,20 @@ With *Settings → Skin → Poster grid for lists with pictures* on (default off
 | **Add item to favorites** | Save the item in a favourites group (you choose the group or create a new one). |
 | **Remove from favorites (…)** | Shown when the item is already a favourite: removes it from all groups. |
 | **Set watched** / **Unset watched** | Mark the item as watched or not watched (for hosts with watched support, e.g. the mediathek hosts and favourites). |
+| **Trailer** | Film and series rows (see [Trailer](#trailer)). |
 | Host-specific actions | Some hosts add their own entries, e.g. in favourites groups with YouTube channels: *YouTube channels: sort by newest upload* / *original order*. |
+
+### Trailer
+
+**MENU → Trailer** on a film or series row (in every host except YouTube and XXX; not on list folders like *Action* or on live channels), or **BLUE** *Trailer* on its INFO page, looks for trailers of the title:
+
+1. the host's own trailer of the row (a YouTube link or a direct video),
+2. TMDb, when a TMDb API key is set (*Settings → Metadata providers*): the trailers and teasers of the title, the wanted language first,
+3. a YouTube search for `<title> <year> <search words>` (Shorts left out). The videos whose title fits the film best come first, then the ones with the search words and *trailer*.
+
+A list of the hits opens; **OK** plays the trailer in your player (with its description and chapters in the player's MENU). Afterwards the list is shown again. Trailers get no watched mark and can't be downloaded.
+
+Settings (*Settings → Metadata providers*): *Trailer language*, *Words added to the trailer search*, *Play the first trailer at once* (no list, the first hit plays). See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-metadata-providers-configuration).
 
 ---
 
@@ -234,6 +247,7 @@ The [web interface](https://github.com/oe-mirrors/e2iplayer/wiki/Web-interface#s
 Many videos are available from several hosters (mirrors):
 - With **one** link, playback starts right away.
 - With **several** links, the **Select link** list opens. Choose one.
+- With *Backdrop (fanart)* on, the title's backdrop is shown behind the list.
 - If a link fails, you get *"No valid links available."* and the list opens again. The failed link is shown **in red**, so you can pick another one.
 - A link you already chose while the host is open gets a tick and grey text. The marks are forgotten when you leave the host.
 
@@ -289,6 +303,7 @@ Some hosts use your own link lists:
 - **URL list**: *Videos*, *Live streams*, *User files*
 - **XXX**
 - **YouTube**: channels you saved with *Add to User Links*
+- **Webstream → RSS / Atom feeds**: your own feeds (`feedlist.txt`, see below)
 
 Open it with BLUE → **Edit User Links**.
 
@@ -299,14 +314,27 @@ Open it with BLUE → **Edit User Links**.
 | **GREEN** | Enable/disable reordering (UP/DOWN moves the row, OK saves, EXIT cancels) |
 | **YELLOW** | Move the link to another group (or a new group) |
 | **BLUE** | Sort A-Z / Z-A |
+| **MENU** | **Add new entry**: name, link and group by hand |
 | **EXIT** | Close |
 
-**Editing the list files by hand** (`ytlist.txt` and `urllist.txt` in the folder set in the host settings, default `/hdd/`; `xxxlist.txt` in the folder of the XXX host's settings): a line with only `[Group]` puts the following lines into that group, separator lines like `=====` are skipped, and a line with only a link is listed with host and id as its title. A BOM at the start of the file does no harm.
+With *TV picture in the menus (MiniTV)* the editor is shown full screen with the TV picture top right.
+
+**Editing the list files by hand** (`ytlist.txt`, `urllist.txt` and `feedlist.txt` in the folder set in the host settings, default `/hdd/`; `xxxlist.txt` in the folder of the XXX host's settings): a line with only `[Group]` puts the following lines into that group, separator lines like `=====` are skipped, and a line with only a link is listed with host and id as its title. A BOM at the start of the file does no harm.
 
 What a saved link opens:
 - **YouTube channel**: one folder per tab the channel really has (Videos, Shorts, Live, Podcasts, Courses, Releases, Playlists, Home), with the channel picture. A link to a tab (`/shorts`, `/live`, `/playlists`, …) opens that tab; playlists are listed completely, not only the first 100 videos.
 - **Dailymotion user or playlist page** (URL list): a folder with the owner's videos and playlists, or the playlist's videos.
 - **Pictures and audio** (URL list): picture links (also `.webp`, `.gif`, `.avif`) and audio links get their own row type and can be saved as favourites; local paths play like `file://` links.
+
+### RSS / Atom feeds (Webstream)
+
+The host **Webstream** has a section **RSS / Atom feeds** that reads your own `feedlist.txt` (lines `[group] title;url`, like `urllist.txt`). There are no preset entries.
+
+- Each entry of a feed is listed with its date (local time) and title; the text is in the INFO view.
+- Podcasts: audio / video attachments play directly. Links E2iPlayer knows (e.g. YouTube channel feeds) are resolved.
+- A plain text file (e.g. a commit log) opens as text, one item per entry.
+- An address without a feed shows *"No RSS / Atom feed at this address."*; a missing or empty `feedlist.txt` shows the reason and the path.
+- BLUE → *Edit User Links* opens `feedlist.txt` in the link list editor.
 
 ---
 

@@ -74,16 +74,16 @@ E2iPlayer uses several external programs. Most of them are in the package **`eni
 
 | Program / package | Used for |
 |---|---|
-| **e2iplayer-deps** (`hlsdl`, `f4mdump`, `lsdir`, `cmdwrap`, subtitle parser, `e2ipow`, `exteplayer3png`) | HLS/m3u8 buffering and downloads, continuing HLS downloads (hlsdl v0.31+), f4m streams, the fast subtitle parser, the fast captcha check of Byse (`e2ipow`), image subtitles (PGS/DVB) in exteplayer3 (`exteplayer3png`) |
-| **exteplayer3** | External player *eplayer3* (recommended, plays most streams) |
+| **e2iplayer-deps** (`hlsdl`, `f4mdump`, `lsdir`, `cmdwrap`, subtitle parser, `e2ipow`, `exteplayer3png`) | HLS/m3u8 buffering and downloads, continuing HLS downloads (hlsdl v0.31+), streams whose segments are hidden in PNG pictures (hlsdl v0.41+ decodes them itself, with older versions E2iPlayer does it), f4m streams, the fast subtitle parser, the fast captcha check of Byse (`e2ipow`), image subtitles (PGS/DVB) in exteplayer3 (`exteplayer3png`) |
+| **exteplayer3** | External player *eplayer3* (recommended, plays most streams). Version **188** or newer plays many streams without buffering and brings resume at the start position, embedded audio covers, forced subtitles, dual mono, DTS/TrueHD conversion, ClearKey and more track details for *Playback info*; E2iPlayer finds out by itself what the installed version can do. |
 | **gstplayer** | External player *gstplayer* |
-| **ffmpeg** / **ffprobe** | DASH playback and downloads, joining separate audio/video (e.g. YouTube), picture conversion (WebP/AVIF covers to JPEG); `ffprobe` gives the file details in the player's INFO panel |
+| **ffmpeg** / **ffprobe** | DASH playback and downloads, joining separate audio/video (e.g. YouTube), picture conversion (WebP/AVIF covers to JPEG); `ffprobe` gives the file details and the chapters of local files in the player |
 | **wget** / **curl** | Normal file downloads (Settings → Downloading → *Program for file downloads*) |
 | **curl-impersonate** | Requests with the TLS fingerprint of Chrome: sites whose Cloudflare only checks that fingerprint open without a captcha, and HLS streams of servers that refuse every normal client play and download. In the openATV / OE-A feed it is installed together with `e2iplayer-deps`; on other images search the feed for `curl-impersonate`. |
 | **rtmpdump** | RTMP streams |
 | **duktape** / **QuickJS** | JavaScript engine some hosts need to decode their links. *VidCore / VidUp / VidFast* need **QuickJS** (`qjs`, package `quickjs`) to resolve on the box. |
 | **PyCurl** (`python3-pycurl`) | Alternative HTTP library, can help with TLS/SSL problems (*Use the PyCurl for HTTP(S) requests*) |
-| **Pillow** (`python3-pillow`) | Converting WebP/AVIF thumbnails, fitting the cover on the LCD |
+| **Pillow** (`python3-pillow`) | Converting WebP/AVIF thumbnails, fitting the cover on the LCD, the backdrop pictures and the blurred background of the player's INFO panels |
 | **unzip** / **unrar** | Packed subtitles downloaded from subtitle sites |
 | **TorrServer** | Torrent playback. Not in any feed, you install it yourself: see [Torrents with TorrServer](https://github.com/oe-mirrors/e2iplayer/wiki/Torrents-with-TorrServer). |
 

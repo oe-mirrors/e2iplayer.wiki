@@ -26,6 +26,9 @@ E2iPlayer has no resolver for this video hoster (or it is known not to work). **
 ### Last error: "File Not Found" / "File was deleted"
 The hoster removed the file. **Use another mirror.** Nothing can be done in E2iPlayer.
 
+### "The hoster is still processing this video. Please try again later."
+A fresh upload is still being encoded at the hoster (e.g. Doodstream shows "Video encoding in queue"). Try again a little later or use another mirror.
+
 ### "No valid links available." without any Last error, for VidCore / VidUp / VidFast
 These resolvers run the site's own player code on the box with **QuickJS** (`qjs`, package `quickjs` from the feed). This takes 40-50 s on a typical receiver; the loading line counts the seconds, so wait for it. Without QuickJS, or when the local run finds nothing, they need the external service enc-dec.app, which is **switched off by default** for privacy reasons. Install QuickJS first. Only if that does not help, switch the service on in *Settings → Security → Allow external link-decryption service (enc-dec.app)*. Read the explanation first: it sends the TMDb id of what you play and your IP address to a third party. See [Settings explained](https://github.com/oe-mirrors/e2iplayer/wiki/E2iPlayer-settings#4-security-configuration).
 
@@ -40,6 +43,9 @@ An error occurred inside the host. Update E2iPlayer. If it still happens, [repor
 
 ### "Following host are broken or additional python modules are needed."
 The listed hosts could not be loaded. Usually a Python package from the feed is missing, or a host file is broken. Update E2iPlayer and your image. The debug log shows the exact error.
+
+### Player messages with `FF_ERROR` / `GST_ERROR` / `GST_MISSING_PLUGIN`
+The error of exteplayer3 or gstplayer is shown with a short explanation in front of the original text: timeout, connection failed or interrupted, host not resolved, access forbidden, file not found, other HTTP errors, unreadable stream data, unplayable format, unsupported protocol, missing GStreamer plugin, DRM without key. Most of them are problems of the stream's server: try another mirror.
 
 ### "FF_ERROR: Invalid data found when processing input"
 exteplayer3 could not open the stream. Try another mirror, or play it in **buffering mode** (key **1** with *T9 letter jump in lists* off, or *Settings → Buffering*): then hlsdl/wget fetch the stream and the player reads the file. With *Select link automatically* this message is not shown while other mirrors are left; the next one is tried instead.
@@ -59,6 +65,9 @@ The video has separate audio and video streams, which only exteplayer3 can play.
 ### "Try to change extplayer or reinstall gst-ifdsrc"
 In buffering mode gstplayer could not open the buffer file via `ifd://`. E2iPlayer only uses `ifd://` when the GStreamer plugin `gst-ifdsrc` is installed and loadable; the Info screen (*System* page) shows its state. Reinstall `gst-ifdsrc` from the feed, or use exteplayer3. (Older versions said *"…or disable IFD in GSTplayer configuration"*; that option no longer exists, the check is automatic now.)
 
+### "Stop playing?" with Stop / Continue / Rebuffer
+You pressed EXIT or STOP in the player while the buffering download is still running. *Continue* goes back to the same position, *Stop* ends the playback, *Rebuffer* waits for new data first. See [Playback → Buffering mode](https://github.com/oe-mirrors/e2iplayer/wiki/Playback-and-subtitles#buffering-mode).
+
 ### "Whole file must be downloaded to start playback!"
 In buffering mode, this MP4 file can only be played after it is fully downloaded (the index is at the end of the file). Wait, or use external eplayer3 without buffering, which starts much faster.
 
@@ -72,7 +81,7 @@ These appear as **Last error**. In most cases they **can't be fixed in E2iPlayer
 |---|---|
 | "This video requires you to sign in to a YouTube account." | Age or login restricted video. Not playable without a login. |
 | "Encryption function … extraction failed" / "Decrypt Signatures Error" | YouTube changed its player. Update E2iPlayer or report it. |
-| "Video with DRM protection." / "DRM protection detected." | The video is copy-protected. It can't be played on Enigma2. |
+| "Video with DRM protection." / "DRM protection detected." | The video is copy-protected. It can't be played on Enigma2, except streams with ClearKey keys from the host, which exteplayer3 188 plays. |
 | "This content is only available in Switzerland." (and similar) | Region lock. A proxy for that country may help if the host has a proxy option. |
 | "… free transfer limit reached - PREMIUM account required." | The hoster limits free users. Try later, use another mirror, or a premium account. |
 | "To watch videos from https://vk.com/ you need to login…" | Enter your vk.com login in *Settings → Service configuration*. vk.com logins do not always work. |
@@ -197,7 +206,6 @@ The fast native subtitle parser is not installed. Subtitles still work, just slo
 | "Some settings will be applied only after GUI restart." | Restart the Enigma2 GUI to apply menu entries, auto start, skin, PIN or web interface changes. |
 | "Some changes will be applied only after movie player restart." | Start the video again. |
 | "Pin incorrect!" | Wrong PIN. The default PIN is **0000**. A host with *Use own pin instead of the player pin* has its own PIN (also **0000** until you set one). |
-| "Service […] has no additional settings." | This host has no own options. Only information. |
 | "At least one of plugin browser, extension list and main menu has to stay on…" | You tried to hide all start entries. One must stay on, otherwise E2iPlayer could not be started any more. |
 
 **Forgot the PIN?** The PIN is stored in `/etc/enigma2/settings` (`config.plugins.iptvplayer.pin=`). Stop Enigma2 (`init 4`), remove that line, start it again (`init 3`). The PIN is then back to 0000.

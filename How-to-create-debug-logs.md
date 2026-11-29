@@ -132,6 +132,14 @@ Choices: 1, 2, 3, 5, 10. How many old `iptv-<date>.dbg` files to keep. When ther
 
 > When you are done, set **Debug logs** back to `No`. A permanently active debug log costs some performance and, when written to flash, wears it out.
 
+### Useful lines in the log
+
+- **Which host file was used:** opening a host writes one line with its date, file name and a short md5, e.g.  
+  `loadHost [timstreams] modified[29.11.2026] file[hosttimstreams.py] md5[f7731073]`  
+  (the XXX host also its version). So it is clear which file was in use, also for a single host replaced from a test package.
+- **Buffered playback:** while a stream is buffered (hlsdl, ffmpeg, wget, …), the log gets a line per minute with the received data (MB, Mbit/s, playing or buffering) or *no new data for 60 s*, each player start with buffering time and buffer size, each time the player read the buffer empty, and a summary when the buffering screen closes (duration, average rate, player starts, buffer runs, time spent buffering). This tells a slow line from a dead server or a player problem.
+- **Downloads:** when ffmpeg's remux into MKV or the subtitle mux fails, its output is written to the log.
+
 ---
 ---
 

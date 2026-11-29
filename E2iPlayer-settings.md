@@ -123,6 +123,9 @@ Most movie and series hosts (all hosts on the [host standard](https://github.com
 | **Use OMDb** | No | omdbapi.com, also shows the Rotten Tomatoes and Metacritic ratings. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**OMDb API key (free at omdbapi.com)** | empty | Your own free OMDb key. |
 | **Use 16:9 pictures (per episode) instead of the portrait poster** | No | The INFO screen and the `.jpg` of a download show a 16:9 picture instead of the poster: for an episode its own still, for a film or series its backdrop. Asked from the services switched on above (TMDb, Cinemeta, TVmaze, IMDb), the first one with a picture wins. If none has one, the poster is used. serienstream.to also shows these stills as row pictures of its episodes. |
+| **Trailer language** | Language of the details | Language of the trailers that **MENU → Trailer** looks for (see [Controls → Trailer](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#trailer)): the language of the details above, a fixed language (German, English, …) or *Original*. |
+| **Words added to the trailer search (empty = automatic)** | empty | Your own words for the YouTube trailer search. Empty = the usual words of the language, e.g. `Trailer Deutsch`, `bande annonce vf`. |
+| **Play the first trailer at once** | No | Plays the first trailer found without the list of hits. |
 
 > Without any key, IMDb, TVmaze and Cinemeta already give details for most titles. A TMDb key adds better matches and translated texts.
 
@@ -157,10 +160,16 @@ A wrong PIN takes you back to the host selection. Autoplay and CH+/CH− in the 
 | **Force internal skin: all E2iPlayer screens** | No | Always use E2iPlayer's built-in look for all its screens, even if your Enigma2 skin brings its own E2iPlayer screens. Use this if the image skin shows E2iPlayer wrongly. *GUI restart needed.* |
 | **Force internal skin: main screen only** | No | Only shown when the option above is off. Same, but only for the main list screen. *GUI restart needed.* |
 | **Show clock in header** | Yes | Clock/date in the header of E2iPlayer's screens. |
-| **Video player OSD clock format** | None | Clock in the info banner of the external video player during playback: none, 24 h or 12 h. |
-| **Player Skin** | default | Colour theme of the external video player's info bar/progress bar (black, red, blue, green, cobalt, …). |
+| **TV picture in the menus (MiniTV)** | No | The settings, the host selection, the INFO screen of a row, favourites, download manager, search history and link list editor and the E2iPlayer info fill the screen and show the running TV picture in a TV frame top right, with clock and date below it. Lists and texts stay on the left. Only E2iPlayer's own screens (an external skin with its own E2iPlayer screens is not changed), the player is not touched. Has no effect while *Disable live at plugin start* is on (no TV runs then). |
+| **Video player OSD clock format** | None | Clock in the info banner of the external video player during playback: none, 24 h or 12 h (12 h shows AM / PM in every language). |
+| **Player Skin** | modern | Look of the external video player's info bar. *modern* (default): a dark floating panel with poster, title, a meta line (host, length, year, genre, country), the rating of the host's page, badges of the playing formats (4K, HEVC, HDR10, DV, 5.1, DTS-HD MA, subtitle language, bitrate, …), play/pause button, progress bar and an info row with video, audio and subtitle tracks. *modern small*: the same look as a smaller, more transparent panel without the info row, so more of the video stays visible. *classic*: the former standard bar; the colour themes (black, red, blue, green, cobalt, …) are variants of it. A skin you chose before stays; who never chose one gets *modern*. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Background of the INFO panels** | Picture of the title, blurred | Background of the player's INFO panels: the title's backdrop (or poster) blurred and darkened like frosted glass, or *Dark*. Needs Pillow, otherwise always dark. |
+| **Backdrop (fanart)** | From the host, else online | A darkened backdrop picture of the title behind the INFO page of a list row, behind the *Select link* list, behind the player's INFO pages and during audio playback. *Only from the host*: only pictures the host itself brings. *From the host, else online*: otherwise the 16:9 picture of the metadata services, but only for a title the INFO page found with its year (never a search by title alone, which finds namesakes). *Off*: no backdrop. The last 12 pictures are kept in the cache folder. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**Backdrop when the film is paused** | No | Shows the backdrop over a paused film as well. |
 | **Display thumbnails** | Yes | Loads and shows cover images for list items. Off = faster on slow boxes/connections, no thumbnail downloads. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Poster grid for lists with pictures** | No | Lists whose items bring their own pictures are shown as a grid of posters with the title below; other lists stay normal lists. Can also be switched inside a host with **TEXT** or BLUE → *Poster grid on* / *off*. See [Controls → Poster grid](https://github.com/oe-mirrors/e2iplayer/wiki/Controls-and-navigation#poster-grid). |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Number of rows** | Auto | Rows of the poster grid: *Auto* (from the screen height) or 1-4. Fewer rows give bigger posters, more rows more tiles. A list too short for the chosen rows gets fewer. |
+| **Rows per page of long seasons and lists** | Default | Hosts that split a long season or list into pages themselves (about 45 hosts): *Default* = the host's own page size, *Off* = the whole list on one page, or 50 / 100 / 200 / 500 rows per page. |
 | **Hosts list type** | Graphic services selector | How the host selection looks: *Graphic services selector* (icon grid), *List view* (list with icons) or *Simple list* (text only). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Enable hosts groups** | Yes | Hosts are sorted into groups (e.g. by language/type) on the start screen. Off = one list with all hosts. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Host titles in lists** | Website address | How hosts are named in the list view, the simple list, the search results and *Select hosts for this folder...*. Most hosts have their web address as title: *Website address* shows it in full (`https://aniworld.to/ (aniworld)`), *Short name* without `https://`, `www.` and the closing `/` (`aniworld.to (aniworld)`, `akwam.ss/old (akwamold)`). Hosts with a real name (e.g. *ARADrama*) look the same with both. The host key in brackets stays; the status line below the list still shows the full address. |
@@ -175,12 +184,14 @@ A wrong PIN takes you back to the host selection. Autoplay and CH+/CH− in the 
 | &nbsp;&nbsp;&nbsp;&nbsp;**Cover on the LCD** | Yes | Shows the picture of the row (player, buffering) or the download's `.jpg` (download manager) on colour displays from 320 px wide. Without a picture the title uses the whole width. |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Cover size** | Small (16:9) | *Small (16:9)*, *Medium (beside the title)*, *Large (title below)* or *Large (info on the right)*. The last one shows up to four info rows beside the picture; buffering screen and download manager use *title below* instead. |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Cover picture on the LCD** | Automatic | *Automatic (crop or blurred background)*, *Fill the field (crop)* or *Whole picture (black bars)*. A uniform border (e.g. YouTube letterbox) is cut first; logos with transparency are shown as they are. Needs Pillow. |
-| &nbsp;&nbsp;&nbsp;&nbsp;**LCD font size** | Large | Normal, Large, Very large. |
+| &nbsp;&nbsp;&nbsp;&nbsp;**LCD font size** | Large | Normal, Large, Very large, Extra large (twice the normal size on list and info screens, larger player title). A text that does not fit is made smaller again. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Time on the LCD (player)** | Minutes | *Minutes* or *With seconds*. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Long titles on the LCD** | Scroll | *Scroll*, *Page by page* or *Smaller text*. |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Scrolling title runs (then it stands still)** | 2 | A scrolling title rests 8 s at its beginning, then runs 1, 2, 3 or 5 times (or *Endless*). |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover: size of the title line** / **size of the times below the bar** | 100 % / 70 % | Text sizes of the large layouts. |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover, info on the right: row 1 … 4** | Time, End time, Remaining, Percent | What each row shows: None, Time, Date, End time, Remaining, Played, Length, Percent. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover, info on the right: title** | Whole width | *Whole width*: the title line runs over the whole display above the bar, picture and info column share the room above it. *Below the picture*: the former look. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover, info on the right: row 1 … 4** | Time, End time, Remaining, None | What each row shows: None, Time, Date, End time, Remaining, Played, Length, Percent. Each row that is not *None* has its own **Size** (50-150 %). |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Large cover, info on the right: labels** / **alignment** / **lines** | No / Right / Yes | Labels in front of the values, values right-aligned or centred, thin lines between the rows. The values use the font of the display skin's EMC screen when the skin has one (VFD / SemiboldLCD / RegularLCD on VTi, FdLcD on openATV). |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Progress bar color on the LCD** / **Progress bar frame on the LCD** | Red / White | Colour of the bar and its frame (*Same as the bar*, *No frame*). |
 
 LCD skin authors can replace the player layout with a screen named `IPTVExtMoviePlayerColorSummary` (sources `parent.lcdRemainedMin`, `parent.lcdCurrTimeHM`, `parent.lcdRemainedHM`, `parent.lcdLengthHM`, widget `lcdCover`). Other plugins such as LCD4linux find title, cover and live state of the running E2iPlayer playback in `IPTVExtMoviePlayer.playback`.
@@ -344,7 +355,7 @@ After some time without a key press, E2iPlayer shows a screensaver: a moving log
 |---|---|---|
 | **Screensaver in E2iPlayer menus** | 5 minutes | In every E2iPlayer screen except the players (host lists, settings, download manager, …): off, 1, 2, 5, 10 or 15 minutes. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**While live TV is running** | Hide the menu (live TV visible) | *Hide the menu*: only the E2iPlayer windows disappear and the TV channel behind them stays visible. *Black screensaver*: the screensaver as above. Without live TV in the background the black screensaver is always used. |
-| **Screensaver during audio playback** | 1 minute | During audio-only playback in the external player (radio, music): off, 30 seconds, 1, 2 or 5 minutes. Shows the cover or host logo, title and playing time. |
+| **Screensaver during audio playback** | 5 seconds | During audio-only playback in the external player (radio, music): off, 5 or 15 seconds, 30 seconds, 1, 2 or 5 minutes. Shows the cover or host logo, title, playing time, audio format and the clock (and the song of a radio stream when the player reports it). With 5 seconds it comes right after the start instead of a black screen, and 5 s after a key ended it. |
 
 ## 16. Debug configuration
 
@@ -388,7 +399,15 @@ Opened with **OK** on *External movie player config*. These options apply to **e
 | **Use software decoder for the AAC / AC3 / EAC3 / DTS / WMA / MP3** | only WMA on | Decodes this audio format in software instead of by the box's hardware. Turn on for a format that plays without sound or with errors on your box. Costs CPU. |
 | **Software decoding as** | PCM | Output format of the software decoder: PCM or LPCM. Try LPCM if you have no sound with software decoding. |
 | **Stereo downmix mode for software decoder** | No | Mixes multi-channel audio down to stereo when it is software-decoded. |
+| **Convert DTS to** / **Convert TrueHD to** | Off | Converts DTS / TrueHD audio to *AC3 5.1* or *E-AC-3 5.1* in the player, for receivers or AV receivers that can't play them. Only shown when the installed exteplayer3 has the encoders (E-AC-3 only when it has that one). |
+| **Convert HE-AAC to AAC-LC** | No | For boxes that play HE-AAC without sound. Only shown when the player supports it. |
+| **Only forced subtitles** | No | Shows only the forced subtitles of a track (e.g. foreign-language parts of a film). Can also be switched in the subtitle menu during playback. Only shown when the player supports it. |
+| **HLS/DASH quality chosen by the player** | Auto | Which variant exteplayer3 picks when it gets a whole HLS/DASH stream: *Auto* or *Lowest*. exteplayer3 188 and newer. |
+| **Only the default audio of HLS streams** | No | The player takes only the audio renditions the HLS stream marks as default. exteplayer3 188 and newer. |
+| **Resolution limit for H.264** | Off | The player leaves out H.264 variants above this size (1920x1080, 1280x720, 1024x576, 720x576), for boxes that can't decode bigger H.264. exteplayer3 188 and newer. |
 | **AC3 / AAC downmix mode** | from E2 settings | Only shown if your image supports it: downmix setting for AC3/AAC during E2iPlayer playback, independent of Enigma2's setting. |
+
+> The options of exteplayer3 188 are only shown when the installed player reports them (E2iPlayer asks the player once and remembers its answer until the program file changes). Older players keep the former behaviour.
 
 **General player options:**
 
@@ -409,6 +428,7 @@ Opened with **OK** on *External movie player config*. These options apply to **e
 | **Show iframe during audio playback** | Yes | Shows a still picture (like the radio background) while audio-only items play. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Radio iframe file** | /usr/share/enigma2/radio.mvi | The picture shown during audio playback. |
 | &nbsp;&nbsp;&nbsp;&nbsp;**Black iframe file** | /usr/share/enigma2/black.mvi | The black picture used above. |
+| **Poster during audio playback** | Small, in the middle | The title's picture (else the host logo) stays on the screen during audio playback: *Small, in the middle*, *Full screen* or *Off*. With a backdrop the poster is shown small in front of it. Cover pictures inside MP3 / FLAC / M4A / MKV files are used too (exteplayer3 188). |
 
 > The former option *GSTplayer no IFD workarround* is gone. In buffering mode gstplayer reads the growing buffer file via `ifd://` exactly when the GStreamer plugin `gst-ifdsrc` is installed and loadable; otherwise the file is played without it. The *System* page of the Info screen shows the gst-ifdsrc state (version, "not loadable" for old builds newer GStreamer versions block, or "not installed"). If gstplayer reports an IFD error, reinstall `gst-ifdsrc`.
 

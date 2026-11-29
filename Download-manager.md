@@ -75,7 +75,7 @@ What you can do depends on the status:
 - **Rename file**: renames the video; its `.txt`/`.jpg` and subtitle files are renamed as well.
 - **Download again**: starts again from the beginning (an old hlsdl resume file is removed first).
 - **Stop downloading**: ends the download right away (for wget, curl and hlsdl the tool itself is ended, so nothing is written to the file afterwards). The item becomes *ABORTED* and the partial file stays.
-- **Stopping a live recording** (ffmpeg and hlsdl) is its normal end: the item becomes *DOWNLOADED*, the file gets the extension of its real format (e.g. `.ts`) and its `.txt` is written.
+- **Stopping a live recording** (ffmpeg and hlsdl) is its normal end: the item becomes *DOWNLOADED* and its `.txt` is written. An hlsdl recording is finished like a complete download first (remux into the chosen file format, H.264 fix, cover), which can take a few seconds; otherwise the file gets the extension of its real format (e.g. `.ts`).
 
 ### Removing several items (selection mode)
 
@@ -162,7 +162,8 @@ If a tool is missing, you get *"Downloader … does not work properly"* or *'Uti
   - *File format of HLS (M3U8) downloads* and *File format of single video files (FFmpeg)*: **Automatic** (default) keeps the format of the source: an MP4 stays `.mp4`, an HLS stream becomes `.ts` (radio streams `.aac`), separate audio + video parts become `.mkv`. **MKV**, **MP4** or **TS** convert to that format.
   - *File format of DASH (MPD) downloads*: MKV (default), MP4 or TS.
   - An HLS download whose video frames are not evenly spaced (e.g. a 24 fps film on a 30 fps raster) stays `.ts` even with MKV or MP4 chosen: converted, such files showed a black picture.
-  - Some hosts have their own *Create MKV* option in their host settings (e.g. the XXX host, serienstream.to, hdfilme, filmpalast): the download then ends up as `.mkv`.
+  - H.264 files that the box decoders show without a picture are repaired after the download (the "Constrained High" profile mark, and the doubled SPS / PPS of some webcam encoders in an MKV header), so they play in the Enigma2 media player too.
+  - Some hosts have their own *Create MKV* option in their host settings (e.g. the XXX host, serienstream.to, hdfilme, filmpalast): the download then ends up as `.mkv`, also when the hoster delivers separate audio and video parts.
   - If a host sets its own format, that one is used. So a finished file may get a different extension than the one shown while downloading.
 - For separate audio + video downloads (e.g. YouTube), E2iPlayer notices when the file already exists and shows *"Download already exists"* instead of downloading it again.
 
